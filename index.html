@@ -397,18 +397,18 @@ html[data-mode="mobile"] .bar{height:6px}
 html[data-mode="mobile"] .hearts{font-size:15px}
 html[data-mode="mobile"] .icon-btn{width:36px;height:36px;border-radius:11px}
 
-/* 底部四宫格导航 */
+/* 底部五宫格导航 */
 html[data-mode="mobile"] .tabs{
   position:fixed;left:0;right:0;bottom:0;z-index:60;
-  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
-  max-width:none;margin:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+  display:grid;grid-template-columns:repeat(5,1fr);gap:2px;
+  max-width:none;margin:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));
   background:rgba(8,11,32,.94);backdrop-filter:blur(18px);
   border-top:1px solid var(--line);
 }
 html[data-mode="mobile"] .tab{
   flex-direction:column;gap:2px;justify-content:center;
   border:0;background:transparent;border-radius:14px;
-  padding:8px 2px;font-size:11px;color:var(--muted);white-space:nowrap;
+  padding:8px 2px;font-size:10.5px;color:var(--muted);white-space:nowrap;
 }
 html[data-mode="mobile"] .tab .ic{font-size:17px}
 html[data-mode="mobile"] .tab.active{
@@ -474,6 +474,7 @@ html[data-mode="mobile"] .toast.show{transform:translate(-50%,0)}
   <button class="tab" data-tab="battle"><span class="ic">⚔️</span><span class="tx">闯关战斗</span></button>
   <button class="tab" data-tab="spell"><span class="ic">⌨️</span><span class="tx">拼写挑战</span></button>
   <button class="tab" data-tab="wrong"><span class="ic">📕</span><span class="tx">魔法错题本</span><span class="badge" id="wrongBadge">0</span></button>
+  <a class="tab" href="library.html"><span class="ic">📚</span><span class="tx">资料库</span></a>
 </nav>
 
 <main>
@@ -873,7 +874,7 @@ function renderWrongBadge() {
 /* 切换标签页 */
 document.getElementById('tabs').addEventListener('click', e => {
   const tab = e.target.closest('.tab');
-  if (!tab) return;
+  if (!tab || !tab.dataset.tab) return;   // “资料库”是跳转链接，不参与面板切换
   sound.click();
   switchTab(tab.dataset.tab);
 });
