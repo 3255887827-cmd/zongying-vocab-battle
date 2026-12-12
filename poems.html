@@ -113,7 +113,7 @@ a{color:inherit;text-decoration:none}
   margin:0 0 10px;font-size:14.5px;color:var(--cyan);letter-spacing:.3px;
   border-left:3px solid var(--violet);padding-left:10px;
 }
-.q{display:flex;gap:10px;margin:11px 0 6px;font-size:14px;line-height:1.7}
+.q{margin:11px 0 6px;font-size:14px;line-height:1.7}
 .q .n{
   flex:0 0 24px;height:24px;border-radius:8px;background:rgba(139,92,246,.2);
   color:var(--ink);font-size:11px;display:grid;place-items:center;margin-top:2px;
@@ -136,6 +136,78 @@ a{color:inherit;text-decoration:none}
 .answers h3{color:var(--green)}
 .answers p,.answers .para{font-size:13.5px;line-height:1.8}
 .answers .h{font-weight:700;margin-top:10px;color:var(--ink)}
+
+/* ---------- 试卷作答 / 自动改卷 ---------- */
+.score-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  margin:14px 0 6px;padding:12px 16px;border-radius:14px;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);
+  font-size:12.5px;color:var(--muted);line-height:1.7;
+}
+.score-bar b{font-size:19px;color:var(--ink)}
+.score-bar .ok{color:var(--green)}
+.score-bar .bad{color:var(--red)}
+.q{margin:12px 0}
+.q-head{display:flex;gap:10px;font-size:14px;line-height:1.7}
+.q .stem{flex:1;min-width:0}
+.q.correct .n{background:rgba(52,211,153,.25);color:var(--green)}
+.q.wrong .n{background:rgba(251,113,133,.25);color:var(--red)}
+.opt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 4px 34px}
+.opt{
+  display:flex;align-items:center;gap:8px;text-align:left;font-family:inherit;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);color:#dfe6ff;
+  border-radius:10px;padding:8px 12px;font-size:13.5px;cursor:pointer;transition:.15s;
+}
+.opt:hover{border-color:rgba(139,92,246,.55);background:rgba(139,92,246,.1)}
+.opt.sel{border-color:var(--violet);background:rgba(139,92,246,.18)}
+.opt.correct{border-color:var(--green);background:rgba(52,211,153,.14)}
+.opt.wrong{border-color:var(--red);background:rgba(251,113,133,.14)}
+.opt .k{font-weight:700;color:var(--muted);min-width:14px}
+.opt.correct .k{color:var(--green)}
+.opt.wrong .k{color:var(--red)}
+input.fill{
+  width:118px;border:0;border-bottom:2px solid var(--violet);border-radius:6px 6px 0 0;
+  background:rgba(255,255,255,.07);color:#fff;font-size:13.5px;padding:2px 8px;
+  font-family:inherit;outline:none;text-align:center;margin:0 3px;
+}
+input.fill:focus{border-color:var(--cyan);background:rgba(34,211,238,.1)}
+input.fill.ok{border-color:var(--green);color:#a7f3d0;background:rgba(52,211,153,.12)}
+input.fill.bad{border-color:var(--red);color:#fecdd3;background:rgba(251,113,133,.12)}
+.fill-key{font-size:12px;color:var(--green);margin-left:4px;white-space:nowrap}
+.explain{
+  margin-top:18px;border:1px solid rgba(251,113,133,.35);
+  background:rgba(251,113,133,.06);border-radius:14px;padding:16px;display:none;
+}
+.explain.on{display:block}
+.explain h3{color:var(--red);margin:0 0 8px;font-size:15px;border:0;padding:0}
+.exp{border-top:1px dashed var(--line);padding:10px 0 2px;font-size:13px;line-height:1.85}
+.exp:first-of-type{border-top:0}
+.exp .ans{color:var(--green);font-weight:600}
+.exp .you{color:var(--red)}
+.exp .tip{color:var(--muted);display:block;margin-top:3px}
+.exp .line{display:block;color:#cfd8f5;margin-top:3px;font-style:italic}
+
+/* ---------- 双击查词 ---------- */
+.wd{border-radius:3px;cursor:pointer;transition:background .15s;touch-action:manipulation}
+.wd:hover{background:rgba(34,211,238,.16)}
+.wd.active{background:rgba(34,211,238,.25)}
+#wp{
+  position:fixed;z-index:120;display:none;min-width:180px;max-width:270px;
+  padding:12px 14px;border-radius:14px;background:rgba(15,20,45,.98);
+  border:1px solid rgba(139,92,246,.65);box-shadow:0 18px 44px rgba(0,0,0,.55);
+  font-size:13px;
+}
+#wp.show{display:block}
+#wp .w{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px}
+#wp .w button{
+  width:28px;height:28px;border-radius:9px;border:1px solid var(--line);
+  background:rgba(255,255,255,.08);color:var(--ink);cursor:pointer;font-size:13px;
+}
+#wp .w button:hover{background:var(--violet)}
+#wp .m{margin-top:7px;color:#e7ecff;line-height:1.65}
+#wp .hint{margin-top:7px;color:var(--muted);font-size:10.5px;line-height:1.6}
+#wp .api{margin-top:7px;color:var(--muted);font-size:12px;line-height:1.65}
+#wp .api b{color:#c7d2fe;font-weight:600}
 .btn{
   border:0;border-radius:12px;padding:10px 18px;font-family:inherit;font-size:13.5px;
   cursor:pointer;transition:.2s;font-weight:600;
