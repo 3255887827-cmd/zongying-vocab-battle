@@ -351,6 +351,11 @@ main{position:relative;z-index:10;max-width:1180px;margin:0 auto;padding:14px cl
 .confetti i{position:absolute;width:8px;height:14px;top:-20px;opacity:.9;animation:fall 1.6s linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:0}}
 
+/* 内嵌资料页 */
+.embed-wrap{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.embed-frame{display:block;width:100%;height:calc(100vh - 235px);min-height:460px;border:0;background:transparent}
+#headerHearts{display:none}
+
 /* =========================================================
    9. 小屏适配
    ========================================================= */
@@ -377,6 +382,7 @@ main{position:relative;z-index:10;max-width:1180px;margin:0 auto;padding:14px cl
   .face .example{font-size:10.5px}
   .wrong-item{flex-wrap:wrap}
   .wrong-item .w{min-width:100%}
+  .embed-frame{height:calc(100vh - 300px);min-height:420px}
 }
 
 /* 触屏设备：去掉悬停位移，避免“粘住”的 hover 效果 */
@@ -477,9 +483,9 @@ html[data-mode="mobile"] .toast.show{transform:translate(-50%,0)}
 <!-- ================= 导航 ================= -->
 <nav class="tabs" id="tabs">
   <button class="tab active" data-tab="study"><span class="ic">📖</span><span class="tx">单词图鉴</span></button>
-  <button class="tab" data-tab="battle"><span class="ic">⚔️</span><span class="tx">闯关战斗</span></button>
   <button class="tab" data-tab="spell"><span class="ic">⌨️</span><span class="tx">拼写挑战</span></button>
-  <button class="tab" data-tab="wrong"><span class="ic">📕</span><span class="tx">魔法错题本</span><span class="badge" id="wrongBadge">0</span></button>
+  <button class="tab" data-tab="translation"><span class="ic">⏱️</span><span class="tx">翻译速刷</span></button>
+  <button class="tab" data-tab="practice"><span class="ic">📝</span><span class="tx">课文练习</span></button>
   <a class="tab" href="library.html"><span class="ic">📚</span><span class="tx">资料库</span></a>
 </nav>
 
@@ -580,6 +586,18 @@ html[data-mode="mobile"] .toast.show{transform:translate(-50%,0)}
   </section>
 
   <!-- ================= 错题本 ================= -->
+  <section class="panel" id="panel-translation">
+    <div class="embed-wrap">
+      <iframe class="embed-frame" id="frameTranslation" title="翻译速刷"></iframe>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-practice">
+    <div class="embed-wrap">
+      <iframe class="embed-frame" id="framePractice" title="课文好词好句练习"></iframe>
+    </div>
+  </section>
+
   <section class="panel" id="panel-wrong">
     <div class="toolbar">
       <span style="font-size:13px;color:var(--muted)" id="wrongSummary">错题本空空如也</span>
@@ -879,6 +897,7 @@ function renderHearts() {
 
 function renderWrongBadge() {
   const el = document.getElementById('wrongBadge');
+  if (!el) return;
   el.textContent = state.wrong.size;
   el.classList.toggle('show', state.wrong.size > 0);
 }
@@ -897,6 +916,14 @@ function switchTab(name) {
   if (name === 'spell' && (!state.spell.current || state.spell.answered)) { nextSpell(); }
   if (name === 'wrong') { renderWrong(); }
   if (name === 'study') { renderStudy(); }
+  if (name === 'translation') { loadFrame('frameTranslation', 'translation.html?embed=1'); }
+  if (name === 'practice') { loadFrame('framePractice', 'practice.html?embed=1'); }
+}
+
+/* 内嵌页面首次打开时才加载，避免拖慢首页 */
+function loadFrame(id, src) {
+  const f = document.getElementById(id);
+  if (f && !f.getAttribute('src')) f.src = src;
 }
 
 document.getElementById('soundBtn').addEventListener('click', () => {
