@@ -160,6 +160,10 @@ html.embed .s-head h2{font-size:14px;white-space:nowrap;overflow:hidden;text-ove
 html.embed .s-head .cnt{display:none}
 html.embed .s-head .btn{padding:4px 8px;font-size:11px}
 html.embed .q-card{padding:16px 14px}
+
+/* ---- 内嵌适配：词库限高，题目始终可见 ---- */
+html.embed .bank{max-height:112px;overflow-y:auto;padding:10px 12px;margin-bottom:10px}
+html.embed .bank span{font-size:11.5px;padding:2px 8px}
 </style>
 </head>
 <body>
@@ -346,9 +350,15 @@ function renderQ(){
     $("#qCn").textContent = it.hint ? "提示：" + it.hint : "";
     $("#qInputBox").innerHTML = "";
   } else {
-    $("#qText").innerHTML = esc(it.prompt).replace(/_{3,}/g, '<span class="blank">______</span>');
+    const nBlank = (String(it.prompt).match(/_{3,}/g) || []).length;
+    if (nBlank > 0){
+      $("#qText").innerHTML = blanksHtml(it.prompt, it.hints);
+      $("#qInputBox").innerHTML = "";
+    } else {
+      $("#qText").innerHTML = esc(it.prompt);
+      $("#qInputBox").innerHTML = '<input class="q-input" id="qInput" placeholder="在这里输入答案…" autocomplete="off" spellcheck="false">';
+    }
     $("#qCn").textContent = [it.cn, it.sub].filter(Boolean).join(" · ");
-    $("#qInputBox").innerHTML = '<input class="q-input" id="qInput" placeholder="在这里输入答案…" autocomplete="off" spellcheck="false">';
   }
 
   const inputs = sessionInputs();
@@ -381,13 +391,33 @@ function check(){
   const inputs = sessionInputs();
   const vals = inputs.map(i => i.value.trim());
   if (vals.every(v => !v)){ inputs[0].focus(); return; }
-  const ok = m.type === "blank" ? isRight(vals.join(" "), it.answer) : isRight(vals[0], it.answer);
+  const parts = String(it.answer || "").split(/\s*\/\s*/).map(s => s.trim()).filter(Boolean);
+  const perBlank = parts.length === inputs.length && inputs.length > 1;
+  let ok = false, filled = 0;
+  if (perBlank){
+    ok = true;
+    inputs.forEach((inp, i) => {
+      const v = inp.value.trim();
+      inp.classList.remove("ok", "bad");
+      if (!v) return;
+      filled++;
+      const good = isRight(v, parts[i]);
+      inp.classList.add(good ? "ok" : "bad");
+      if (!good) ok = false;
+    });
+    if (!filled){ inputs[0].focus(); return; }
+  } else {
+    ok = isRight(vals.join(" "), it.answer);
+    inputs.forEach(inp => { inp.classList.remove("ok", "bad"); inp.classList.add(ok ? "ok" : "bad"); });
+  }
   state[mi][qi] = {checked:true, ok, vals};
   persist();
   beep(ok);
   inputs.forEach(inp => { inp.classList.remove("ok", "bad"); inp.classList.add(ok ? "ok" : "bad"); });
   $("#qFb").className = "q-fb " + (ok ? "ok" : "bad");
-  $("#qFb").innerHTML = ok ? "✓ 正确" : "✗ 再想想　参考答案：<span class='ref'>" + esc(it.answer) + "</span>";
+  $("#qFb").innerHTML = ok
+    ? ("✓ " + (perBlank && filled < inputs.length ? "已填的都对，其余空可以慢慢补" : "正确"))
+    : "✗ 再想想　参考答案：<span class='ref'>" + esc(it.answer) + "</span>";
   renderDots(curItems());
 }
 
@@ -395,10 +425,16 @@ function showAnswer(){
   const m = MODULES[mi];
   const it = m.items[qi];
   const inputs = sessionInputs();
-  if (m.type === "blank"){
-    const parts = String(it.answer || "").replace(/\s*\/\s*/g, " ").split(" ").filter(Boolean);
+  const parts = String(it.answer || "").split(/\s*\/\s*/).map(s => s.trim()).filter(Boolean);
+  if (parts.length === inputs.length){
     inputs.forEach((inp, i) => { inp.value = parts[i] || ""; });
-  } else inputs[0].value = it.answer || "";
+  } else if (inputs.length === 1){
+    inputs[0].value = it.answer || "";
+  } else {
+    const words = String(it.answer || "").replace(/\s*\/\s*/g, " ").split(/\s+/).filter(Boolean);
+    const per = Math.max(1, Math.ceil(words.length / inputs.length));
+    inputs.forEach((inp, i) => { inp.value = words.slice(i * per, (i + 1) * per).join(" "); });
+  }
   state[mi][qi].vals = inputs.map(i => i.value); persist();
   $("#qFb").className = "q-fb";
   $("#qFb").innerHTML = "<span class='ref'>参考答案：" + esc(it.answer || "—") + "</span>";
