@@ -8,10 +8,11 @@
 <title>古诗词名句 · 综英期末大作战</title>
 <style>
 :root{
-  --bg-0:#05071a;--bg-1:#0b1030;--bg-2:#171048;
-  --ink:#eef2ff;--muted:#9aa6c9;--line:rgba(255,255,255,.12);
-  --card:rgba(255,255,255,.055);--cyan:#22d3ee;--violet:#8b5cf6;--pink:#f472b6;
-  --green:#34d399;--red:#fb7185;--amber:#fbbf24;--radius:18px;
+  --bg-0:#0b0e20;--bg-1:#121737;--bg-2:#1d2456;
+  --ink:#eef3ff;--muted:#99a2d6;--line:rgba(99,110,200,.55);
+  --card:rgba(22,27,66,.92);--cyan:#3fe9ff;--violet:#8b7bff;--pink:#ff5fd0;
+  --green:#43ffa6;--red:#ff5f78;--amber:#ffd23e;--radius:10px;
+  --panel:#161b42;--panel2:#1d2456;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -312,6 +313,47 @@ html.embed .wrap{height:100%;display:flex;flex-direction:column;padding:10px 14p
 }
 </style>
 
+<style>
+/* ===== 像素风皮肤 ===== */
+body{background:
+  radial-gradient(900px 600px at 12% -8%,rgba(139,123,255,.2),transparent 60%),
+  radial-gradient(800px 550px at 95% 4%,rgba(63,233,255,.14),transparent 60%),
+  radial-gradient(700px 500px at 50% 112%,rgba(255,95,208,.12),transparent 60%),
+  var(--bg-0);background-attachment:fixed;}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(99,110,200,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(99,110,200,.06) 1px,transparent 1px);
+  background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 80%);mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 80%);}
+body::after{content:"";position:fixed;inset:0;z-index:999;pointer-events:none;opacity:.3;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.026) 0 1px,transparent 1px 3px);}
+.wrap{position:relative;z-index:10}
+.page-head{background:rgba(11,14,32,.93);backdrop-filter:blur(10px);border-bottom:2px solid rgba(42,49,114,.9);box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.page-head h1{letter-spacing:.5px}
+.back,.head-nav a,.chip,.searchbox,.btn{box-shadow:2px 2px 0 rgba(0,0,0,.42)}
+.btn{border:2px solid transparent}
+.btn.primary{background:var(--cyan);color:#06131a;border-color:var(--cyan)}
+.btn.primary:hover{background:#8df2ff;transform:translateY(-1px)}
+.btn.primary:active{transform:translate(1px,1px);box-shadow:none}
+.btn.ghost{background:var(--bg-2);border-color:rgba(99,110,200,.55)}
+.chip{border:2px solid rgba(99,110,200,.55);background:var(--bg-1)}
+.chip.active{background:var(--cyan);border-color:var(--cyan);color:#06131a}
+.hub-card,.vrow,.paper-layout,.paper-nav,.poem,.tbl-wrap,.sec-box,.ans-box,.exp,.part-head,.tip,.explain,.q,.fill{border:2px solid rgba(99,110,200,.5);box-shadow:3px 3px 0 rgba(0,0,0,.42);background:var(--bg-1);border-radius:var(--radius)}
+.hub-card:hover{transform:translateY(-2px);border-color:var(--cyan)}
+.paper-nav button{border:2px solid rgba(99,110,200,.5);box-shadow:2px 2px 0 rgba(0,0,0,.42);border-radius:7px;background:var(--bg-1);color:var(--muted)}
+.paper-nav button.active,.paper-nav button.on{background:var(--cyan);color:#06131a;border-color:var(--cyan)}
+.opt{border:2px solid rgba(99,110,200,.5);box-shadow:2px 2px 0 rgba(0,0,0,.42);background:var(--bg-1);border-radius:8px}
+.opt:hover{border-color:var(--cyan)}
+.wrong-panel{border:2px solid rgba(255,95,120,.5);background:rgba(255,95,120,.07);box-shadow:3px 3px 0 rgba(0,0,0,.42)}
+.wp-item{border-bottom:2px dashed rgba(99,110,200,.45)}
+table.kx{border:2px solid rgba(99,110,200,.5);background:var(--bg-1)}
+table.kx th{background:var(--bg-2)}
+table.kx td,table.kx th{border-bottom:2px solid rgba(99,110,200,.35)}
+.count,.part-head{color:var(--cyan)}
+.score-bar{border:2px solid rgba(99,110,200,.5);background:var(--bg-0)}
+.score-bar i{background:var(--green);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0 8px,transparent 8px 16px)}
+input,textarea{font-family:inherit}
+input:focus,textarea:focus{border-color:var(--cyan)!important;outline:none}
+</style>
 </head>
 <body>
 <header class="page-head">
