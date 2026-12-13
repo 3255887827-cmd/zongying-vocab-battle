@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b1030">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>课文好词好句练习 · 综英期末大作战</title>
+<style>
+:root{
+  --bg-0:#05071a;--bg-1:#0b1030;--bg-2:#171048;
+  --ink:#eef2ff;--muted:#9aa6c9;--line:rgba(255,255,255,.12);
+  --card:rgba(255,255,255,.055);--cyan:#22d3ee;--violet:#8b5cf6;--pink:#f472b6;
+  --green:#34d399;--red:#fb7185;--amber:#fbbf24;--radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Segoe UI",system-ui,sans-serif;
+  background:
+    radial-gradient(1100px 650px at 10% -8%,rgba(139,92,246,.32),transparent 60%),
+    radial-gradient(900px 600px at 95% 4%,rgba(34,211,238,.18),transparent 60%),
+    radial-gradient(800px 600px at 50% 110%,rgba(244,114,182,.14),transparent 60%),
+    linear-gradient(160deg,var(--bg-0),var(--bg-1) 45%,var(--bg-2));
+  background-attachment:fixed;
+}
+a{color:inherit;text-decoration:none}
+.page-head{
+  position:sticky;top:0;z-index:30;
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:14px clamp(14px,4vw,40px);
+  background:rgba(8,11,32,.78);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.back{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--line);background:var(--card);
+  padding:8px 14px;border-radius:999px;font-size:13px;color:var(--muted);transition:.2s;
+}
+.back:hover{color:var(--ink);background:rgba(255,255,255,.12)}
+.page-head h1{margin:0;font-size:18px;letter-spacing:.5px}
+.page-head .sub{color:var(--muted);font-size:12px}
+.head-nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.head-nav a{
+  font-size:12.5px;padding:7px 13px;border-radius:999px;
+  border:1px solid var(--line);color:var(--muted);transition:.2s;
+}
+.head-nav a:hover{color:var(--ink)}
+.head-nav a.on{color:#fff;background:linear-gradient(120deg,var(--cyan),var(--violet));border-color:transparent}
+.wrap{max-width:1080px;margin:0 auto;padding:22px clamp(14px,4vw,40px) 70px}
+
+.hub{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.hub-card{
+  position:relative;overflow:hidden;border-radius:20px;padding:24px;
+  border:1px solid var(--line);
+  background:linear-gradient(155deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+  transition:.25s;display:block;
+}
+.hub-card:hover{transform:translateY(-3px);border-color:rgba(139,92,246,.6);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.hub-card .em{font-size:30px}
+.hub-card b{display:block;font-size:18px;margin:10px 0 4px}
+.hub-card i{font-style:normal;color:var(--muted);font-size:12.5px;line-height:1.6}
+.hub-card .go{
+  display:inline-block;margin-top:16px;font-size:12.5px;color:var(--cyan);
+}
+.tip{
+  margin-top:26px;padding:14px 18px;border-radius:14px;font-size:12.5px;color:var(--muted);
+  background:rgba(255,255,255,.04);border:1px solid var(--line);line-height:1.8;
+}
+
+/* 词汇页 */
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.chip{
+  border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);
+  padding:8px 14px;border-radius:999px;font-size:13px;cursor:pointer;font-family:inherit;transition:.2s;
+}
+.chip.active{color:#fff;background:linear-gradient(120deg,rgba(34,211,238,.85),rgba(139,92,246,.85));border-color:transparent}
+.searchbox{
+  margin-left:auto;display:flex;align-items:center;gap:8px;
+  border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:999px;padding:8px 14px;
+}
+.searchbox input{
+  border:0;background:transparent;color:var(--ink);outline:none;font-size:13px;width:190px;font-family:inherit;
+}
+.count{font-size:12px;color:var(--muted);margin-bottom:12px}
+.vlist{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(430px,1fr))}
+.vrow{
+  border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+  background:rgba(255,255,255,.045);display:flex;gap:14px;align-items:flex-start;
+}
+.vrow .w{font-weight:700;font-size:16px;min-width:150px;line-height:1.4}
+.vrow .unit{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 7px;white-space:nowrap}
+.vrow .m{font-size:13.5px;line-height:1.6}
+.vrow .e{font-size:11.5px;color:var(--muted);font-style:italic;line-height:1.55;margin-top:3px}
+.empty{padding:50px 10px;text-align:center;color:var(--muted)}
+
+/* 试卷页 */
+.paper-layout{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:start}
+.paper-nav{position:sticky;top:78px;display:flex;flex-direction:column;gap:6px}
+.paper-nav button{
+  text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.04);
+  color:var(--muted);border-radius:12px;padding:10px 12px;font-size:12.5px;cursor:pointer;
+  font-family:inherit;line-height:1.5;transition:.2s;
+}
+.paper-nav button:hover{color:var(--ink)}
+.paper-nav button.on{color:#fff;background:linear-gradient(120deg,rgba(34,211,238,.8),rgba(139,92,246,.8));border-color:transparent}
+.paper-main{border:1px solid var(--line);border-radius:18px;padding:24px;background:rgba(255,255,255,.035)}
+.paper-main h2{margin:0 0 6px;font-size:21px}
+.paper-main .exam{color:var(--muted);font-size:12px;margin-bottom:18px}
+.sec{margin-top:22px}
+.sec h3{
+  margin:0 0 10px;font-size:14.5px;color:var(--cyan);letter-spacing:.3px;
+  border-left:3px solid var(--violet);padding-left:10px;
+}
+.q{margin:11px 0 6px;font-size:14px;line-height:1.7}
+.q .n{
+  flex:0 0 24px;height:24px;border-radius:8px;background:rgba(139,92,246,.2);
+  color:var(--ink);font-size:11px;display:grid;place-items:center;margin-top:2px;
+}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;margin:0 0 8px 34px}
+.opts span{font-size:13.5px;color:#cfd8f5;line-height:1.7}
+.bank{
+  margin:6px 0 14px;padding:12px 14px;border-radius:12px;
+  border:1px dashed rgba(251,191,36,.45);background:rgba(251,191,36,.07);
+  display:flex;flex-wrap:wrap;gap:8px;
+}
+.bank b{font-size:12px;color:var(--amber);margin-right:4px}
+.bank span{
+  font-size:12px;border-radius:999px;padding:3px 10px;
+  background:rgba(255,255,255,.08);border:1px solid var(--line);
+}
+.para{font-size:14px;line-height:1.85;margin:8px 0;color:#dfe6ff}
+.answers{margin-top:20px;border-top:1px dashed var(--line);padding-top:16px;display:none}
+.answers.on{display:block}
+.answers h3{color:var(--green)}
+.answers p,.answers .para{font-size:13.5px;line-height:1.8}
+.answers .h{font-weight:700;margin-top:10px;color:var(--ink)}
+
+/* ---------- 试卷作答 / 自动改卷 ---------- */
+.score-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  margin:14px 0 6px;padding:12px 16px;border-radius:14px;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);
+  font-size:12.5px;color:var(--muted);line-height:1.7;
+}
+.score-bar b{font-size:19px;color:var(--ink)}
+.score-bar .ok{color:var(--green)}
+.score-bar .bad{color:var(--red)}
+.q{margin:12px 0}
+.q-head{display:flex;gap:10px;font-size:14px;line-height:1.7}
+.q .stem{flex:1;min-width:0}
+.q.correct .n{background:rgba(52,211,153,.25);color:var(--green)}
+.q.wrong .n{background:rgba(251,113,133,.25);color:var(--red)}
+.opt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 4px 34px}
+.opt{
+  display:flex;align-items:center;gap:8px;text-align:left;font-family:inherit;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);color:#dfe6ff;
+  border-radius:10px;padding:8px 12px;font-size:13.5px;cursor:pointer;transition:.15s;
+}
+.opt:hover{border-color:rgba(139,92,246,.55);background:rgba(139,92,246,.1)}
+.opt.sel{border-color:var(--violet);background:rgba(139,92,246,.18)}
+.opt.correct{border-color:var(--green);background:rgba(52,211,153,.14)}
+.opt.wrong{border-color:var(--red);background:rgba(251,113,133,.14)}
+.opt .k{font-weight:700;color:var(--muted);min-width:14px}
+.opt.correct .k{color:var(--green)}
+.opt.wrong .k{color:var(--red)}
+input.fill{
+  width:118px;border:0;border-bottom:2px solid var(--violet);border-radius:6px 6px 0 0;
+  background:rgba(255,255,255,.07);color:#fff;font-size:13.5px;padding:2px 8px;
+  font-family:inherit;outline:none;text-align:center;margin:0 3px;
+}
+input.fill:focus{border-color:var(--cyan);background:rgba(34,211,238,.1)}
+input.fill.ok{border-color:var(--green);color:#a7f3d0;background:rgba(52,211,153,.12)}
+input.fill.bad{border-color:var(--red);color:#fecdd3;background:rgba(251,113,133,.12)}
+.fill-key{font-size:12px;color:var(--green);margin-left:4px;white-space:nowrap}
+.explain{
+  margin-top:18px;border:1px solid rgba(251,113,133,.35);
+  background:rgba(251,113,133,.06);border-radius:14px;padding:16px;display:none;
+}
+.explain.on{display:block}
+.explain h3{color:var(--red);margin:0 0 8px;font-size:15px;border:0;padding:0}
+.exp{border-top:1px dashed var(--line);padding:10px 0 2px;font-size:13px;line-height:1.85}
+.exp:first-of-type{border-top:0}
+.exp .ans{color:var(--green);font-weight:600}
+.exp .you{color:var(--red)}
+.exp .tip{color:var(--muted);display:block;margin-top:3px}
+.exp .line{display:block;color:#cfd8f5;margin-top:3px;font-style:italic}
+
+/* ---------- 试卷错题本 ---------- */
+.wrong-panel{
+  display:none;margin-bottom:16px;padding:16px;border-radius:16px;
+  border:1px solid rgba(251,113,133,.35);background:rgba(251,113,133,.06);
+}
+.wrong-panel.on{display:block}
+.wrong-panel .wp-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.wrong-panel .wp-head h3{margin:0;font-size:15px;color:var(--red)}
+.wrong-panel .wp-head .btn{margin-left:auto}
+.wp-item{border-top:1px dashed var(--line);padding:10px 0;font-size:13px;line-height:1.8}
+.wp-item:first-of-type{border-top:0}
+.wp-item b{color:var(--ink)}
+.wp-item .yp{color:var(--red)}
+.wp-item .ap{color:var(--green)}
+.wp-item .nt{color:var(--muted);display:block;margin-top:2px}
+.wp-item .rm{float:right;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:2px 9px;font-size:11px;cursor:pointer}
+.wp-item .rm:hover{color:var(--red);border-color:var(--red)}
+
+/* ---------- 双击查词 ---------- */
+.wd{border-radius:3px;cursor:pointer;transition:background .15s;touch-action:manipulation}
+.wd:hover{background:rgba(34,211,238,.16)}
+.wd.active{background:rgba(34,211,238,.25)}
+#wp{
+  position:fixed;z-index:120;display:none;min-width:180px;max-width:270px;
+  padding:12px 14px;border-radius:14px;background:rgba(15,20,45,.98);
+  border:1px solid rgba(139,92,246,.65);box-shadow:0 18px 44px rgba(0,0,0,.55);
+  font-size:13px;
+}
+#wp.show{display:block}
+#wp .w{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px}
+#wp .w button{
+  width:28px;height:28px;border-radius:9px;border:1px solid var(--line);
+  background:rgba(255,255,255,.08);color:var(--ink);cursor:pointer;font-size:13px;
+}
+#wp .w button:hover{background:var(--violet)}
+#wp .m{margin-top:7px;color:#e7ecff;line-height:1.65}
+#wp .hint{margin-top:7px;color:var(--muted);font-size:10.5px;line-height:1.6}
+#wp .api{margin-top:7px;color:var(--muted);font-size:12px;line-height:1.65}
+#wp .api b{color:#c7d2fe;font-weight:600}
+.btn{
+  border:0;border-radius:12px;padding:10px 18px;font-family:inherit;font-size:13.5px;
+  cursor:pointer;transition:.2s;font-weight:600;
+}
+.btn.primary{background:linear-gradient(120deg,var(--cyan),var(--violet));color:#fff}
+.btn.ghost{background:rgba(255,255,255,.07);color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:rgba(255,255,255,.14)}
+.btn.mini{padding:6px 12px;font-size:12px;border-radius:9px}
+.paper-ops{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+
+/* 诗词页 */
+.poems{display:grid;gap:18px}
+.poem{border:1px solid var(--line);border-radius:18px;padding:22px;background:rgba(255,255,255,.04)}
+.poem .line{font-size:19px;font-weight:700;line-height:1.6;color:#fff}
+.poem .src{font-size:12px;color:var(--muted);margin:6px 0 14px}
+.poem .orig{
+  font-family:"KaiTi","楷体",serif;font-size:16px;line-height:1.9;color:#e8ecff;
+  padding:12px 16px;border-left:3px solid var(--violet);background:rgba(139,92,246,.08);
+  border-radius:0 12px 12px 0;margin-bottom:14px;
+}
+.poem .en{
+  font-style:italic;font-size:13.5px;line-height:1.8;color:#c7d2fe;
+  padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.05);margin-bottom:12px;
+}
+.poem .lbl{font-size:12px;color:var(--cyan);font-weight:700;margin-right:6px}
+.poem .mean{font-size:13.5px;line-height:1.8}
+.poem .keys{font-size:12.5px;color:var(--muted);line-height:1.8;margin-top:6px}
+
+/* ---------- 精讲表格 ---------- */
+.tbl-wrap{overflow-x:auto;margin:14px 0;border-radius:14px;border:1px solid var(--line)}
+table.kx{width:100%;border-collapse:collapse;min-width:640px;font-size:13px}
+table.kx th,table.kx td{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;line-height:1.75;vertical-align:top}
+table.kx th{background:rgba(139,92,246,.18);color:#fff;font-weight:700;white-space:nowrap}
+table.kx tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+table.kx td:first-child{color:#c7d2fe;font-weight:600}
+table.kx tr:last-child td{border-bottom:0}
+
+/* ---------- 默写练习 ---------- */
+.part-head{
+  margin:26px 0 10px;font-size:17px;font-weight:700;color:#fff;
+  padding-left:12px;border-left:4px solid var(--violet);
+}
+.sec-box{border:1px solid var(--line);border-radius:16px;padding:18px;background:rgba(255,255,255,.035);margin-bottom:16px}
+.sec-box .sec-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.sec-box .sec-head h3{margin:0;font-size:15px;color:var(--cyan);border:0;padding:0}
+.sec-box .qtext{font-size:13.5px;line-height:2;color:#dfe6ff;white-space:pre-wrap}
+.sec-box .qtext .blank{color:var(--amber);letter-spacing:1px}
+.ans-box{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.3);font-size:13px;line-height:1.9;color:#d1fae5;white-space:pre-wrap}
+.ans-box.on{display:block}
+.ans-toggle{margin-left:auto}
+
+/* ---------- 首页内嵌 ---------- */
+.embed-wrap{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.embed-frame{display:block;width:100%;height:calc(100vh - 210px);border:0;background:transparent}
+html.embed .page-head{display:none}
+html.embed body{background:transparent;padding-bottom:8px}
+html.embed .wrap{padding-top:10px}
+
+@media (max-width:820px){  .page-head{padding:10px 14px;gap:8px 10px}
+  .page-head h1{font-size:17px}
+  .back{padding:7px 12px;font-size:12.5px}
+  .head-nav{width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+  .head-nav a{flex:0 0 auto;font-size:12px;padding:6px 12px}
+  .wrap{padding:16px 14px 60px}
+  .paper-layout{grid-template-columns:1fr}
+  .paper-nav{position:static;flex-direction:row;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .paper-nav::-webkit-scrollbar{display:none}
+  .paper-nav button{white-space:nowrap;flex:0 0 auto}
+  .vlist{grid-template-columns:1fr}
+  .vrow{flex-wrap:wrap;gap:8px}
+  .vrow .w{min-width:100%}
+  .opts{grid-template-columns:repeat(2,minmax(0,1fr));margin-left:0;gap:2px 10px}
+  .opts span{font-size:12.5px}
+  .q{font-size:13.5px}
+  .para{font-size:13.5px}
+  .poem .line{font-size:17px;line-height:1.55}
+  .searchbox{margin-left:0;width:100%}
+  .searchbox input{width:100%}
+  .paper-main{padding:18px 14px}
+  .embed-frame{height:calc(100vh - 250px)}
+}
+</style>
+
+</head>
+<body>
+<header class="page-head">
+  <a class="back" href="index.html">← 返回战斗</a>
+  <div><h1>课文好词好句练习</h1></div>
+  <nav class="head-nav"><a href="library.html" class="">资料库</a><a href="vocab.html" class="">168 词汇</a><a href="papers.html" class="">试卷库</a><a href="poems.html" class="">古诗词</a><a href="reading.html" class="">好词好句</a></nav>
+</header>
+
+<main class="wrap">
+  <p class="para" style="color:var(--muted);font-size:12.5px;line-height:1.9">
+    默写 → 选词填空 → 完成句子 → 句型转换 → 搭配翻译 → 词形转换，共 200+ 小题；每个板块都可以先做后对答案。
+  </p>
+  <div class="toolbar" style="margin-bottom:10px"><button class="btn ghost mini" id="expandAll">展开全部答案</button><button class="btn ghost mini" id="collapseAll">收起全部</button><span style="font-size:12px;color:var(--muted)">先默写/做题，再看答案</span></div>
+<h2 class="part-head">第一部分  默写</h2>
+<div class="sec-box">
+<div class="sec-head"><h3>一、固定搭配默写（45 题，中译英）</h3><button class="btn ghost mini ans-toggle" data-ans="固定搭配默写">显示答案</button></div>
+<div class="tbl-wrap"><table class="kx"><tr><td>序号</td><td>单元</td><td>中文释义</td><td>英文（默写）</td></tr><tr><td>1</td><td>Unit 1</td><td>注定要做某事</td><td></td></tr><tr><td>2</td><td>Unit 1</td><td>普通平凡的生活</td><td></td></tr><tr><td>3</td><td>Unit 1</td><td>仍然只是空想</td><td></td></tr><tr><td>4</td><td>Unit 1</td><td>把某事做成、办妥</td><td></td></tr><tr><td>5</td><td>Unit 1</td><td>把自己看作爱做梦的人</td><td></td></tr><tr><td>6</td><td>Unit 1</td><td>使某人为某事做好准备</td><td></td></tr><tr><td>7</td><td>Unit 1</td><td>远远不够</td><td></td></tr><tr><td>8</td><td>Unit 1</td><td>把梦想变成现实</td><td></td></tr><tr><td>9</td><td>Unit 1</td><td>脱离现实、闭门造车</td><td></td></tr><tr><td>10</td><td>Unit 1</td><td>在……基础上发展</td><td></td></tr><tr><td>11</td><td>Unit 1</td><td>为……打下基础</td><td></td></tr><tr><td>12</td><td>Unit 1</td><td>顺利起步、开始运作</td><td></td></tr><tr><td>13</td><td>Unit 1</td><td>在过程中、一路上</td><td></td></tr><tr><td>14</td><td>Unit 1</td><td>感到无比得意、兴奋</td><td></td></tr><tr><td>15</td><td>Unit 2</td><td>迈向卓越</td><td></td></tr><tr><td>16</td><td>Unit 2</td><td>一系列</td><td></td></tr><tr><td>17</td><td>Unit 2</td><td>把……看作……</td><td></td></tr><tr><td>18</td><td>Unit 2</td><td>把某事化为自己的优势</td><td></td></tr><tr><td>19</td><td>Unit 2</td><td>蕴含着机会</td><td></td></tr><tr><td>20</td><td>Unit 2</td><td>学习与成长</td><td></td></tr><tr><td>21</td><td>Unit 2</td><td>注定是、本该是</td><td></td></tr><tr><td>22</td><td>Unit 2</td><td>走出舒适区</td><td></td></tr><tr><td>23</td><td>Unit 2</td><td>结果、因此</td><td></td></tr><tr><td>24</td><td>Unit 2</td><td>值得的经历</td><td></td></tr><tr><td>25</td><td>Unit 3</td><td>独自生活</td><td></td></tr><tr><td>26</td><td>Unit 3</td><td>依靠、依赖</td><td></td></tr><tr><td>27</td><td>Unit 3</td><td>承担适度的风险</td><td></td></tr><tr><td>28</td><td>Unit 3</td><td>对……负责</td><td></td></tr><tr><td>29</td><td>Unit 3</td><td>优点与缺点、利弊</td><td></td></tr><tr><td>30</td><td>Unit 3</td><td>（比较级前）远远、显然</td><td></td></tr><tr><td>31</td><td>Unit 3</td><td>提前</td><td></td></tr><tr><td>32</td><td>Unit 3</td><td>求助于、转而依靠</td><td></td></tr><tr><td>33</td><td>Unit 3</td><td>适应</td><td></td></tr><tr><td>34</td><td>Unit 3</td><td>独自、靠自己</td><td></td></tr><tr><td>35</td><td>Unit 4</td><td>赋予……意义</td><td></td></tr><tr><td>36</td><td>Unit 4</td><td>由……构成／建立</td><td></td></tr><tr><td>37</td><td>Unit 4</td><td>有共同之处</td><td></td></tr><tr><td>38</td><td>Unit 4</td><td>共同点、共识</td><td></td></tr><tr><td>39</td><td>Unit 4</td><td>相互尊重</td><td></td></tr><tr><td>40</td><td>Unit 4</td><td>建立信任</td><td></td></tr><tr><td>41</td><td>Unit 4</td><td>向某人敞开心扉</td><td></td></tr><tr><td>42</td><td>Unit 4</td><td>行动胜过言语</td><td></td></tr><tr><td>43</td><td>Unit 4</td><td>（脸）露出喜色、亮起来</td><td></td></tr><tr><td>44</td><td>Unit 4</td><td>回忆往事</td><td></td></tr><tr><td>45</td><td>Unit 4</td><td>得知……便心满意足</td><td></td></tr></table></div>
+<div class="ans-box" data-ansbox="固定搭配默写"><div class="tbl-wrap"><table class="kx"><tr><td>序号</td><td>中文释义</td><td>英文搭配</td></tr><tr><td>1</td><td>注定要做某事</td><td>be destined for sth</td></tr><tr><td>2</td><td>普通平凡的生活</td><td>an ordinary life</td></tr><tr><td>3</td><td>仍然只是空想</td><td>remain dreams</td></tr><tr><td>4</td><td>把某事做成、办妥</td><td>get sth done</td></tr><tr><td>5</td><td>把自己看作爱做梦的人</td><td>consider oneself a dreamer</td></tr><tr><td>6</td><td>使某人为某事做好准备</td><td>prepare sb for sth</td></tr><tr><td>7</td><td>远远不够</td><td>be far from enough</td></tr><tr><td>8</td><td>把梦想变成现实</td><td>make a dream into reality</td></tr><tr><td>9</td><td>脱离现实、闭门造车</td><td>work in a vacuum</td></tr><tr><td>10</td><td>在……基础上发展</td><td>build on sth</td></tr><tr><td>11</td><td>为……打下基础</td><td>lay the foundation for</td></tr><tr><td>12</td><td>顺利起步、开始运作</td><td>get off the ground</td></tr><tr><td>13</td><td>在过程中、一路上</td><td>along the way</td></tr><tr><td>14</td><td>感到无比得意、兴奋</td><td>on top of the world</td></tr><tr><td>15</td><td>迈向卓越</td><td>make the leap to greatness</td></tr><tr><td>16</td><td>一系列</td><td>a series of</td></tr><tr><td>17</td><td>把……看作……</td><td>view sth as sth</td></tr><tr><td>18</td><td>把某事化为自己的优势</td><td>use sth to one’s advantage</td></tr><tr><td>19</td><td>蕴含着机会</td><td>hold an opportunity</td></tr><tr><td>20</td><td>学习与成长</td><td>learn and grow</td></tr><tr><td>21</td><td>注定是、本该是</td><td>be meant to be</td></tr><tr><td>22</td><td>走出舒适区</td><td>out of one’s comfort zone</td></tr><tr><td>23</td><td>结果、因此</td><td>as a result</td></tr><tr><td>24</td><td>值得的经历</td><td>a worthwhile experience</td></tr><tr><td>25</td><td>独自生活</td><td>live on one’s own</td></tr><tr><td>26</td><td>依靠、依赖</td><td>rely on</td></tr><tr><td>27</td><td>承担适度的风险</td><td>take the appropriate amount of risks</td></tr><tr><td>28</td><td>对……负责</td><td>take responsibility for</td></tr><tr><td>29</td><td>优点与缺点、利弊</td><td>pros and cons</td></tr><tr><td>30</td><td>（比较级前）远远、显然</td><td>by far</td></tr><tr><td>31</td><td>提前</td><td>in advance</td></tr><tr><td>32</td><td>求助于、转而依靠</td><td>fall back on</td></tr><tr><td>33</td><td>适应</td><td>adjust to</td></tr><tr><td>34</td><td>独自、靠自己</td><td>on one’s own</td></tr><tr><td>35</td><td>赋予……意义</td><td>give meaning to</td></tr><tr><td>36</td><td>由……构成／建立</td><td>be constructed by</td></tr><tr><td>37</td><td>有共同之处</td><td>have sth in common</td></tr><tr><td>38</td><td>共同点、共识</td><td>common ground</td></tr><tr><td>39</td><td>相互尊重</td><td>mutual respect</td></tr><tr><td>40</td><td>建立信任</td><td>build trust</td></tr><tr><td>41</td><td>向某人敞开心扉</td><td>open up to sb</td></tr><tr><td>42</td><td>行动胜过言语</td><td>speak louder than words</td></tr><tr><td>43</td><td>（脸）露出喜色、亮起来</td><td>light up</td></tr><tr><td>44</td><td>回忆往事</td><td>walk down memory lane</td></tr><tr><td>45</td><td>得知……便心满意足</td><td>be content in the knowledge that</td></tr></table></div></div>
+</div>
+<div class="sec-box">
+<div class="sec-head"><h3>二、核心词汇默写（30 题）</h3><button class="btn ghost mini ans-toggle" data-ans="核心词汇默写">显示答案</button></div>
+<div class="tbl-wrap"><table class="kx"><tr><td>序号</td><td>词性与释义</td><td>首字母提示</td><td>单词（默写）</td></tr><tr><td>1</td><td>adj. 注定的</td><td>d______</td><td></td></tr><tr><td>2</td><td>adj. 普通的</td><td>o______</td><td></td></tr><tr><td>3</td><td>adj. 具体的</td><td>c______</td><td></td></tr><tr><td>4</td><td>n. 志向、渴望</td><td>a______</td><td></td></tr><tr><td>5</td><td>adj. 最终的</td><td>u______</td><td></td></tr><tr><td>6</td><td>v. 完成、实现</td><td>a______</td><td></td></tr><tr><td>7</td><td>n. 真空；脱离现实的状态</td><td>v______</td><td></td></tr><tr><td>8</td><td>n. 基础</td><td>f______</td><td></td></tr><tr><td>9</td><td>v. 追求</td><td>p______</td><td></td></tr><tr><td>10</td><td>n. 潜力 adj. 潜在的</td><td>p______</td><td></td></tr><tr><td>11</td><td>n. 挑战 v. 向……挑战</td><td>c______</td><td></td></tr><tr><td>12</td><td>n. 令人烦恼的事</td><td>a______</td><td></td></tr><tr><td>13</td><td>n. 机会</td><td>o______</td><td></td></tr><tr><td>14</td><td>n./v. 跳跃、飞跃</td><td>l______</td><td></td></tr><tr><td>15</td><td>n. 一系列（单复同形）</td><td>s______</td><td></td></tr><tr><td>16</td><td>adj. 值得的</td><td>w______</td><td></td></tr><tr><td>17</td><td>n. 优势</td><td>a______</td><td></td></tr><tr><td>18</td><td>adj. 独立的</td><td>i______</td><td></td></tr><tr><td>19</td><td>adj. 适当的</td><td>a______</td><td></td></tr><tr><td>20</td><td>adj. 财务的</td><td>f______</td><td></td></tr><tr><td>21</td><td>n. 预算</td><td>b______</td><td></td></tr><tr><td>22</td><td>n. 优先事项</td><td>p______</td><td></td></tr><tr><td>23</td><td>v. 优先处理</td><td>p______</td><td></td></tr><tr><td>24</td><td>v. 依靠</td><td>r______</td><td></td></tr><tr><td>25</td><td>n. 责任</td><td>r______</td><td></td></tr><tr><td>26</td><td>n. 支柱</td><td>p______</td><td></td></tr><tr><td>27</td><td>n. 共同点</td><td>c______</td><td></td></tr><tr><td>28</td><td>adj. 相互的</td><td>m______</td><td></td></tr><tr><td>29</td><td>adj. 可靠的</td><td>r______</td><td></td></tr><tr><td>30</td><td>n. 联系、联结</td><td>c______</td><td></td></tr></table></div>
+<div class="qtext">要求：根据释义与首字母提示写出单词，注意拼写与词性。</div>
+<div class="ans-box" data-ansbox="核心词汇默写"><div class="tbl-wrap"><table class="kx"><tr><td>序号</td><td>词性与释义</td><td>单词</td></tr><tr><td>1</td><td>adj. 注定的</td><td>destined</td></tr><tr><td>2</td><td>adj. 普通的</td><td>ordinary</td></tr><tr><td>3</td><td>adj. 具体的</td><td>concrete</td></tr><tr><td>4</td><td>n. 志向、渴望</td><td>aspiration</td></tr><tr><td>5</td><td>adj. 最终的</td><td>ultimate</td></tr><tr><td>6</td><td>v. 完成、实现</td><td>accomplish</td></tr><tr><td>7</td><td>n. 真空；脱离现实的状态</td><td>vacuum</td></tr><tr><td>8</td><td>n. 基础</td><td>foundation</td></tr><tr><td>9</td><td>v. 追求</td><td>pursue</td></tr><tr><td>10</td><td>n. 潜力 adj. 潜在的</td><td>potential</td></tr><tr><td>11</td><td>n. 挑战 v. 向……挑战</td><td>challenge</td></tr><tr><td>12</td><td>n. 令人烦恼的事</td><td>annoyance</td></tr><tr><td>13</td><td>n. 机会</td><td>opportunity</td></tr><tr><td>14</td><td>n./v. 跳跃、飞跃</td><td>leap</td></tr><tr><td>15</td><td>n. 一系列（单复同形）</td><td>series</td></tr><tr><td>16</td><td>adj. 值得的</td><td>worthwhile</td></tr><tr><td>17</td><td>n. 优势</td><td>advantage</td></tr><tr><td>18</td><td>adj. 独立的</td><td>independent</td></tr><tr><td>19</td><td>adj. 适当的</td><td>appropriate</td></tr><tr><td>20</td><td>adj. 财务的</td><td>financial</td></tr><tr><td>21</td><td>n. 预算</td><td>budget</td></tr><tr><td>22</td><td>n. 优先事项</td><td>priority</td></tr><tr><td>23</td><td>v. 优先处理</td><td>prioritize</td></tr><tr><td>24</td><td>v. 依靠</td><td>rely</td></tr><tr><td>25</td><td>n. 责任</td><td>responsibility</td></tr><tr><td>26</td><td>n. 支柱</td><td>pillar</td></tr><tr><td>27</td><td>n. 共同点</td><td>commonality</td></tr><tr><td>28</td><td>adj. 相互的</td><td>mutual</td></tr><tr><td>29</td><td>adj. 可靠的</td><td>reliable</td></tr><tr><td>30</td><td>n. 联系、联结</td><td>connection</td></tr></table></div></div>
+</div>
+<div class="sec-box">
+<div class="sec-head"><h3>三、好句默写（10 题）</h3><button class="btn ghost mini ans-toggle" data-ans="好句默写">显示答案</button></div>
+<div class="qtext">要求：根据课文原句填空，每空填一个词或短语。
+1. I’ve always had this feeling that I’m ______ for something big.
+2. Everything that you have done until now should have ______ you for this moment.
+3. Dreams are ______ ______ enough, and making a dream into reality is our ______ goal.
+4. ______ action, dreams will just remain dreams.
+5. Life is ______ to be a series of ______.
+6. Too often we ______ a challenge as an ______.
+7. Being independent means ______ ______ living comfortably but also taking the appropriate amount of ______.
+8. We will never ______ just how much our parents do for us ______ they don’t do it anymore.
+9. Good relationships are constructed by four basic ______: communication, commonalities, ______, and trust.
+10. His actions rang ______ than any ______ words.</div>
+<div class="ans-box" data-ansbox="好句默写">1. destined
+2. prepared
+3. far from / ultimate
+4. Without
+5. meant / challenges
+6. view / annoyance
+7. not only / risks
+8. realize / until
+9. pillars / respect
+10. louder / spoken</div>
+</div>
+<h2 class="part-head">第二部分  固定搭配在句中练</h2>
+<div class="sec-box">
+<div class="sec-head"><h3>一、选词填空（30 题）</h3><button class="btn ghost mini ans-toggle" data-ans="选词填空">显示答案</button></div>
+<div class="qtext">方框选词：be destined for；an ordinary life；remain dreams；get sth done；prepare sb for；be far from enough；in a vacuum；build on；lay the foundation for；get off the ground；along the way；on top of the world；make the leap to greatness；view … as；use … to one’s advantage；out of one’s comfort zone；pros and cons；by far；in advance；fall back on；make sth into reality；a series of；consider oneself a dreamer；hold an opportunity；be meant to be；as a result；take responsibility for；have … in common；give meaning to；mutual respect
+要求：从方框中选择合适的搭配填空，必要时改变动词形式。
+1. She believes she ______ a great future, so she works hard every day.
+2. He doesn’t want ______; he wants to change something.
+3. Without action, all our beautiful plans will ______.
+4. We need a clear plan to ______ the work ______ on time.
+5. Good teachers ______ students ______ future challenges.
+6. Good intentions alone are ______; real action is needed.
+7. Important decisions should not be made ______.
+8. Great writers ______ the work of those who came before them.
+9. Today’s small efforts will ______ a better tomorrow.
+10. After months of preparation, the project finally ______.
+11. We may fail many times ______, but we should never give up.
+12. When the results came out, she felt ______.
+13. If you want to ______, you must first accept challenges.
+14. We should ______ difficulties ______ chances to grow.
+15. Wise people know how to ______ failure ______.
+16. Travelling alone pushed me ______.
+17. Before buying a laptop, compare the ______ of each model.
+18. This is ______ the best solution we have.
+19. Please book your tickets ______ to avoid disappointment.
+20. When plans fail, we can ______ our past experience.
+21. Step by step, she ______ her dream ______.
+22. Life is ______ challenges, big and small.
+23. He has always ______ a dreamer since childhood.
+24. Every difficulty may ______ a chance to grow.
+25. Life ______ ______ a journey full of surprises.
+26. He missed the train; ______ ______, he was late for the interview.
+27. Everyone should ______ ______ ______ his or her own choices.
+28. The two sisters ______ a love of music ______.
+29. Helping others can ______ ______ ______ our own life.
+30. A healthy friendship is built on ______ ______.</div>
+<div class="ans-box" data-ansbox="选词填空">1. is destined for
+2. an ordinary life
+3. remain dreams
+4. get … done
+5. prepare … for
+6. far from enough
+7. in a vacuum
+8. build on
+9. lay the foundation for
+10. got off the ground
+11. along the way
+12. on top of the world
+13. make the leap to greatness
+14. view … as
+15. use … to their advantage
+16. out of my comfort zone
+17. pros and cons
+18. by far
+19. in advance
+20. fall back on
+21. made … into reality
+22. a series of
+23. considered himself
+24. hold
+25. is meant to be
+26. as a result
+27. take responsibility for
+28. have … in common
+29. give meaning to
+30. mutual respect</div>
+</div>
+<div class="sec-box">
+<div class="sec-head"><h3>二、完成句子（30 题）</h3><button class="btn ghost mini ans-toggle" data-ans="完成句子">显示答案</button></div>
+<div class="qtext">要求：根据中文提示补全英文句子，每空填一个词或短语。
+1. 没有行动，梦想只会停留在空想。
+Without ______, dreams will just remain ______.
+2. 人生注定是一连串的挑战。
+Life ______ ______ ______ a series of challenges.
+3. 我们常常把挑战看作一件烦心事。
+Too often we ______ a challenge ______ an annoyance.
+4. 独立不仅意味着舒适地生活，还要承担适度的风险。
+Being independent means ______ ______ living comfortably ______ ______ taking the appropriate amount of ______.
+5. 直到父母不再为我们操劳，我们才懂得他们付出了多少。
+We will ______ realize how much our parents do for us ______ they don’t do it anymore.
+6. 独自居住和住在家里各有利弊。
+______ living on your own ______ living at home have pros and cons.
+7. 良好的关系由四大支柱构成。
+Good relationships ______ ______ by four basic pillars.
+8. 他的行动胜过任何言语。
+His actions ______ ______ than any spoken words.
+9. 如果你也想迈向卓越……
+If you want to ______ the ______ to greatness …
+10. 什么会让这次经历变得值得？
+______ would make this a ______ experience?
+11. 我们应当把挑战看作成长的机会。
+We should ______ challenges ______ chances to grow.
+12. 聪明人懂得把失败化为自己的优势。
+Wise people know how to ______ failure ______ ______.
+13. 这些努力正在为将来打下基础。
+These efforts ______ ______ the foundation for the future.
+14. 走出舒适区并不容易。
+It is not easy to step ______ ______ ______ ______.
+15. 买电脑之前，请先比较利弊。
+Before buying a computer, please compare the ______ ______ ______.
+16. 这是目前为止最好的方案。
+This is ______ ______ the best plan so far.
+17. 请提前把票订好。
+Please book the tickets ______ ______.
+18. 计划失败时，我们可以依靠过去的经验。
+When the plan fails, we can ______ ______ ______ our past experience.
+19. 听到好消息时，她的眼睛亮了起来。
+Her eyes ______ ______ at the good news.
+20. 独自生活让我学会了依靠自己。
+Living alone taught me to ______ ______ myself.
+21. 他一直把自己看作一个爱做梦的人。
+He has always ______ ______ ______ ______.
+22. 每一次困难都可能蕴含着成长的机会。
+Every difficulty may ______ ______ ______ to grow.
+23. 结果，他错过了最后一班车。
+______ ______ ______, he missed the last bus.
+24. 每个人都应对自己的选择负责。
+Everyone should ______ ______ ______ his or her own choices.
+25. 姐妹俩在音乐方面有很多共同之处。
+The two sisters ______ a lot ______ ______ in music.
+26. 帮助他人可以赋予我们的生活意义。
+Helping others can ______ ______ ______ our life.
+27. 良好的关系建立在相互尊重之上。
+Good relationships are built on ______ ______.
+28. 一点一点地，她把梦想变成了现实。
+Step by step, she ______ her dream ______ ______.
+29. 独自生活并不容易，但能让人成长。
+Living ______ ______ ______ is not easy, but it helps us grow.
+30. 最终，他们向对方敞开了心扉。
+In the end, they ______ ______ ______ each other.</div>
+<div class="ans-box" data-ansbox="完成句子">1. action / dreams
+2. is meant to be
+3. view … as
+4. not only / but also / risks
+5. never / until
+6. Both / and
+7. are constructed
+8. ring louder
+9. make / leap
+10. What / worthwhile
+11. view … as
+12. use … to their advantage
+13. are laying
+14. out of one’s comfort zone
+15. pros and cons
+16. by far
+17. in advance
+18. fall back on
+19. lit up
+20. rely on
+21. considered himself a dreamer
+22. hold an opportunity
+23. As a result
+24. take responsibility for
+25. have … in common
+26. give meaning to
+27. mutual respect
+28. made … into reality
+29. on one’s own
+30. opened up to</div>
+</div>
+<div class="sec-box">
+<div class="sec-head"><h3>三、句型转换与仿写（30 题）</h3><button class="btn ghost mini ans-toggle" data-ans="句型转换与仿写">显示答案</button></div>
+<div class="qtext">要求：按括号中的要求改写句子，保持原意不变。
+1. 用 What if 提问：I may fail.
+______ ______ I fail?
+2. 用 It is + adj. + to do 改写：To let your dreams be dreams is easy.
+______ ______ easy ______ let your dreams be dreams.
+3. 用 not … until 改写：He realized his parents’ love only after they stopped helping him.
+He ______ realize his parents’ love ______ they stopped helping him.
+4. 用 not only … but also 合并：It means living comfortably. It also means taking risks.
+It means ______ ______ living comfortably ______ ______ taking risks.
+5. 用 both … and 合并：Living on your own has pros and cons. Living at home has pros and cons too.
+______ living on your own ______ living at home have pros and cons.
+6. 用 view … as 改写：We often think a challenge is an annoyance.
+We often ______ a challenge ______ an annoyance.
+7. 用比较级表最高级改写：No spoken words are louder than his actions.
+His actions ring ______ than ______ spoken words.
+8. 改为完全倒装：Great responsibility comes with great power.
+With great power ______ great responsibility.
+9. 用 What if 提问：The plan may fail.
+______ ______ the plan fails?
+10. 用 It is + adj. + to do 改写：To work in a vacuum is impossible.
+______ ______ impossible ______ work in a vacuum.
+11. 用 not … until 改写：She understood the value of time only after she started working.
+She ______ understand the value of time ______ she started working.
+12. 用 not only … but also 合并：Action helps us reach goals. Action also helps us grow.
+Action ______ ______ helps us reach goals ______ ______ helps us grow.
+13. 用 both … and 合并：Living alone has advantages. Living at home has advantages too.
+______ living alone ______ living at home have advantages.
+14. 用 view … as 改写：Many students think a challenge is a burden.
+Many students ______ a challenge ______ a burden.
+15. 用比较级表最高级改写：No one in the class works harder than Lily.
+Lily works harder than ______ ______ student in the class.
+16. 改为完全倒装：A great opportunity comes with every challenge.
+With every challenge ______ a great opportunity.
+17. 用 What if 提问：I don’t have enough time.
+______ ______ I don’t have enough time?
+18. 用 What if 提问：We can’t get the money.
+______ ______ we can’t get the money?
+19. 用 It is + adj. + to do 改写：To live on your own is not easy.
+______ ______ not easy ______ live on your own.
+20. 用 It is + adj. + to do 改写：To keep a balance between study and life is important.
+______ ______ important ______ keep a balance between study and life.
+21. 用 not … until 改写：He went to bed only after he finished the report.
+He ______ go to bed ______ he finished the report.
+22. 用 not only … but also 合并：Challenges make us stronger. Challenges teach us patience.
+Challenges ______ ______ make us stronger ______ ______ teach us patience.
+23. 用 both … and 合并：Action is important. Patience is important.
+______ action ______ patience are important.
+24. 用 view … as 改写：She thinks failure is a chance to learn.
+She ______ failure ______ a chance to learn.
+25. 用 view … as 改写：Many people think independence is freedom.
+Many people ______ independence ______ freedom.
+26. 用比较级表最高级改写：No challenge is harder than this one.
+This challenge is harder than ______ ______ challenge.
+27. 改为完全倒装：A new problem came with the new term.
+With the new term ______ a new problem.
+28. 用动名词作主语改写：It is important to take action.
+______ ______ is important.
+29. 用 it 形式主语改写：Making a dream into reality takes time.
+______ ______ time ______ make a dream into reality.
+30. 用 not … until 改写：We realized our parents’ love only after we left home.
+We ______ realize our parents’ love ______ we left home.</div>
+<div class="ans-box" data-ansbox="句型转换与仿写">1. What if
+2. It is / to
+3. didn’t / until
+4. not only / but also
+5. Both / and
+6. view … as
+7. louder / any
+8. comes
+9. What if
+10. It is / to
+11. didn’t / until
+12. not only / but also
+13. Both / and
+14. view … as
+15. any other
+16. comes
+17. What if
+18. What if
+19. It is / to
+20. It is / to
+21. didn’t / until
+22. not only / but also
+23. Both / and
+24. views … as
+25. view … as
+26. any other
+27. came
+28. Taking action
+29. It takes / to
+30. didn’t / until</div>
+</div>
+<div class="sec-box">
+<div class="sec-head"><h3>四、用所给搭配翻译句子（30 题）</h3><button class="btn ghost mini ans-toggle" data-ans="搭配翻译">显示答案</button></div>
+<div class="qtext">要求：翻译下列句子，必须用上括号中的搭配。
+1. 我一直觉得自己注定要成就一番大事。（be destined for）
+2. 每一项小行动都能为将来打下基础。（lay the foundation for）
+3. 我们应当把困难化为优势。（use … to one’s advantage）
+4. 独自生活时，我们只能依靠自己。（rely on）
+5. 每个人都应为自己的行为负责。（take responsibility for）
+6. 这两个人有不少共同之处。（have … in common）
+7. 当她听到好消息时，脸上露出了喜色。（light up）
+8. 遇到问题时，可以依靠自己的判断。（fall back on）
+9. 行动胜过言语。（speak louder than words）
+10. 良好的关系需要相互尊重与信任。（mutual respect）
+11. 经过多次讨论，这个项目终于顺利启动了。（get off the ground）
+12. 一路上我们会遇到许多挑战。（along the way）
+13. 收到录取通知时，她觉得自己站在世界之巅。（on top of the world）
+14. 学会独立意味着要走出舒适区。（out of one’s comfort zone）
+15. 我们应该把批评化为自己的优势。（use … to one’s advantage）
+16. 这是目前为止最精彩的部分。（by far）
+17. 请提前告诉我你的决定。（in advance）
+18. 每当遇到困难，我都会依靠家人。（fall back on）
+19. 良好的关系赋予生活意义。（give meaning to）
+20. 两个人都喜欢音乐，因此有很多共同之处。（have … in common）
+21. 他一步步把想法变成了现实。（make … into reality）
+22. 人生本就是一连串的挑战。（a series of）
+23. 每个人都应对自己的选择负责。（take responsibility for）
+24. 这两个朋友有很多共同点。（have … in common）
+25. 帮助别人也能赋予我们的生活意义。（give meaning to）
+26. 相互尊重是友谊的基础。（mutual respect）
+27. 困难往往蕴含着机会。（hold an opportunity）
+28. 结果，她决定重新开始。（as a result）
+29. 他独自生活了三年。（on one’s own）
+30. 她终于向朋友敞开了心扉。（open up to）</div>
+<div class="ans-box" data-ansbox="搭配翻译">1. I’ve always felt that I’m destined for something big.
+2. Every small action can lay the foundation for the future.
+3. We should use difficulties to our advantage.
+4. When living on our own, we can only rely on ourselves.
+5. Everyone should take responsibility for his or her own actions.
+6. The two of them have a lot in common.
+7. Her face lit up when she heard the good news.
+8. When problems arise, you can fall back on your own judgment.
+9. Actions speak louder than words.
+10. Good relationships need mutual respect and trust.
+11. After much discussion, the project finally got off the ground.
+12. We will meet many challenges along the way.
+13. When she received the admission letter, she felt on top of the world.
+14. Learning to be independent means stepping out of one’s comfort zone.
+15. We should use criticism to our advantage.
+16. This is by far the most exciting part.
+17. Please tell me your decision in advance.
+18. Whenever I meet difficulties, I fall back on my family.
+19. Good relationships give meaning to life.
+20. Both of them like music, so they have a lot in common.
+21. Step by step, he made his idea into reality.
+22. Life is meant to be a series of challenges.
+23. Everyone should take responsibility for his or her own choices.
+24. These two friends have a lot in common.
+25. Helping others can also give meaning to our life.
+26. Mutual respect is the foundation of friendship.
+27. Difficulties often hold an opportunity.
+28. As a result, she decided to start over.
+29. He lived on his own for three years.
+30. She finally opened up to her friends.</div>
+</div>
+<h2 class="part-head">第三部分  核心词汇变形</h2>
+<div class="sec-box">
+<div class="sec-head"><h3>一、词形变化总表（20 组，先记全再做题）</h3></div>
+<div class="tbl-wrap"><table class="kx"><tr><td>原词与词义</td><td>名词</td><td>形容词</td><td>副词</td><td>动词</td></tr><tr><td>destiny  n. 命运</td><td>destiny  命运</td><td>destined  注定的</td><td>—</td><td>—</td></tr><tr><td>ordinary  adj. 普通的</td><td>—</td><td>ordinary  普通的</td><td>ordinarily  通常</td><td>—</td></tr><tr><td>aspire  v. 渴望</td><td>aspiration  志向、渴望</td><td>aspiring  有抱负的</td><td>—</td><td>aspire  渴望</td></tr><tr><td>ultimate  adj. 最终的</td><td>—</td><td>ultimate  最终的</td><td>ultimately  最终</td><td>—</td></tr><tr><td>accomplish  v. 完成</td><td>accomplishment  成就</td><td>accomplished  有造诣的</td><td>—</td><td>accomplish  完成</td></tr><tr><td>pursue  v. 追求</td><td>pursuit  追求</td><td>—</td><td>—</td><td>pursue  追求</td></tr><tr><td>potential  n./adj. 潜力</td><td>potential  潜力</td><td>potential  潜在的</td><td>potentially  潜在地</td><td>—</td></tr><tr><td>challenge  n./v. 挑战</td><td>challenge  挑战</td><td>challenging  有挑战性的；challenged 受到挑战的</td><td>—</td><td>challenge  挑战</td></tr><tr><td>annoy  v. 使烦恼</td><td>annoyance  烦恼、烦扰</td><td>annoying  令人烦的；annoyed 感到烦的</td><td>—</td><td>annoy  使烦恼</td></tr><tr><td>independent  adj. 独立的</td><td>independence  独立</td><td>independent  独立的</td><td>independently  独立地</td><td>—</td></tr><tr><td>appropriate  adj. 适当的</td><td>appropriateness  适当</td><td>appropriate  适当的</td><td>appropriately  恰当地</td><td>—</td></tr><tr><td>finance  n./v. 财政</td><td>finance  财政、资金</td><td>financial  财务的</td><td>financially  在经济上</td><td>finance  为……提供资金</td></tr><tr><td>priority  n. 优先</td><td>priority  优先事项</td><td>prior  先前的</td><td>—</td><td>prioritize  优先处理</td></tr><tr><td>rely  v. 依靠</td><td>reliance  依赖；reliability 可靠性</td><td>reliable  可靠的</td><td>reliably  可靠地</td><td>rely  依靠</td></tr><tr><td>responsible  adj. 负责的</td><td>responsibility  责任；response 回应</td><td>responsible  负责的</td><td>responsibly  负责地</td><td>respond  回应</td></tr><tr><td>construct  v. 建造</td><td>construction  建造、建筑</td><td>constructive  建设性的</td><td>constructively  建设性地</td><td>construct  建造</td></tr><tr><td>common  adj. 共同的</td><td>commonality  共同点</td><td>common  共同的；uncommon 罕见的</td><td>commonly  通常</td><td>—</td></tr><tr><td>mutual  adj. 相互的</td><td>mutuality  相互性</td><td>mutual  相互的</td><td>mutually  相互地</td><td>—</td></tr><tr><td>connect  v. 连接</td><td>connection  联系</td><td>connected  有关联的</td><td>—</td><td>connect  连接</td></tr><tr><td>worth  adj./n. 值得</td><td>worth  价值</td><td>worthwhile  值得的；worthy 值得的；worthless 无价值的</td><td>—</td><td>—</td></tr></table></div>
+<div class="qtext">记忆提示：名词常见后缀 -tion / -ment / -ity / -ness；形容词常见 -ive / -able / -ful / -ous；副词一律 -ly。</div>
+</div>
+<div class="sec-box">
+<div class="sec-head"><h3>二、词形转换（53 题）</h3><button class="btn ghost mini ans-toggle" data-ans="词形转换">显示答案</button></div>
+<div class="qtext">要求：用括号内单词的适当形式填空；同一组词的多种变形都要会写，注意词性与句子成分。
+1. She firmly believes that she is ______ (destiny) to become a writer.
+2. No one can escape his own ______ (destiny), whether rich or poor.
+3. He is just an ______ (ordinary) man with an extraordinary dream.
+4. ______ (ordinary), I don’t stay up late on weekdays.
+5. Her greatest ______ (aspire) is to open a studio of her own.
+6. He is an ______ (aspire) young actor who never gives up.
+7. Many students ______ (aspire) to study abroad after graduation.
+8. ______ (ultimate), success depends on what we do every day.
+9. Our ______ (ultimate) goal is to help more students learn well.
+10. Finishing the project on time was a real ______ (accomplish).
+11. She is an ______ (accomplish) pianist who has won many prizes.
+12. We can ______ (accomplish) far more by working together.
+13. He went to Beijing in ______ (pursue) of his dream.
+14. She decided to ______ (pursue) a career in fashion design.
+15. Every child has great ______ (potential) waiting to be developed.
+16. This new material is ______ (potential) dangerous to health.
+17. Learning to live alone is a ______ (challenge) experience for freshmen.
+18. He felt ______ (challenge) by the difficult task at first.
+19. The real ______ (challenge) is to keep a balance between study and life.
+20. The noise from upstairs is really ______ (annoy).
+21. She was ______ (annoy) by his rude words and walked away.
+22. Much to my ______ (annoy), the bus was late again.
+23. College life helps students develop their ______ (independent).
+24. She now lives ______ (independent) of her parents.
+25. Please choose an ______ (appropriate) topic for your speech.
+26. He was dressed quite ______ (appropriate) for the party.
+27. The ______ (appropriate) of his joke depends on the situation.
+28. The company is in serious ______ (finance) trouble.
+29. After two years of work, he became ______ (finance) independent.
+30. Study should always be your first ______ (priority).
+31. You need to ______ (priority) your tasks every morning.
+32. ______ (prior) experience is not required for this job.
+33. He is a ______ (rely) friend whom you can always trust.
+34. We place great ______ (rely) on our smartphones today.
+35. The machine works ______ (rely) day and night.
+36. The ______ (rely) of the data matters a lot in research.
+37. Parents should teach children to be ______ (responsible).
+38. Everyone must act ______ (responsible) online.
+39. He took full ______ (responsible) for the mistake.
+40. She ______ (response) to my email at once.
+41. The ______ (construct) of the new library will start in May.
+42. Please give me some ______ (construct) advice.
+43. They finally ______ (construct) a bridge across the river.
+44. Honesty is ______ (common) regarded as a virtue.
+45. Despite their differences, they found a sense of ______ (common).
+46. Such heavy snow is ______ (common) in this area.
+47. Respect between friends must be ______ (mutual).
+48. They ______ (mutual) agreed to end the argument.
+49. A good ______ (connect) between teacher and students needs trust.
+50. These two problems are closely ______ (connect).
+51. The trip to the village was a ______ (worth) experience.
+52. This old bike is practically ______ (worth) now.
+53. She is a ______ (worth) opponent you should respect.</div>
+<div class="ans-box" data-ansbox="词形转换">1. destined
+2. destiny
+3. ordinary
+4. Ordinarily
+5. aspiration
+6. aspiring
+7. aspire
+8. Ultimately
+9. ultimate
+10. accomplishment
+11. accomplished
+12. accomplish
+13. pursuit
+14. pursue
+15. potential
+16. potentially
+17. challenging
+18. challenged
+19. challenge
+20. annoying
+21. annoyed
+22. annoyance
+23. independence
+24. independently
+25. appropriate
+26. appropriately
+27. appropriateness
+28. financial
+29. financially
+30. priority
+31. prioritize
+32. Prior
+33. reliable
+34. reliance
+35. reliably
+36. reliability
+37. responsible
+38. responsibly
+39. responsibility
+40. responded
+41. construction
+42. constructive
+43. constructed
+44. commonly
+45. commonality
+46. uncommon
+47. mutual
+48. mutually
+49. connection
+50. connected
+51. worthwhile
+52. worthless
+53. worthy</div>
+</div>
+</main>
+<script>
+document.querySelectorAll(".ans-toggle").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const key = btn.dataset.ans;
+    const box = document.querySelector('.ans-box[data-ansbox="' + key + '"]');
+    if (!box) return;
+    const on = box.classList.toggle("on");
+    btn.textContent = on ? "收起答案" : "显示答案";
+  });
+});
+document.getElementById("expandAll").onclick = () => {
+  document.querySelectorAll(".ans-box").forEach(b => b.classList.add("on"));
+  document.querySelectorAll(".ans-toggle").forEach(b => b.textContent = "收起答案");
+};
+document.getElementById("collapseAll").onclick = () => {
+  document.querySelectorAll(".ans-box").forEach(b => b.classList.remove("on"));
+  document.querySelectorAll(".ans-toggle").forEach(b => b.textContent = "显示答案");
+};
+</script>
+
+<script>
+try {
+  if (location.search.indexOf("embed") >= 0) document.documentElement.classList.add("embed");
+} catch (e) {}
+</script>
+</body>
+</html>
