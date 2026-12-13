@@ -310,7 +310,55 @@ html.embed .wrap{padding-top:10px}
   table.kx th,table.kx td{padding:7px 9px}
 }
 </style>
-
+<style>
+.prac-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.prac-progress{flex:1;min-width:180px}
+.prac-progress .bar-line{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px}
+.prac-progress .bar{height:7px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.prac-progress .bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .3s}
+.mods{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none}
+.mods::-webkit-scrollbar{display:none}
+.mod-chip{flex:0 0 auto;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);border-radius:999px;padding:8px 14px;font-size:12.5px;font-family:inherit;cursor:pointer;transition:.2s;white-space:nowrap}
+.mod-chip b{color:var(--ink);font-weight:600}
+.mod-chip.active{color:#fff;background:linear-gradient(120deg,rgba(34,211,238,.85),rgba(139,92,246,.85));border-color:transparent}
+.mod-head{margin-bottom:10px}
+.mod-head h2{margin:0 0 4px;font-size:18px}
+.mod-head p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.7}
+.mod-ops{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:12px 14px;border-radius:12px;border:1px dashed rgba(251,191,36,.45);background:rgba(251,191,36,.07)}
+.bank span{font-size:12px;border-radius:999px;padding:3px 10px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.item{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.04);margin-bottom:10px;transition:.2s}
+.item.ok{border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.07)}
+.item.bad{border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.06)}
+.item .qhead{display:flex;gap:10px;font-size:14px;line-height:1.85;color:#e6ecff}
+.item .n{flex:0 0 26px;height:24px;border-radius:8px;background:rgba(139,92,246,.22);display:grid;place-items:center;font-size:11px;margin-top:3px}
+.item .cn{color:var(--muted);font-size:12.5px;line-height:1.7;margin:2px 0 4px}
+.item .blankline{margin:8px 0 2px}
+.item input.p-in{
+  width:100%;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);
+  color:var(--ink);font-size:14px;padding:9px 12px;font-family:inherit;outline:none;
+}
+.item input.p-in:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(139,92,246,.15)}
+.item input.p-in.ok{border-color:var(--green);background:rgba(52,211,153,.1)}
+.item input.p-in.bad{border-color:var(--red);background:rgba(251,113,133,.1)}
+.item input.inline{
+  width:108px;height:30px;display:inline-block;margin:0 3px;text-align:center;vertical-align:middle;
+  border:0;border-bottom:2px solid var(--violet);border-radius:4px 4px 0 0;
+  background:rgba(255,255,255,.07);color:#fff;font-size:14px;padding:2px 6px;font-family:inherit;outline:none;
+}
+.item input.inline:focus{border-color:var(--cyan)}
+.item input.inline.ok{border-color:var(--green);color:#a7f3d0}
+.item input.inline.bad{border-color:var(--red);color:#fecdd3}
+.item .blank{color:var(--amber);letter-spacing:1px}
+.hint{color:var(--amber);font-size:12px;margin:0 2px;white-space:nowrap}
+.item .ops{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.item .fb{font-size:12.5px;line-height:1.7;margin-top:8px;display:none}
+.item .fb.on{display:block}
+.item .fb.ok{color:var(--green)}
+.item .fb.bad{color:var(--red)}
+.item .fb .ref{color:#a7f3d0}
+.table-toggle{margin-top:14px}
+</style>
 </head>
 <body>
 <header class="page-head">
@@ -320,501 +368,260 @@ html.embed .wrap{padding-top:10px}
 </header>
 
 <main class="wrap">
-  <p class="para" style="color:var(--muted);font-size:12.5px;line-height:1.9">
-    默写 → 选词填空 → 完成句子 → 句型转换 → 搭配翻译 → 词形转换，共 200+ 小题；每个板块都可以先做后对答案。
-  </p>
-  <div class="toolbar" style="margin-bottom:10px"><button class="btn ghost mini" id="expandAll">展开全部答案</button><button class="btn ghost mini" id="collapseAll">收起全部</button><span style="font-size:12px;color:var(--muted)">先默写/做题，再看答案</span></div>
-<h2 class="part-head">第一部分  默写</h2>
-<div class="sec-box">
-<div class="sec-head"><h3>一、固定搭配默写（45 题，中译英）</h3><button class="btn ghost mini ans-toggle" data-ans="固定搭配默写">显示答案</button></div>
-<div class="tbl-wrap"><table class="kx"><tr><th>序号</th><th>单元</th><th>中文释义</th><th>英文（默写）</th></tr><tr><td>1</td><td>Unit 1</td><td>注定要做某事</td><td></td></tr><tr><td>2</td><td>Unit 1</td><td>普通平凡的生活</td><td></td></tr><tr><td>3</td><td>Unit 1</td><td>仍然只是空想</td><td></td></tr><tr><td>4</td><td>Unit 1</td><td>把某事做成、办妥</td><td></td></tr><tr><td>5</td><td>Unit 1</td><td>把自己看作爱做梦的人</td><td></td></tr><tr><td>6</td><td>Unit 1</td><td>使某人为某事做好准备</td><td></td></tr><tr><td>7</td><td>Unit 1</td><td>远远不够</td><td></td></tr><tr><td>8</td><td>Unit 1</td><td>把梦想变成现实</td><td></td></tr><tr><td>9</td><td>Unit 1</td><td>脱离现实、闭门造车</td><td></td></tr><tr><td>10</td><td>Unit 1</td><td>在……基础上发展</td><td></td></tr><tr><td>11</td><td>Unit 1</td><td>为……打下基础</td><td></td></tr><tr><td>12</td><td>Unit 1</td><td>顺利起步、开始运作</td><td></td></tr><tr><td>13</td><td>Unit 1</td><td>在过程中、一路上</td><td></td></tr><tr><td>14</td><td>Unit 1</td><td>感到无比得意、兴奋</td><td></td></tr><tr><td>15</td><td>Unit 2</td><td>迈向卓越</td><td></td></tr><tr><td>16</td><td>Unit 2</td><td>一系列</td><td></td></tr><tr><td>17</td><td>Unit 2</td><td>把……看作……</td><td></td></tr><tr><td>18</td><td>Unit 2</td><td>把某事化为自己的优势</td><td></td></tr><tr><td>19</td><td>Unit 2</td><td>蕴含着机会</td><td></td></tr><tr><td>20</td><td>Unit 2</td><td>学习与成长</td><td></td></tr><tr><td>21</td><td>Unit 2</td><td>注定是、本该是</td><td></td></tr><tr><td>22</td><td>Unit 2</td><td>走出舒适区</td><td></td></tr><tr><td>23</td><td>Unit 2</td><td>结果、因此</td><td></td></tr><tr><td>24</td><td>Unit 2</td><td>值得的经历</td><td></td></tr><tr><td>25</td><td>Unit 3</td><td>独自生活</td><td></td></tr><tr><td>26</td><td>Unit 3</td><td>依靠、依赖</td><td></td></tr><tr><td>27</td><td>Unit 3</td><td>承担适度的风险</td><td></td></tr><tr><td>28</td><td>Unit 3</td><td>对……负责</td><td></td></tr><tr><td>29</td><td>Unit 3</td><td>优点与缺点、利弊</td><td></td></tr><tr><td>30</td><td>Unit 3</td><td>（比较级前）远远、显然</td><td></td></tr><tr><td>31</td><td>Unit 3</td><td>提前</td><td></td></tr><tr><td>32</td><td>Unit 3</td><td>求助于、转而依靠</td><td></td></tr><tr><td>33</td><td>Unit 3</td><td>适应</td><td></td></tr><tr><td>34</td><td>Unit 3</td><td>独自、靠自己</td><td></td></tr><tr><td>35</td><td>Unit 4</td><td>赋予……意义</td><td></td></tr><tr><td>36</td><td>Unit 4</td><td>由……构成／建立</td><td></td></tr><tr><td>37</td><td>Unit 4</td><td>有共同之处</td><td></td></tr><tr><td>38</td><td>Unit 4</td><td>共同点、共识</td><td></td></tr><tr><td>39</td><td>Unit 4</td><td>相互尊重</td><td></td></tr><tr><td>40</td><td>Unit 4</td><td>建立信任</td><td></td></tr><tr><td>41</td><td>Unit 4</td><td>向某人敞开心扉</td><td></td></tr><tr><td>42</td><td>Unit 4</td><td>行动胜过言语</td><td></td></tr><tr><td>43</td><td>Unit 4</td><td>（脸）露出喜色、亮起来</td><td></td></tr><tr><td>44</td><td>Unit 4</td><td>回忆往事</td><td></td></tr><tr><td>45</td><td>Unit 4</td><td>得知……便心满意足</td><td></td></tr></table></div>
-<div class="ans-box" data-ansbox="固定搭配默写"><div class="tbl-wrap"><table class="kx"><tr><th>序号</th><th>中文释义</th><th>英文搭配</th></tr><tr><td>1</td><td>注定要做某事</td><td>be destined for sth</td></tr><tr><td>2</td><td>普通平凡的生活</td><td>an ordinary life</td></tr><tr><td>3</td><td>仍然只是空想</td><td>remain dreams</td></tr><tr><td>4</td><td>把某事做成、办妥</td><td>get sth done</td></tr><tr><td>5</td><td>把自己看作爱做梦的人</td><td>consider oneself a dreamer</td></tr><tr><td>6</td><td>使某人为某事做好准备</td><td>prepare sb for sth</td></tr><tr><td>7</td><td>远远不够</td><td>be far from enough</td></tr><tr><td>8</td><td>把梦想变成现实</td><td>make a dream into reality</td></tr><tr><td>9</td><td>脱离现实、闭门造车</td><td>work in a vacuum</td></tr><tr><td>10</td><td>在……基础上发展</td><td>build on sth</td></tr><tr><td>11</td><td>为……打下基础</td><td>lay the foundation for</td></tr><tr><td>12</td><td>顺利起步、开始运作</td><td>get off the ground</td></tr><tr><td>13</td><td>在过程中、一路上</td><td>along the way</td></tr><tr><td>14</td><td>感到无比得意、兴奋</td><td>on top of the world</td></tr><tr><td>15</td><td>迈向卓越</td><td>make the leap to greatness</td></tr><tr><td>16</td><td>一系列</td><td>a series of</td></tr><tr><td>17</td><td>把……看作……</td><td>view sth as sth</td></tr><tr><td>18</td><td>把某事化为自己的优势</td><td>use sth to one’s advantage</td></tr><tr><td>19</td><td>蕴含着机会</td><td>hold an opportunity</td></tr><tr><td>20</td><td>学习与成长</td><td>learn and grow</td></tr><tr><td>21</td><td>注定是、本该是</td><td>be meant to be</td></tr><tr><td>22</td><td>走出舒适区</td><td>out of one’s comfort zone</td></tr><tr><td>23</td><td>结果、因此</td><td>as a result</td></tr><tr><td>24</td><td>值得的经历</td><td>a worthwhile experience</td></tr><tr><td>25</td><td>独自生活</td><td>live on one’s own</td></tr><tr><td>26</td><td>依靠、依赖</td><td>rely on</td></tr><tr><td>27</td><td>承担适度的风险</td><td>take the appropriate amount of risks</td></tr><tr><td>28</td><td>对……负责</td><td>take responsibility for</td></tr><tr><td>29</td><td>优点与缺点、利弊</td><td>pros and cons</td></tr><tr><td>30</td><td>（比较级前）远远、显然</td><td>by far</td></tr><tr><td>31</td><td>提前</td><td>in advance</td></tr><tr><td>32</td><td>求助于、转而依靠</td><td>fall back on</td></tr><tr><td>33</td><td>适应</td><td>adjust to</td></tr><tr><td>34</td><td>独自、靠自己</td><td>on one’s own</td></tr><tr><td>35</td><td>赋予……意义</td><td>give meaning to</td></tr><tr><td>36</td><td>由……构成／建立</td><td>be constructed by</td></tr><tr><td>37</td><td>有共同之处</td><td>have sth in common</td></tr><tr><td>38</td><td>共同点、共识</td><td>common ground</td></tr><tr><td>39</td><td>相互尊重</td><td>mutual respect</td></tr><tr><td>40</td><td>建立信任</td><td>build trust</td></tr><tr><td>41</td><td>向某人敞开心扉</td><td>open up to sb</td></tr><tr><td>42</td><td>行动胜过言语</td><td>speak louder than words</td></tr><tr><td>43</td><td>（脸）露出喜色、亮起来</td><td>light up</td></tr><tr><td>44</td><td>回忆往事</td><td>walk down memory lane</td></tr><tr><td>45</td><td>得知……便心满意足</td><td>be content in the knowledge that</td></tr></table></div></div>
-</div>
-<div class="sec-box">
-<div class="sec-head"><h3>二、核心词汇默写（30 题）</h3><button class="btn ghost mini ans-toggle" data-ans="核心词汇默写">显示答案</button></div>
-<div class="tbl-wrap"><table class="kx"><tr><th>序号</th><th>词性与释义</th><th>首字母提示</th><th>单词（默写）</th></tr><tr><td>1</td><td>adj. 注定的</td><td>d______</td><td></td></tr><tr><td>2</td><td>adj. 普通的</td><td>o______</td><td></td></tr><tr><td>3</td><td>adj. 具体的</td><td>c______</td><td></td></tr><tr><td>4</td><td>n. 志向、渴望</td><td>a______</td><td></td></tr><tr><td>5</td><td>adj. 最终的</td><td>u______</td><td></td></tr><tr><td>6</td><td>v. 完成、实现</td><td>a______</td><td></td></tr><tr><td>7</td><td>n. 真空；脱离现实的状态</td><td>v______</td><td></td></tr><tr><td>8</td><td>n. 基础</td><td>f______</td><td></td></tr><tr><td>9</td><td>v. 追求</td><td>p______</td><td></td></tr><tr><td>10</td><td>n. 潜力 adj. 潜在的</td><td>p______</td><td></td></tr><tr><td>11</td><td>n. 挑战 v. 向……挑战</td><td>c______</td><td></td></tr><tr><td>12</td><td>n. 令人烦恼的事</td><td>a______</td><td></td></tr><tr><td>13</td><td>n. 机会</td><td>o______</td><td></td></tr><tr><td>14</td><td>n./v. 跳跃、飞跃</td><td>l______</td><td></td></tr><tr><td>15</td><td>n. 一系列（单复同形）</td><td>s______</td><td></td></tr><tr><td>16</td><td>adj. 值得的</td><td>w______</td><td></td></tr><tr><td>17</td><td>n. 优势</td><td>a______</td><td></td></tr><tr><td>18</td><td>adj. 独立的</td><td>i______</td><td></td></tr><tr><td>19</td><td>adj. 适当的</td><td>a______</td><td></td></tr><tr><td>20</td><td>adj. 财务的</td><td>f______</td><td></td></tr><tr><td>21</td><td>n. 预算</td><td>b______</td><td></td></tr><tr><td>22</td><td>n. 优先事项</td><td>p______</td><td></td></tr><tr><td>23</td><td>v. 优先处理</td><td>p______</td><td></td></tr><tr><td>24</td><td>v. 依靠</td><td>r______</td><td></td></tr><tr><td>25</td><td>n. 责任</td><td>r______</td><td></td></tr><tr><td>26</td><td>n. 支柱</td><td>p______</td><td></td></tr><tr><td>27</td><td>n. 共同点</td><td>c______</td><td></td></tr><tr><td>28</td><td>adj. 相互的</td><td>m______</td><td></td></tr><tr><td>29</td><td>adj. 可靠的</td><td>r______</td><td></td></tr><tr><td>30</td><td>n. 联系、联结</td><td>c______</td><td></td></tr></table></div>
-<div class="qtext">要求：根据释义与首字母提示写出单词，注意拼写与词性。</div>
-<div class="ans-box" data-ansbox="核心词汇默写"><div class="tbl-wrap"><table class="kx"><tr><th>序号</th><th>词性与释义</th><th>单词</th></tr><tr><td>1</td><td>adj. 注定的</td><td>destined</td></tr><tr><td>2</td><td>adj. 普通的</td><td>ordinary</td></tr><tr><td>3</td><td>adj. 具体的</td><td>concrete</td></tr><tr><td>4</td><td>n. 志向、渴望</td><td>aspiration</td></tr><tr><td>5</td><td>adj. 最终的</td><td>ultimate</td></tr><tr><td>6</td><td>v. 完成、实现</td><td>accomplish</td></tr><tr><td>7</td><td>n. 真空；脱离现实的状态</td><td>vacuum</td></tr><tr><td>8</td><td>n. 基础</td><td>foundation</td></tr><tr><td>9</td><td>v. 追求</td><td>pursue</td></tr><tr><td>10</td><td>n. 潜力 adj. 潜在的</td><td>potential</td></tr><tr><td>11</td><td>n. 挑战 v. 向……挑战</td><td>challenge</td></tr><tr><td>12</td><td>n. 令人烦恼的事</td><td>annoyance</td></tr><tr><td>13</td><td>n. 机会</td><td>opportunity</td></tr><tr><td>14</td><td>n./v. 跳跃、飞跃</td><td>leap</td></tr><tr><td>15</td><td>n. 一系列（单复同形）</td><td>series</td></tr><tr><td>16</td><td>adj. 值得的</td><td>worthwhile</td></tr><tr><td>17</td><td>n. 优势</td><td>advantage</td></tr><tr><td>18</td><td>adj. 独立的</td><td>independent</td></tr><tr><td>19</td><td>adj. 适当的</td><td>appropriate</td></tr><tr><td>20</td><td>adj. 财务的</td><td>financial</td></tr><tr><td>21</td><td>n. 预算</td><td>budget</td></tr><tr><td>22</td><td>n. 优先事项</td><td>priority</td></tr><tr><td>23</td><td>v. 优先处理</td><td>prioritize</td></tr><tr><td>24</td><td>v. 依靠</td><td>rely</td></tr><tr><td>25</td><td>n. 责任</td><td>responsibility</td></tr><tr><td>26</td><td>n. 支柱</td><td>pillar</td></tr><tr><td>27</td><td>n. 共同点</td><td>commonality</td></tr><tr><td>28</td><td>adj. 相互的</td><td>mutual</td></tr><tr><td>29</td><td>adj. 可靠的</td><td>reliable</td></tr><tr><td>30</td><td>n. 联系、联结</td><td>connection</td></tr></table></div></div>
-</div>
-<div class="sec-box">
-<div class="sec-head"><h3>三、好句默写（10 题）</h3><button class="btn ghost mini ans-toggle" data-ans="好句默写">显示答案</button></div>
-<div class="qtext">要求：根据课文原句填空，每空填一个词或短语。
-1. I’ve always had this feeling that I’m ______ for something big.
-2. Everything that you have done until now should have ______ you for this moment.
-3. Dreams are ______ ______ enough, and making a dream into reality is our ______ goal.
-4. ______ action, dreams will just remain dreams.
-5. Life is ______ to be a series of ______.
-6. Too often we ______ a challenge as an ______.
-7. Being independent means ______ ______ living comfortably but also taking the appropriate amount of ______.
-8. We will never ______ just how much our parents do for us ______ they don’t do it anymore.
-9. Good relationships are constructed by four basic ______: communication, commonalities, ______, and trust.
-10. His actions rang ______ than any ______ words.</div>
-<div class="ans-box" data-ansbox="好句默写">1. destined
-2. prepared
-3. far from / ultimate
-4. Without
-5. meant / challenges
-6. view / annoyance
-7. not only / risks
-8. realize / until
-9. pillars / respect
-10. louder / spoken</div>
-</div>
-<h2 class="part-head">第二部分  固定搭配在句中练</h2>
-<div class="sec-box">
-<div class="sec-head"><h3>一、选词填空（30 题）</h3><button class="btn ghost mini ans-toggle" data-ans="选词填空">显示答案</button></div>
-<div class="qtext">方框选词：be destined for；an ordinary life；remain dreams；get sth done；prepare sb for；be far from enough；in a vacuum；build on；lay the foundation for；get off the ground；along the way；on top of the world；make the leap to greatness；view … as；use … to one’s advantage；out of one’s comfort zone；pros and cons；by far；in advance；fall back on；make sth into reality；a series of；consider oneself a dreamer；hold an opportunity；be meant to be；as a result；take responsibility for；have … in common；give meaning to；mutual respect
-要求：从方框中选择合适的搭配填空，必要时改变动词形式。
-1. She believes she ______ a great future, so she works hard every day.
-2. He doesn’t want ______; he wants to change something.
-3. Without action, all our beautiful plans will ______.
-4. We need a clear plan to ______ the work ______ on time.
-5. Good teachers ______ students ______ future challenges.
-6. Good intentions alone are ______; real action is needed.
-7. Important decisions should not be made ______.
-8. Great writers ______ the work of those who came before them.
-9. Today’s small efforts will ______ a better tomorrow.
-10. After months of preparation, the project finally ______.
-11. We may fail many times ______, but we should never give up.
-12. When the results came out, she felt ______.
-13. If you want to ______, you must first accept challenges.
-14. We should ______ difficulties ______ chances to grow.
-15. Wise people know how to ______ failure ______.
-16. Travelling alone pushed me ______.
-17. Before buying a laptop, compare the ______ of each model.
-18. This is ______ the best solution we have.
-19. Please book your tickets ______ to avoid disappointment.
-20. When plans fail, we can ______ our past experience.
-21. Step by step, she ______ her dream ______.
-22. Life is ______ challenges, big and small.
-23. He has always ______ a dreamer since childhood.
-24. Every difficulty may ______ a chance to grow.
-25. Life ______ ______ a journey full of surprises.
-26. He missed the train; ______ ______, he was late for the interview.
-27. Everyone should ______ ______ ______ his or her own choices.
-28. The two sisters ______ a love of music ______.
-29. Helping others can ______ ______ ______ our own life.
-30. A healthy friendship is built on ______ ______.</div>
-<div class="ans-box" data-ansbox="选词填空">1. is destined for
-2. an ordinary life
-3. remain dreams
-4. get … done
-5. prepare … for
-6. far from enough
-7. in a vacuum
-8. build on
-9. lay the foundation for
-10. got off the ground
-11. along the way
-12. on top of the world
-13. make the leap to greatness
-14. view … as
-15. use … to their advantage
-16. out of my comfort zone
-17. pros and cons
-18. by far
-19. in advance
-20. fall back on
-21. made … into reality
-22. a series of
-23. considered himself
-24. hold
-25. is meant to be
-26. as a result
-27. take responsibility for
-28. have … in common
-29. give meaning to
-30. mutual respect</div>
-</div>
-<div class="sec-box">
-<div class="sec-head"><h3>二、完成句子（30 题）</h3><button class="btn ghost mini ans-toggle" data-ans="完成句子">显示答案</button></div>
-<div class="qtext">要求：根据中文提示补全英文句子，每空填一个词或短语。
-1. 没有行动，梦想只会停留在空想。
-Without ______, dreams will just remain ______.
-2. 人生注定是一连串的挑战。
-Life ______ ______ ______ a series of challenges.
-3. 我们常常把挑战看作一件烦心事。
-Too often we ______ a challenge ______ an annoyance.
-4. 独立不仅意味着舒适地生活，还要承担适度的风险。
-Being independent means ______ ______ living comfortably ______ ______ taking the appropriate amount of ______.
-5. 直到父母不再为我们操劳，我们才懂得他们付出了多少。
-We will ______ realize how much our parents do for us ______ they don’t do it anymore.
-6. 独自居住和住在家里各有利弊。
-______ living on your own ______ living at home have pros and cons.
-7. 良好的关系由四大支柱构成。
-Good relationships ______ ______ by four basic pillars.
-8. 他的行动胜过任何言语。
-His actions ______ ______ than any spoken words.
-9. 如果你也想迈向卓越……
-If you want to ______ the ______ to greatness …
-10. 什么会让这次经历变得值得？
-______ would make this a ______ experience?
-11. 我们应当把挑战看作成长的机会。
-We should ______ challenges ______ chances to grow.
-12. 聪明人懂得把失败化为自己的优势。
-Wise people know how to ______ failure ______ ______.
-13. 这些努力正在为将来打下基础。
-These efforts ______ ______ the foundation for the future.
-14. 走出舒适区并不容易。
-It is not easy to step ______ ______ ______ ______.
-15. 买电脑之前，请先比较利弊。
-Before buying a computer, please compare the ______ ______ ______.
-16. 这是目前为止最好的方案。
-This is ______ ______ the best plan so far.
-17. 请提前把票订好。
-Please book the tickets ______ ______.
-18. 计划失败时，我们可以依靠过去的经验。
-When the plan fails, we can ______ ______ ______ our past experience.
-19. 听到好消息时，她的眼睛亮了起来。
-Her eyes ______ ______ at the good news.
-20. 独自生活让我学会了依靠自己。
-Living alone taught me to ______ ______ myself.
-21. 他一直把自己看作一个爱做梦的人。
-He has always ______ ______ ______ ______.
-22. 每一次困难都可能蕴含着成长的机会。
-Every difficulty may ______ ______ ______ to grow.
-23. 结果，他错过了最后一班车。
-______ ______ ______, he missed the last bus.
-24. 每个人都应对自己的选择负责。
-Everyone should ______ ______ ______ his or her own choices.
-25. 姐妹俩在音乐方面有很多共同之处。
-The two sisters ______ a lot ______ ______ in music.
-26. 帮助他人可以赋予我们的生活意义。
-Helping others can ______ ______ ______ our life.
-27. 良好的关系建立在相互尊重之上。
-Good relationships are built on ______ ______.
-28. 一点一点地，她把梦想变成了现实。
-Step by step, she ______ her dream ______ ______.
-29. 独自生活并不容易，但能让人成长。
-Living ______ ______ ______ is not easy, but it helps us grow.
-30. 最终，他们向对方敞开了心扉。
-In the end, they ______ ______ ______ each other.</div>
-<div class="ans-box" data-ansbox="完成句子">1. action / dreams
-2. is meant to be
-3. view … as
-4. not only / but also / risks
-5. never / until
-6. Both / and
-7. are constructed
-8. ring louder
-9. make / leap
-10. What / worthwhile
-11. view … as
-12. use … to their advantage
-13. are laying
-14. out of one’s comfort zone
-15. pros and cons
-16. by far
-17. in advance
-18. fall back on
-19. lit up
-20. rely on
-21. considered himself a dreamer
-22. hold an opportunity
-23. As a result
-24. take responsibility for
-25. have … in common
-26. give meaning to
-27. mutual respect
-28. made … into reality
-29. on one’s own
-30. opened up to</div>
-</div>
-<div class="sec-box">
-<div class="sec-head"><h3>三、句型转换与仿写（30 题）</h3><button class="btn ghost mini ans-toggle" data-ans="句型转换与仿写">显示答案</button></div>
-<div class="qtext">要求：按括号中的要求改写句子，保持原意不变。
-1. 用 What if 提问：I may fail.
-______ ______ I fail?
-2. 用 It is + adj. + to do 改写：To let your dreams be dreams is easy.
-______ ______ easy ______ let your dreams be dreams.
-3. 用 not … until 改写：He realized his parents’ love only after they stopped helping him.
-He ______ realize his parents’ love ______ they stopped helping him.
-4. 用 not only … but also 合并：It means living comfortably. It also means taking risks.
-It means ______ ______ living comfortably ______ ______ taking risks.
-5. 用 both … and 合并：Living on your own has pros and cons. Living at home has pros and cons too.
-______ living on your own ______ living at home have pros and cons.
-6. 用 view … as 改写：We often think a challenge is an annoyance.
-We often ______ a challenge ______ an annoyance.
-7. 用比较级表最高级改写：No spoken words are louder than his actions.
-His actions ring ______ than ______ spoken words.
-8. 改为完全倒装：Great responsibility comes with great power.
-With great power ______ great responsibility.
-9. 用 What if 提问：The plan may fail.
-______ ______ the plan fails?
-10. 用 It is + adj. + to do 改写：To work in a vacuum is impossible.
-______ ______ impossible ______ work in a vacuum.
-11. 用 not … until 改写：She understood the value of time only after she started working.
-She ______ understand the value of time ______ she started working.
-12. 用 not only … but also 合并：Action helps us reach goals. Action also helps us grow.
-Action ______ ______ helps us reach goals ______ ______ helps us grow.
-13. 用 both … and 合并：Living alone has advantages. Living at home has advantages too.
-______ living alone ______ living at home have advantages.
-14. 用 view … as 改写：Many students think a challenge is a burden.
-Many students ______ a challenge ______ a burden.
-15. 用比较级表最高级改写：No one in the class works harder than Lily.
-Lily works harder than ______ ______ student in the class.
-16. 改为完全倒装：A great opportunity comes with every challenge.
-With every challenge ______ a great opportunity.
-17. 用 What if 提问：I don’t have enough time.
-______ ______ I don’t have enough time?
-18. 用 What if 提问：We can’t get the money.
-______ ______ we can’t get the money?
-19. 用 It is + adj. + to do 改写：To live on your own is not easy.
-______ ______ not easy ______ live on your own.
-20. 用 It is + adj. + to do 改写：To keep a balance between study and life is important.
-______ ______ important ______ keep a balance between study and life.
-21. 用 not … until 改写：He went to bed only after he finished the report.
-He ______ go to bed ______ he finished the report.
-22. 用 not only … but also 合并：Challenges make us stronger. Challenges teach us patience.
-Challenges ______ ______ make us stronger ______ ______ teach us patience.
-23. 用 both … and 合并：Action is important. Patience is important.
-______ action ______ patience are important.
-24. 用 view … as 改写：She thinks failure is a chance to learn.
-She ______ failure ______ a chance to learn.
-25. 用 view … as 改写：Many people think independence is freedom.
-Many people ______ independence ______ freedom.
-26. 用比较级表最高级改写：No challenge is harder than this one.
-This challenge is harder than ______ ______ challenge.
-27. 改为完全倒装：A new problem came with the new term.
-With the new term ______ a new problem.
-28. 用动名词作主语改写：It is important to take action.
-______ ______ is important.
-29. 用 it 形式主语改写：Making a dream into reality takes time.
-______ ______ time ______ make a dream into reality.
-30. 用 not … until 改写：We realized our parents’ love only after we left home.
-We ______ realize our parents’ love ______ we left home.</div>
-<div class="ans-box" data-ansbox="句型转换与仿写">1. What if
-2. It is / to
-3. didn’t / until
-4. not only / but also
-5. Both / and
-6. view … as
-7. louder / any
-8. comes
-9. What if
-10. It is / to
-11. didn’t / until
-12. not only / but also
-13. Both / and
-14. view … as
-15. any other
-16. comes
-17. What if
-18. What if
-19. It is / to
-20. It is / to
-21. didn’t / until
-22. not only / but also
-23. Both / and
-24. views … as
-25. view … as
-26. any other
-27. came
-28. Taking action
-29. It takes / to
-30. didn’t / until</div>
-</div>
-<div class="sec-box">
-<div class="sec-head"><h3>四、用所给搭配翻译句子（30 题）</h3><button class="btn ghost mini ans-toggle" data-ans="搭配翻译">显示答案</button></div>
-<div class="qtext">要求：翻译下列句子，必须用上括号中的搭配。
-1. 我一直觉得自己注定要成就一番大事。（be destined for）
-2. 每一项小行动都能为将来打下基础。（lay the foundation for）
-3. 我们应当把困难化为优势。（use … to one’s advantage）
-4. 独自生活时，我们只能依靠自己。（rely on）
-5. 每个人都应为自己的行为负责。（take responsibility for）
-6. 这两个人有不少共同之处。（have … in common）
-7. 当她听到好消息时，脸上露出了喜色。（light up）
-8. 遇到问题时，可以依靠自己的判断。（fall back on）
-9. 行动胜过言语。（speak louder than words）
-10. 良好的关系需要相互尊重与信任。（mutual respect）
-11. 经过多次讨论，这个项目终于顺利启动了。（get off the ground）
-12. 一路上我们会遇到许多挑战。（along the way）
-13. 收到录取通知时，她觉得自己站在世界之巅。（on top of the world）
-14. 学会独立意味着要走出舒适区。（out of one’s comfort zone）
-15. 我们应该把批评化为自己的优势。（use … to one’s advantage）
-16. 这是目前为止最精彩的部分。（by far）
-17. 请提前告诉我你的决定。（in advance）
-18. 每当遇到困难，我都会依靠家人。（fall back on）
-19. 良好的关系赋予生活意义。（give meaning to）
-20. 两个人都喜欢音乐，因此有很多共同之处。（have … in common）
-21. 他一步步把想法变成了现实。（make … into reality）
-22. 人生本就是一连串的挑战。（a series of）
-23. 每个人都应对自己的选择负责。（take responsibility for）
-24. 这两个朋友有很多共同点。（have … in common）
-25. 帮助别人也能赋予我们的生活意义。（give meaning to）
-26. 相互尊重是友谊的基础。（mutual respect）
-27. 困难往往蕴含着机会。（hold an opportunity）
-28. 结果，她决定重新开始。（as a result）
-29. 他独自生活了三年。（on one’s own）
-30. 她终于向朋友敞开了心扉。（open up to）</div>
-<div class="ans-box" data-ansbox="搭配翻译">1. I’ve always felt that I’m destined for something big.
-2. Every small action can lay the foundation for the future.
-3. We should use difficulties to our advantage.
-4. When living on our own, we can only rely on ourselves.
-5. Everyone should take responsibility for his or her own actions.
-6. The two of them have a lot in common.
-7. Her face lit up when she heard the good news.
-8. When problems arise, you can fall back on your own judgment.
-9. Actions speak louder than words.
-10. Good relationships need mutual respect and trust.
-11. After much discussion, the project finally got off the ground.
-12. We will meet many challenges along the way.
-13. When she received the admission letter, she felt on top of the world.
-14. Learning to be independent means stepping out of one’s comfort zone.
-15. We should use criticism to our advantage.
-16. This is by far the most exciting part.
-17. Please tell me your decision in advance.
-18. Whenever I meet difficulties, I fall back on my family.
-19. Good relationships give meaning to life.
-20. Both of them like music, so they have a lot in common.
-21. Step by step, he made his idea into reality.
-22. Life is meant to be a series of challenges.
-23. Everyone should take responsibility for his or her own choices.
-24. These two friends have a lot in common.
-25. Helping others can also give meaning to our life.
-26. Mutual respect is the foundation of friendship.
-27. Difficulties often hold an opportunity.
-28. As a result, she decided to start over.
-29. He lived on his own for three years.
-30. She finally opened up to her friends.</div>
-</div>
-<h2 class="part-head">第三部分  核心词汇变形</h2>
-<div class="sec-box">
-<div class="sec-head"><h3>一、词形变化总表（20 组，先记全再做题）</h3></div>
-<div class="tbl-wrap"><table class="kx"><tr><th>原词与词义</th><th>名词</th><th>形容词</th><th>副词</th><th>动词</th></tr><tr><td>destiny  n. 命运</td><td>destiny  命运</td><td>destined  注定的</td><td>—</td><td>—</td></tr><tr><td>ordinary  adj. 普通的</td><td>—</td><td>ordinary  普通的</td><td>ordinarily  通常</td><td>—</td></tr><tr><td>aspire  v. 渴望</td><td>aspiration  志向、渴望</td><td>aspiring  有抱负的</td><td>—</td><td>aspire  渴望</td></tr><tr><td>ultimate  adj. 最终的</td><td>—</td><td>ultimate  最终的</td><td>ultimately  最终</td><td>—</td></tr><tr><td>accomplish  v. 完成</td><td>accomplishment  成就</td><td>accomplished  有造诣的</td><td>—</td><td>accomplish  完成</td></tr><tr><td>pursue  v. 追求</td><td>pursuit  追求</td><td>—</td><td>—</td><td>pursue  追求</td></tr><tr><td>potential  n./adj. 潜力</td><td>potential  潜力</td><td>potential  潜在的</td><td>potentially  潜在地</td><td>—</td></tr><tr><td>challenge  n./v. 挑战</td><td>challenge  挑战</td><td>challenging  有挑战性的；challenged 受到挑战的</td><td>—</td><td>challenge  挑战</td></tr><tr><td>annoy  v. 使烦恼</td><td>annoyance  烦恼、烦扰</td><td>annoying  令人烦的；annoyed 感到烦的</td><td>—</td><td>annoy  使烦恼</td></tr><tr><td>independent  adj. 独立的</td><td>independence  独立</td><td>independent  独立的</td><td>independently  独立地</td><td>—</td></tr><tr><td>appropriate  adj. 适当的</td><td>appropriateness  适当</td><td>appropriate  适当的</td><td>appropriately  恰当地</td><td>—</td></tr><tr><td>finance  n./v. 财政</td><td>finance  财政、资金</td><td>financial  财务的</td><td>financially  在经济上</td><td>finance  为……提供资金</td></tr><tr><td>priority  n. 优先</td><td>priority  优先事项</td><td>prior  先前的</td><td>—</td><td>prioritize  优先处理</td></tr><tr><td>rely  v. 依靠</td><td>reliance  依赖；reliability 可靠性</td><td>reliable  可靠的</td><td>reliably  可靠地</td><td>rely  依靠</td></tr><tr><td>responsible  adj. 负责的</td><td>responsibility  责任；response 回应</td><td>responsible  负责的</td><td>responsibly  负责地</td><td>respond  回应</td></tr><tr><td>construct  v. 建造</td><td>construction  建造、建筑</td><td>constructive  建设性的</td><td>constructively  建设性地</td><td>construct  建造</td></tr><tr><td>common  adj. 共同的</td><td>commonality  共同点</td><td>common  共同的；uncommon 罕见的</td><td>commonly  通常</td><td>—</td></tr><tr><td>mutual  adj. 相互的</td><td>mutuality  相互性</td><td>mutual  相互的</td><td>mutually  相互地</td><td>—</td></tr><tr><td>connect  v. 连接</td><td>connection  联系</td><td>connected  有关联的</td><td>—</td><td>connect  连接</td></tr><tr><td>worth  adj./n. 值得</td><td>worth  价值</td><td>worthwhile  值得的；worthy 值得的；worthless 无价值的</td><td>—</td><td>—</td></tr></table></div>
-<div class="qtext">记忆提示：名词常见后缀 -tion / -ment / -ity / -ness；形容词常见 -ive / -able / -ful / -ous；副词一律 -ly。</div>
-</div>
-<div class="sec-box">
-<div class="sec-head"><h3>二、词形转换（53 题）</h3><button class="btn ghost mini ans-toggle" data-ans="词形转换">显示答案</button></div>
-<div class="qtext">要求：用括号内单词的适当形式填空；同一组词的多种变形都要会写，注意词性与句子成分。
-1. She firmly believes that she is ______ (destiny) to become a writer.
-2. No one can escape his own ______ (destiny), whether rich or poor.
-3. He is just an ______ (ordinary) man with an extraordinary dream.
-4. ______ (ordinary), I don’t stay up late on weekdays.
-5. Her greatest ______ (aspire) is to open a studio of her own.
-6. He is an ______ (aspire) young actor who never gives up.
-7. Many students ______ (aspire) to study abroad after graduation.
-8. ______ (ultimate), success depends on what we do every day.
-9. Our ______ (ultimate) goal is to help more students learn well.
-10. Finishing the project on time was a real ______ (accomplish).
-11. She is an ______ (accomplish) pianist who has won many prizes.
-12. We can ______ (accomplish) far more by working together.
-13. He went to Beijing in ______ (pursue) of his dream.
-14. She decided to ______ (pursue) a career in fashion design.
-15. Every child has great ______ (potential) waiting to be developed.
-16. This new material is ______ (potential) dangerous to health.
-17. Learning to live alone is a ______ (challenge) experience for freshmen.
-18. He felt ______ (challenge) by the difficult task at first.
-19. The real ______ (challenge) is to keep a balance between study and life.
-20. The noise from upstairs is really ______ (annoy).
-21. She was ______ (annoy) by his rude words and walked away.
-22. Much to my ______ (annoy), the bus was late again.
-23. College life helps students develop their ______ (independent).
-24. She now lives ______ (independent) of her parents.
-25. Please choose an ______ (appropriate) topic for your speech.
-26. He was dressed quite ______ (appropriate) for the party.
-27. The ______ (appropriate) of his joke depends on the situation.
-28. The company is in serious ______ (finance) trouble.
-29. After two years of work, he became ______ (finance) independent.
-30. Study should always be your first ______ (priority).
-31. You need to ______ (priority) your tasks every morning.
-32. ______ (prior) experience is not required for this job.
-33. He is a ______ (rely) friend whom you can always trust.
-34. We place great ______ (rely) on our smartphones today.
-35. The machine works ______ (rely) day and night.
-36. The ______ (rely) of the data matters a lot in research.
-37. Parents should teach children to be ______ (responsible).
-38. Everyone must act ______ (responsible) online.
-39. He took full ______ (responsible) for the mistake.
-40. She ______ (response) to my email at once.
-41. The ______ (construct) of the new library will start in May.
-42. Please give me some ______ (construct) advice.
-43. They finally ______ (construct) a bridge across the river.
-44. Honesty is ______ (common) regarded as a virtue.
-45. Despite their differences, they found a sense of ______ (common).
-46. Such heavy snow is ______ (common) in this area.
-47. Respect between friends must be ______ (mutual).
-48. They ______ (mutual) agreed to end the argument.
-49. A good ______ (connect) between teacher and students needs trust.
-50. These two problems are closely ______ (connect).
-51. The trip to the village was a ______ (worth) experience.
-52. This old bike is practically ______ (worth) now.
-53. She is a ______ (worth) opponent you should respect.</div>
-<div class="ans-box" data-ansbox="词形转换">1. destined
-2. destiny
-3. ordinary
-4. Ordinarily
-5. aspiration
-6. aspiring
-7. aspire
-8. Ultimately
-9. ultimate
-10. accomplishment
-11. accomplished
-12. accomplish
-13. pursuit
-14. pursue
-15. potential
-16. potentially
-17. challenging
-18. challenged
-19. challenge
-20. annoying
-21. annoyed
-22. annoyance
-23. independence
-24. independently
-25. appropriate
-26. appropriately
-27. appropriateness
-28. financial
-29. financially
-30. priority
-31. prioritize
-32. Prior
-33. reliable
-34. reliance
-35. reliably
-36. reliability
-37. responsible
-38. responsibly
-39. responsibility
-40. responded
-41. construction
-42. constructive
-43. constructed
-44. commonly
-45. commonality
-46. uncommon
-47. mutual
-48. mutually
-49. connection
-50. connected
-51. worthwhile
-52. worthless
-53. worthy</div>
-</div>
+  <div class="prac-top">
+    <div class="prac-progress">
+      <div class="bar-line"><span>总进度</span><span id="overallTxt">0 / 0</span></div>
+      <div class="bar"><i id="overallBar"></i></div>
+    </div>
+    <span style="font-size:12px;color:var(--muted)">先做后对答案，错题当场重写一遍</span>
+  </div>
+  <div class="mods" id="mods"></div>
+  <div id="modView"></div>
 </main>
 <script>
-document.querySelectorAll(".ans-toggle").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const key = btn.dataset.ans;
-    const box = document.querySelector('.ans-box[data-ansbox="' + key + '"]');
-    if (!box) return;
-    const on = box.classList.toggle("on");
-    btn.textContent = on ? "收起答案" : "显示答案";
-  });
-});
-document.getElementById("expandAll").onclick = () => {
-  document.querySelectorAll(".ans-box").forEach(b => b.classList.add("on"));
-  document.querySelectorAll(".ans-toggle").forEach(b => b.textContent = "收起答案");
-};
-document.getElementById("collapseAll").onclick = () => {
-  document.querySelectorAll(".ans-box").forEach(b => b.classList.remove("on"));
-  document.querySelectorAll(".ans-toggle").forEach(b => b.textContent = "显示答案");
-};
-</script>
 
+const DATA = {"modules":[{"id":"phrases","name":"固定搭配默写","tip":"看中文释义，写出英文搭配。","type":"text","items":[{"n":"1","prompt":"注定要做某事","sub":"Unit 1","answer":"be destined for sth"},{"n":"2","prompt":"普通平凡的生活","sub":"Unit 1","answer":"an ordinary life"},{"n":"3","prompt":"仍然只是空想","sub":"Unit 1","answer":"remain dreams"},{"n":"4","prompt":"把某事做成、办妥","sub":"Unit 1","answer":"get sth done"},{"n":"5","prompt":"把自己看作爱做梦的人","sub":"Unit 1","answer":"consider oneself a dreamer"},{"n":"6","prompt":"使某人为某事做好准备","sub":"Unit 1","answer":"prepare sb for sth"},{"n":"7","prompt":"远远不够","sub":"Unit 1","answer":"be far from enough"},{"n":"8","prompt":"把梦想变成现实","sub":"Unit 1","answer":"make a dream into reality"},{"n":"9","prompt":"脱离现实、闭门造车","sub":"Unit 1","answer":"work in a vacuum"},{"n":"10","prompt":"在……基础上发展","sub":"Unit 1","answer":"build on sth"},{"n":"11","prompt":"为……打下基础","sub":"Unit 1","answer":"lay the foundation for"},{"n":"12","prompt":"顺利起步、开始运作","sub":"Unit 1","answer":"get off the ground"},{"n":"13","prompt":"在过程中、一路上","sub":"Unit 1","answer":"along the way"},{"n":"14","prompt":"感到无比得意、兴奋","sub":"Unit 1","answer":"on top of the world"},{"n":"15","prompt":"迈向卓越","sub":"Unit 2","answer":"make the leap to greatness"},{"n":"16","prompt":"一系列","sub":"Unit 2","answer":"a series of"},{"n":"17","prompt":"把……看作……","sub":"Unit 2","answer":"view sth as sth"},{"n":"18","prompt":"把某事化为自己的优势","sub":"Unit 2","answer":"use sth to one’s advantage"},{"n":"19","prompt":"蕴含着机会","sub":"Unit 2","answer":"hold an opportunity"},{"n":"20","prompt":"学习与成长","sub":"Unit 2","answer":"learn and grow"},{"n":"21","prompt":"注定是、本该是","sub":"Unit 2","answer":"be meant to be"},{"n":"22","prompt":"走出舒适区","sub":"Unit 2","answer":"out of one’s comfort zone"},{"n":"23","prompt":"结果、因此","sub":"Unit 2","answer":"as a result"},{"n":"24","prompt":"值得的经历","sub":"Unit 2","answer":"a worthwhile experience"},{"n":"25","prompt":"独自生活","sub":"Unit 3","answer":"live on one’s own"},{"n":"26","prompt":"依靠、依赖","sub":"Unit 3","answer":"rely on"},{"n":"27","prompt":"承担适度的风险","sub":"Unit 3","answer":"take the appropriate amount of risks"},{"n":"28","prompt":"对……负责","sub":"Unit 3","answer":"take responsibility for"},{"n":"29","prompt":"优点与缺点、利弊","sub":"Unit 3","answer":"pros and cons"},{"n":"30","prompt":"（比较级前）远远、显然","sub":"Unit 3","answer":"by far"},{"n":"31","prompt":"提前","sub":"Unit 3","answer":"in advance"},{"n":"32","prompt":"求助于、转而依靠","sub":"Unit 3","answer":"fall back on"},{"n":"33","prompt":"适应","sub":"Unit 3","answer":"adjust to"},{"n":"34","prompt":"独自、靠自己","sub":"Unit 3","answer":"on one’s own"},{"n":"35","prompt":"赋予……意义","sub":"Unit 4","answer":"give meaning to"},{"n":"36","prompt":"由……构成／建立","sub":"Unit 4","answer":"be constructed by"},{"n":"37","prompt":"有共同之处","sub":"Unit 4","answer":"have sth in common"},{"n":"38","prompt":"共同点、共识","sub":"Unit 4","answer":"common ground"},{"n":"39","prompt":"相互尊重","sub":"Unit 4","answer":"mutual respect"},{"n":"40","prompt":"建立信任","sub":"Unit 4","answer":"build trust"},{"n":"41","prompt":"向某人敞开心扉","sub":"Unit 4","answer":"open up to sb"},{"n":"42","prompt":"行动胜过言语","sub":"Unit 4","answer":"speak louder than words"},{"n":"43","prompt":"（脸）露出喜色、亮起来","sub":"Unit 4","answer":"light up"},{"n":"44","prompt":"回忆往事","sub":"Unit 4","answer":"walk down memory lane"},{"n":"45","prompt":"得知……便心满意足","sub":"Unit 4","answer":"be content in the knowledge that"}]},{"id":"words","name":"核心词汇默写","tip":"根据释义与首字母提示写出单词。","type":"text","items":[{"n":"1","prompt":"adj. 注定的","sub":"首字母 d______","answer":"destined"},{"n":"2","prompt":"adj. 普通的","sub":"首字母 o______","answer":"ordinary"},{"n":"3","prompt":"adj. 具体的","sub":"首字母 c______","answer":"concrete"},{"n":"4","prompt":"n. 志向、渴望","sub":"首字母 a______","answer":"aspiration"},{"n":"5","prompt":"adj. 最终的","sub":"首字母 u______","answer":"ultimate"},{"n":"6","prompt":"v. 完成、实现","sub":"首字母 a______","answer":"accomplish"},{"n":"7","prompt":"n. 真空；脱离现实的状态","sub":"首字母 v______","answer":"vacuum"},{"n":"8","prompt":"n. 基础","sub":"首字母 f______","answer":"foundation"},{"n":"9","prompt":"v. 追求","sub":"首字母 p______","answer":"pursue"},{"n":"10","prompt":"n. 潜力 adj. 潜在的","sub":"首字母 p______","answer":"potential"},{"n":"11","prompt":"n. 挑战 v. 向……挑战","sub":"首字母 c______","answer":"challenge"},{"n":"12","prompt":"n. 令人烦恼的事","sub":"首字母 a______","answer":"annoyance"},{"n":"13","prompt":"n. 机会","sub":"首字母 o______","answer":"opportunity"},{"n":"14","prompt":"n./v. 跳跃、飞跃","sub":"首字母 l______","answer":"leap"},{"n":"15","prompt":"n. 一系列（单复同形）","sub":"首字母 s______","answer":"series"},{"n":"16","prompt":"adj. 值得的","sub":"首字母 w______","answer":"worthwhile"},{"n":"17","prompt":"n. 优势","sub":"首字母 a______","answer":"advantage"},{"n":"18","prompt":"adj. 独立的","sub":"首字母 i______","answer":"independent"},{"n":"19","prompt":"adj. 适当的","sub":"首字母 a______","answer":"appropriate"},{"n":"20","prompt":"adj. 财务的","sub":"首字母 f______","answer":"financial"},{"n":"21","prompt":"n. 预算","sub":"首字母 b______","answer":"budget"},{"n":"22","prompt":"n. 优先事项","sub":"首字母 p______","answer":"priority"},{"n":"23","prompt":"v. 优先处理","sub":"首字母 p______","answer":"prioritize"},{"n":"24","prompt":"v. 依靠","sub":"首字母 r______","answer":"rely"},{"n":"25","prompt":"n. 责任","sub":"首字母 r______","answer":"responsibility"},{"n":"26","prompt":"n. 支柱","sub":"首字母 p______","answer":"pillar"},{"n":"27","prompt":"n. 共同点","sub":"首字母 c______","answer":"commonality"},{"n":"28","prompt":"adj. 相互的","sub":"首字母 m______","answer":"mutual"},{"n":"29","prompt":"adj. 可靠的","sub":"首字母 r______","answer":"reliable"},{"n":"30","prompt":"n. 联系、联结","sub":"首字母 c______","answer":"connection"}]},{"id":"sentences","name":"好句默写","tip":"根据课文原句填空，每空填一个词或短语；括号里是中文提示。","type":"blank","items":[{"n":1,"text":"I’ve always had this feeling that I’m ______ for something big.","blanks":1,"answer":"destined","hints":["注定的"],"hint":"destined 注定的"},{"n":2,"text":"Everything that you have done until now should have ______ you for this moment.","blanks":1,"answer":"prepared","hints":["使做好准备"],"hint":"prepared 使做好准备"},{"n":3,"text":"Dreams are ______ ______ enough, and making a dream into reality is our ______ goal.","blanks":3,"answer":"far from / ultimate","hints":["远非","","最终的"],"hint":"far from 远非；ultimate 最终的"},{"n":4,"text":"______ action, dreams will just remain dreams.","blanks":1,"answer":"Without","hints":["没有"],"hint":"Without 没有"},{"n":5,"text":"Life is ______ to be a series of ______.","blanks":2,"answer":"meant / challenges","hints":["注定","挑战"],"hint":"meant 注定；challenges 挑战"},{"n":6,"text":"Too often we ______ a challenge as an ______.","blanks":2,"answer":"view / annoyance","hints":["看待","烦心事"],"hint":"view 看待；annoyance 烦心事"},{"n":7,"text":"Being independent means ______ ______ living comfortably but also taking the appropriate amount of ______.","blanks":3,"answer":"not only / risks","hints":["不仅","","风险"],"hint":"not only 不仅；risks 风险"},{"n":8,"text":"We will never ______ just how much our parents do for us ______ they don’t do it anymore.","blanks":2,"answer":"realize / until","hints":["意识到","直到"],"hint":"realize 意识到；until 直到"},{"n":9,"text":"Good relationships are constructed by four basic ______: communication, commonalities, ______, and trust.","blanks":2,"answer":"pillars / respect","hints":["支柱","尊重"],"hint":"pillars 支柱；respect 尊重"},{"n":10,"text":"His actions rang ______ than any ______ words.","blanks":2,"answer":"louder / spoken","hints":["更响亮","口头的"],"hint":"louder 更响亮；spoken 口头的"}]},{"id":"cloze","name":"选词填空","tip":"从方框中选择合适的搭配填空，必要时改变动词形式。","type":"text","bank":["be destined for","an ordinary life","remain dreams","get sth done","prepare sb for","be far from enough","in a vacuum","build on","lay the foundation for","get off the ground","along the way","on top of the world","make the leap to greatness","view … as","use … to one’s advantage","out of one’s comfort zone","pros and cons","by far","in advance","fall back on","make sth into reality","a series of","consider oneself a dreamer","hold an opportunity","be meant to be","as a result","take responsibility for","have … in common","give meaning to","mutual respect"],"items":[{"n":1,"prompt":"She believes she ______ a great future, so she works hard every day.","answer":"is destined for"},{"n":2,"prompt":"He doesn’t want ______; he wants to change something.","answer":"an ordinary life"},{"n":3,"prompt":"Without action, all our beautiful plans will ______.","answer":"remain dreams"},{"n":4,"prompt":"We need a clear plan to ______ the work ______ on time.","answer":"get … done"},{"n":5,"prompt":"Good teachers ______ students ______ future challenges.","answer":"prepare … for"},{"n":6,"prompt":"Good intentions alone are ______; real action is needed.","answer":"far from enough"},{"n":7,"prompt":"Important decisions should not be made ______.","answer":"in a vacuum"},{"n":8,"prompt":"Great writers ______ the work of those who came before them.","answer":"build on"},{"n":9,"prompt":"Today’s small efforts will ______ a better tomorrow.","answer":"lay the foundation for"},{"n":10,"prompt":"After months of preparation, the project finally ______.","answer":"got off the ground"},{"n":11,"prompt":"We may fail many times ______, but we should never give up.","answer":"along the way"},{"n":12,"prompt":"When the results came out, she felt ______.","answer":"on top of the world"},{"n":13,"prompt":"If you want to ______, you must first accept challenges.","answer":"make the leap to greatness"},{"n":14,"prompt":"We should ______ difficulties ______ chances to grow.","answer":"view … as"},{"n":15,"prompt":"Wise people know how to ______ failure ______.","answer":"use … to their advantage"},{"n":16,"prompt":"Travelling alone pushed me ______.","answer":"out of my comfort zone"},{"n":17,"prompt":"Before buying a laptop, compare the ______ of each model.","answer":"pros and cons"},{"n":18,"prompt":"This is ______ the best solution we have.","answer":"by far"},{"n":19,"prompt":"Please book your tickets ______ to avoid disappointment.","answer":"in advance"},{"n":20,"prompt":"When plans fail, we can ______ our past experience.","answer":"fall back on"},{"n":21,"prompt":"Step by step, she ______ her dream ______.","answer":"made … into reality"},{"n":22,"prompt":"Life is ______ challenges, big and small.","answer":"a series of"},{"n":23,"prompt":"He has always ______ a dreamer since childhood.","answer":"considered himself"},{"n":24,"prompt":"Every difficulty may ______ a chance to grow.","answer":"hold"},{"n":25,"prompt":"Life ______ ______ a journey full of surprises.","answer":"is meant to be"},{"n":26,"prompt":"He missed the train; ______ ______, he was late for the interview.","answer":"as a result"},{"n":27,"prompt":"Everyone should ______ ______ ______ his or her own choices.","answer":"take responsibility for"},{"n":28,"prompt":"The two sisters ______ a love of music ______.","answer":"have … in common"},{"n":29,"prompt":"Helping others can ______ ______ ______ our own life.","answer":"give meaning to"},{"n":30,"prompt":"A healthy friendship is built on ______ ______.","answer":"mutual respect"}]},{"id":"complete","name":"完成句子","tip":"根据中文提示补全英文句子。","type":"text","items":[{"n":1,"cn":"没有行动，梦想只会停留在空想。","prompt":"Without ______, dreams will just remain ______.","answer":"action / dreams"},{"n":2,"cn":"人生注定是一连串的挑战。","prompt":"Life ______ ______ ______ a series of challenges.","answer":"is meant to be"},{"n":3,"cn":"我们常常把挑战看作一件烦心事。","prompt":"Too often we ______ a challenge ______ an annoyance.","answer":"view … as"},{"n":4,"cn":"独立不仅意味着舒适地生活，还要承担适度的风险。","prompt":"Being independent means ______ ______ living comfortably ______ ______ taking the appropriate amount of ______.","answer":"not only / but also / risks"},{"n":5,"cn":"直到父母不再为我们操劳，我们才懂得他们付出了多少。","prompt":"We will ______ realize how much our parents do for us ______ they don’t do it anymore.","answer":"never / until"},{"n":6,"cn":"独自居住和住在家里各有利弊。","prompt":"______ living on your own ______ living at home have pros and cons.","answer":"Both / and"},{"n":7,"cn":"良好的关系由四大支柱构成。","prompt":"Good relationships ______ ______ by four basic pillars.","answer":"are constructed"},{"n":8,"cn":"他的行动胜过任何言语。","prompt":"His actions ______ ______ than any spoken words.","answer":"ring louder"},{"n":9,"cn":"如果你也想迈向卓越……","prompt":"If you want to ______ the ______ to greatness …","answer":"make / leap"},{"n":10,"cn":"什么会让这次经历变得值得？","prompt":"______ would make this a ______ experience?","answer":"What / worthwhile"},{"n":11,"cn":"我们应当把挑战看作成长的机会。","prompt":"We should ______ challenges ______ chances to grow.","answer":"view … as"},{"n":12,"cn":"聪明人懂得把失败化为自己的优势。","prompt":"Wise people know how to ______ failure ______ ______.","answer":"use … to their advantage"},{"n":13,"cn":"这些努力正在为将来打下基础。","prompt":"These efforts ______ ______ the foundation for the future.","answer":"are laying"},{"n":14,"cn":"走出舒适区并不容易。","prompt":"It is not easy to step ______ ______ ______ ______.","answer":"out of one’s comfort zone"},{"n":15,"cn":"买电脑之前，请先比较利弊。","prompt":"Before buying a computer, please compare the ______ ______ ______.","answer":"pros and cons"},{"n":16,"cn":"这是目前为止最好的方案。","prompt":"This is ______ ______ the best plan so far.","answer":"by far"},{"n":17,"cn":"请提前把票订好。","prompt":"Please book the tickets ______ ______.","answer":"in advance"},{"n":18,"cn":"计划失败时，我们可以依靠过去的经验。","prompt":"When the plan fails, we can ______ ______ ______ our past experience.","answer":"fall back on"},{"n":19,"cn":"听到好消息时，她的眼睛亮了起来。","prompt":"Her eyes ______ ______ at the good news.","answer":"lit up"},{"n":20,"cn":"独自生活让我学会了依靠自己。","prompt":"Living alone taught me to ______ ______ myself.","answer":"rely on"},{"n":21,"cn":"他一直把自己看作一个爱做梦的人。","prompt":"He has always ______ ______ ______ ______.","answer":"considered himself a dreamer"},{"n":22,"cn":"每一次困难都可能蕴含着成长的机会。","prompt":"Every difficulty may ______ ______ ______ to grow.","answer":"hold an opportunity"},{"n":23,"cn":"结果，他错过了最后一班车。","prompt":"______ ______ ______, he missed the last bus.","answer":"As a result"},{"n":24,"cn":"每个人都应对自己的选择负责。","prompt":"Everyone should ______ ______ ______ his or her own choices.","answer":"take responsibility for"},{"n":25,"cn":"姐妹俩在音乐方面有很多共同之处。","prompt":"The two sisters ______ a lot ______ ______ in music.","answer":"have … in common"},{"n":26,"cn":"帮助他人可以赋予我们的生活意义。","prompt":"Helping others can ______ ______ ______ our life.","answer":"give meaning to"},{"n":27,"cn":"良好的关系建立在相互尊重之上。","prompt":"Good relationships are built on ______ ______.","answer":"mutual respect"},{"n":28,"cn":"一点一点地，她把梦想变成了现实。","prompt":"Step by step, she ______ her dream ______ ______.","answer":"made … into reality"},{"n":29,"cn":"独自生活并不容易，但能让人成长。","prompt":"Living ______ ______ ______ is not easy, but it helps us grow.","answer":"on one’s own"},{"n":30,"cn":"最终，他们向对方敞开了心扉。","prompt":"In the end, they ______ ______ ______ each other.","answer":"opened up to"}]},{"id":"transform","name":"句型转换与仿写","tip":"按括号中的要求改写句子，保持原意不变。","type":"text","items":[{"n":1,"cn":"用 What if 提问：I may fail.","prompt":"______ ______ I fail?","answer":"What if"},{"n":2,"cn":"用 It is + adj. + to do 改写：To let your dreams be dreams is easy.","prompt":"______ ______ easy ______ let your dreams be dreams.","answer":"It is / to"},{"n":3,"cn":"用 not … until 改写：He realized his parents’ love only after they stopped helping him.","prompt":"He ______ realize his parents’ love ______ they stopped helping him.","answer":"didn’t / until"},{"n":4,"cn":"用 not only … but also 合并：It means living comfortably. It also means taking risks.","prompt":"It means ______ ______ living comfortably ______ ______ taking risks.","answer":"not only / but also"},{"n":5,"cn":"用 both … and 合并：Living on your own has pros and cons. Living at home has pros and cons too.","prompt":"______ living on your own ______ living at home have pros and cons.","answer":"Both / and"},{"n":6,"cn":"用 view … as 改写：We often think a challenge is an annoyance.","prompt":"We often ______ a challenge ______ an annoyance.","answer":"view … as"},{"n":7,"cn":"用比较级表最高级改写：No spoken words are louder than his actions.","prompt":"His actions ring ______ than ______ spoken words.","answer":"louder / any"},{"n":8,"cn":"改为完全倒装：Great responsibility comes with great power.","prompt":"With great power ______ great responsibility.","answer":"comes"},{"n":9,"cn":"用 What if 提问：The plan may fail.","prompt":"______ ______ the plan fails?","answer":"What if"},{"n":10,"cn":"用 It is + adj. + to do 改写：To work in a vacuum is impossible.","prompt":"______ ______ impossible ______ work in a vacuum.","answer":"It is / to"},{"n":11,"cn":"用 not … until 改写：She understood the value of time only after she started working.","prompt":"She ______ understand the value of time ______ she started working.","answer":"didn’t / until"},{"n":12,"cn":"用 not only … but also 合并：Action helps us reach goals. Action also helps us grow.","prompt":"Action ______ ______ helps us reach goals ______ ______ helps us grow.","answer":"not only / but also"},{"n":13,"cn":"用 both … and 合并：Living alone has advantages. Living at home has advantages too.","prompt":"______ living alone ______ living at home have advantages.","answer":"Both / and"},{"n":14,"cn":"用 view … as 改写：Many students think a challenge is a burden.","prompt":"Many students ______ a challenge ______ a burden.","answer":"view … as"},{"n":15,"cn":"用比较级表最高级改写：No one in the class works harder than Lily.","prompt":"Lily works harder than ______ ______ student in the class.","answer":"any other"},{"n":16,"cn":"改为完全倒装：A great opportunity comes with every challenge.","prompt":"With every challenge ______ a great opportunity.","answer":"comes"},{"n":17,"cn":"用 What if 提问：I don’t have enough time.","prompt":"______ ______ I don’t have enough time?","answer":"What if"},{"n":18,"cn":"用 What if 提问：We can’t get the money.","prompt":"______ ______ we can’t get the money?","answer":"What if"},{"n":19,"cn":"用 It is + adj. + to do 改写：To live on your own is not easy.","prompt":"______ ______ not easy ______ live on your own.","answer":"It is / to"},{"n":20,"cn":"用 It is + adj. + to do 改写：To keep a balance between study and life is important.","prompt":"______ ______ important ______ keep a balance between study and life.","answer":"It is / to"},{"n":21,"cn":"用 not … until 改写：He went to bed only after he finished the report.","prompt":"He ______ go to bed ______ he finished the report.","answer":"didn’t / until"},{"n":22,"cn":"用 not only … but also 合并：Challenges make us stronger. Challenges teach us patience.","prompt":"Challenges ______ ______ make us stronger ______ ______ teach us patience.","answer":"not only / but also"},{"n":23,"cn":"用 both … and 合并：Action is important. Patience is important.","prompt":"______ action ______ patience are important.","answer":"Both / and"},{"n":24,"cn":"用 view … as 改写：She thinks failure is a chance to learn.","prompt":"She ______ failure ______ a chance to learn.","answer":"views … as"},{"n":25,"cn":"用 view … as 改写：Many people think independence is freedom.","prompt":"Many people ______ independence ______ freedom.","answer":"view … as"},{"n":26,"cn":"用比较级表最高级改写：No challenge is harder than this one.","prompt":"This challenge is harder than ______ ______ challenge.","answer":"any other"},{"n":27,"cn":"改为完全倒装：A new problem came with the new term.","prompt":"With the new term ______ a new problem.","answer":"came"},{"n":28,"cn":"用动名词作主语改写：It is important to take action.","prompt":"______ ______ is important.","answer":"Taking action"},{"n":29,"cn":"用 it 形式主语改写：Making a dream into reality takes time.","prompt":"______ ______ time ______ make a dream into reality.","answer":"It takes / to"},{"n":30,"cn":"用 not … until 改写：We realized our parents’ love only after we left home.","prompt":"We ______ realize our parents’ love ______ we left home.","answer":"didn’t / until"}]},{"id":"translate","name":"搭配翻译","tip":"用所给搭配翻译句子。","type":"text","items":[{"n":1,"prompt":"我一直觉得自己注定要成就一番大事。（be destined for）","answer":"I’ve always felt that I’m destined for something big."},{"n":2,"prompt":"每一项小行动都能为将来打下基础。（lay the foundation for）","answer":"Every small action can lay the foundation for the future."},{"n":3,"prompt":"我们应当把困难化为优势。（use … to one’s advantage）","answer":"We should use difficulties to our advantage."},{"n":4,"prompt":"独自生活时，我们只能依靠自己。（rely on）","answer":"When living on our own, we can only rely on ourselves."},{"n":5,"prompt":"每个人都应为自己的行为负责。（take responsibility for）","answer":"Everyone should take responsibility for his or her own actions."},{"n":6,"prompt":"这两个人有不少共同之处。（have … in common）","answer":"The two of them have a lot in common."},{"n":7,"prompt":"当她听到好消息时，脸上露出了喜色。（light up）","answer":"Her face lit up when she heard the good news."},{"n":8,"prompt":"遇到问题时，可以依靠自己的判断。（fall back on）","answer":"When problems arise, you can fall back on your own judgment."},{"n":9,"prompt":"行动胜过言语。（speak louder than words）","answer":"Actions speak louder than words."},{"n":10,"prompt":"良好的关系需要相互尊重与信任。（mutual respect）","answer":"Good relationships need mutual respect and trust."},{"n":11,"prompt":"经过多次讨论，这个项目终于顺利启动了。（get off the ground）","answer":"After much discussion, the project finally got off the ground."},{"n":12,"prompt":"一路上我们会遇到许多挑战。（along the way）","answer":"We will meet many challenges along the way."},{"n":13,"prompt":"收到录取通知时，她觉得自己站在世界之巅。（on top of the world）","answer":"When she received the admission letter, she felt on top of the world."},{"n":14,"prompt":"学会独立意味着要走出舒适区。（out of one’s comfort zone）","answer":"Learning to be independent means stepping out of one’s comfort zone."},{"n":15,"prompt":"我们应该把批评化为自己的优势。（use … to one’s advantage）","answer":"We should use criticism to our advantage."},{"n":16,"prompt":"这是目前为止最精彩的部分。（by far）","answer":"This is by far the most exciting part."},{"n":17,"prompt":"请提前告诉我你的决定。（in advance）","answer":"Please tell me your decision in advance."},{"n":18,"prompt":"每当遇到困难，我都会依靠家人。（fall back on）","answer":"Whenever I meet difficulties, I fall back on my family."},{"n":19,"prompt":"良好的关系赋予生活意义。（give meaning to）","answer":"Good relationships give meaning to life."},{"n":20,"prompt":"两个人都喜欢音乐，因此有很多共同之处。（have … in common）","answer":"Both of them like music, so they have a lot in common."},{"n":21,"prompt":"他一步步把想法变成了现实。（make … into reality）","answer":"Step by step, he made his idea into reality."},{"n":22,"prompt":"人生本就是一连串的挑战。（a series of）","answer":"Life is meant to be a series of challenges."},{"n":23,"prompt":"每个人都应对自己的选择负责。（take responsibility for）","answer":"Everyone should take responsibility for his or her own choices."},{"n":24,"prompt":"这两个朋友有很多共同点。（have … in common）","answer":"These two friends have a lot in common."},{"n":25,"prompt":"帮助别人也能赋予我们的生活意义。（give meaning to）","answer":"Helping others can also give meaning to our life."},{"n":26,"prompt":"相互尊重是友谊的基础。（mutual respect）","answer":"Mutual respect is the foundation of friendship."},{"n":27,"prompt":"困难往往蕴含着机会。（hold an opportunity）","answer":"Difficulties often hold an opportunity."},{"n":28,"prompt":"结果，她决定重新开始。（as a result）","answer":"As a result, she decided to start over."},{"n":29,"prompt":"他独自生活了三年。（on one’s own）","answer":"He lived on his own for three years."},{"n":30,"prompt":"她终于向朋友敞开了心扉。（open up to）","answer":"She finally opened up to her friends."}]},{"id":"forms","name":"词形转换","tip":"用括号内单词的适当形式填空。","type":"text","items":[{"n":1,"prompt":"She firmly believes that she is ______ (destiny) to become a writer.","answer":"destined"},{"n":2,"prompt":"No one can escape his own ______ (destiny), whether rich or poor.","answer":"destiny"},{"n":3,"prompt":"He is just an ______ (ordinary) man with an extraordinary dream.","answer":"ordinary"},{"n":4,"prompt":"______ (ordinary), I don’t stay up late on weekdays.","answer":"Ordinarily"},{"n":5,"prompt":"Her greatest ______ (aspire) is to open a studio of her own.","answer":"aspiration"},{"n":6,"prompt":"He is an ______ (aspire) young actor who never gives up.","answer":"aspiring"},{"n":7,"prompt":"Many students ______ (aspire) to study abroad after graduation.","answer":"aspire"},{"n":8,"prompt":"______ (ultimate), success depends on what we do every day.","answer":"Ultimately"},{"n":9,"prompt":"Our ______ (ultimate) goal is to help more students learn well.","answer":"ultimate"},{"n":10,"prompt":"Finishing the project on time was a real ______ (accomplish).","answer":"accomplishment"},{"n":11,"prompt":"She is an ______ (accomplish) pianist who has won many prizes.","answer":"accomplished"},{"n":12,"prompt":"We can ______ (accomplish) far more by working together.","answer":"accomplish"},{"n":13,"prompt":"He went to Beijing in ______ (pursue) of his dream.","answer":"pursuit"},{"n":14,"prompt":"She decided to ______ (pursue) a career in fashion design.","answer":"pursue"},{"n":15,"prompt":"Every child has great ______ (potential) waiting to be developed.","answer":"potential"},{"n":16,"prompt":"This new material is ______ (potential) dangerous to health.","answer":"potentially"},{"n":17,"prompt":"Learning to live alone is a ______ (challenge) experience for freshmen.","answer":"challenging"},{"n":18,"prompt":"He felt ______ (challenge) by the difficult task at first.","answer":"challenged"},{"n":19,"prompt":"The real ______ (challenge) is to keep a balance between study and life.","answer":"challenge"},{"n":20,"prompt":"The noise from upstairs is really ______ (annoy).","answer":"annoying"},{"n":21,"prompt":"She was ______ (annoy) by his rude words and walked away.","answer":"annoyed"},{"n":22,"prompt":"Much to my ______ (annoy), the bus was late again.","answer":"annoyance"},{"n":23,"prompt":"College life helps students develop their ______ (independent).","answer":"independence"},{"n":24,"prompt":"She now lives ______ (independent) of her parents.","answer":"independently"},{"n":25,"prompt":"Please choose an ______ (appropriate) topic for your speech.","answer":"appropriate"},{"n":26,"prompt":"He was dressed quite ______ (appropriate) for the party.","answer":"appropriately"},{"n":27,"prompt":"The ______ (appropriate) of his joke depends on the situation.","answer":"appropriateness"},{"n":28,"prompt":"The company is in serious ______ (finance) trouble.","answer":"financial"},{"n":29,"prompt":"After two years of work, he became ______ (finance) independent.","answer":"financially"},{"n":30,"prompt":"Study should always be your first ______ (priority).","answer":"priority"},{"n":31,"prompt":"You need to ______ (priority) your tasks every morning.","answer":"prioritize"},{"n":32,"prompt":"______ (prior) experience is not required for this job.","answer":"Prior"},{"n":33,"prompt":"He is a ______ (rely) friend whom you can always trust.","answer":"reliable"},{"n":34,"prompt":"We place great ______ (rely) on our smartphones today.","answer":"reliance"},{"n":35,"prompt":"The machine works ______ (rely) day and night.","answer":"reliably"},{"n":36,"prompt":"The ______ (rely) of the data matters a lot in research.","answer":"reliability"},{"n":37,"prompt":"Parents should teach children to be ______ (responsible).","answer":"responsible"},{"n":38,"prompt":"Everyone must act ______ (responsible) online.","answer":"responsibly"},{"n":39,"prompt":"He took full ______ (responsible) for the mistake.","answer":"responsibility"},{"n":40,"prompt":"She ______ (response) to my email at once.","answer":"responded"},{"n":41,"prompt":"The ______ (construct) of the new library will start in May.","answer":"construction"},{"n":42,"prompt":"Please give me some ______ (construct) advice.","answer":"constructive"},{"n":43,"prompt":"They finally ______ (construct) a bridge across the river.","answer":"constructed"},{"n":44,"prompt":"Honesty is ______ (common) regarded as a virtue.","answer":"commonly"},{"n":45,"prompt":"Despite their differences, they found a sense of ______ (common).","answer":"commonality"},{"n":46,"prompt":"Such heavy snow is ______ (common) in this area.","answer":"uncommon"},{"n":47,"prompt":"Respect between friends must be ______ (mutual).","answer":"mutual"},{"n":48,"prompt":"They ______ (mutual) agreed to end the argument.","answer":"mutually"},{"n":49,"prompt":"A good ______ (connect) between teacher and students needs trust.","answer":"connection"},{"n":50,"prompt":"These two problems are closely ______ (connect).","answer":"connected"},{"n":51,"prompt":"The trip to the village was a ______ (worth) experience.","answer":"worthwhile"},{"n":52,"prompt":"This old bike is practically ______ (worth) now.","answer":"worthless"},{"n":53,"prompt":"She is a ______ (worth) opponent you should respect.","answer":"worthy"}]}],"formsTable":[["原词与词义","名词","形容词","副词","动词"],["destiny  n. 命运","destiny  命运","destined  注定的","—","—"],["ordinary  adj. 普通的","—","ordinary  普通的","ordinarily  通常","—"],["aspire  v. 渴望","aspiration  志向、渴望","aspiring  有抱负的","—","aspire  渴望"],["ultimate  adj. 最终的","—","ultimate  最终的","ultimately  最终","—"],["accomplish  v. 完成","accomplishment  成就","accomplished  有造诣的","—","accomplish  完成"],["pursue  v. 追求","pursuit  追求","—","—","pursue  追求"],["potential  n./adj. 潜力","potential  潜力","potential  潜在的","potentially  潜在地","—"],["challenge  n./v. 挑战","challenge  挑战","challenging  有挑战性的；challenged 受到挑战的","—","challenge  挑战"],["annoy  v. 使烦恼","annoyance  烦恼、烦扰","annoying  令人烦的；annoyed 感到烦的","—","annoy  使烦恼"],["independent  adj. 独立的","independence  独立","independent  独立的","independently  独立地","—"],["appropriate  adj. 适当的","appropriateness  适当","appropriate  适当的","appropriately  恰当地","—"],["finance  n./v. 财政","finance  财政、资金","financial  财务的","financially  在经济上","finance  为……提供资金"],["priority  n. 优先","priority  优先事项","prior  先前的","—","prioritize  优先处理"],["rely  v. 依靠","reliance  依赖；reliability 可靠性","reliable  可靠的","reliably  可靠地","rely  依靠"],["responsible  adj. 负责的","responsibility  责任；response 回应","responsible  负责的","responsibly  负责地","respond  回应"],["construct  v. 建造","construction  建造、建筑","constructive  建设性的","constructively  建设性地","construct  建造"],["common  adj. 共同的","commonality  共同点","common  共同的；uncommon 罕见的","commonly  通常","—"],["mutual  adj. 相互的","mutuality  相互性","mutual  相互的","mutually  相互地","—"],["connect  v. 连接","connection  联系","connected  有关联的","—","connect  连接"],["worth  adj./n. 值得","worth  价值","worthwhile  值得的；worthy 值得的；worthless 无价值的","—","—"]]};
+const MODULES = DATA.modules;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let cur = 0;
+const prog = MODULES.map(m => m.items.map(() => ({checked: false, ok: false, vals: []})));
+
+function norm(s){
+  return String(s || "").toLowerCase().replace(/[’]/g, "'")
+    .replace(/[^a-z0-9'\- ]+/g, " ").replace(/\s+/g, " ").trim();
+}
+function lcs(a, b){
+  const n = a.length, m = b.length;
+  const dp = Array.from({length: n + 1}, () => new Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--)
+    for (let j = m - 1; j >= 0; j--)
+      dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  return dp[0][0];
+}
+function wildMatch(u, a){
+  if (!/[….]+/.test(a)) return false;
+  const parts = a.replace(/…/g, "|").replace(/\.{3,}/g, "|").split("|").map(norm).filter(Boolean);
+  let pos = 0;
+  for (const p of parts){
+    const at = u.indexOf(p, pos);
+    if (at < 0) return false;
+    pos = at + p.length;
+  }
+  return true;
+}
+function isRight(user, ans){
+  const u = norm(user), a = norm(ans);
+  if (!a || !u) return false;
+  if (u === a) return true;
+  if (wildMatch(u, ans)) return true;
+  const ta = a.split(" ").filter(Boolean), tb = u.split(" ").filter(Boolean);
+  if (ta.length >= 5){
+    return lcs(ta, tb) / ta.length >= 0.85;
+  }
+  return false;
+}
+
+function stats(){
+  let done = 0, total = 0, right = 0;
+  prog.forEach((arr, mi) => arr.forEach((p, ii) => {
+    total++;
+    if (p.checked){ done++; if (p.ok) right++; }
+  }));
+  const txt = right + " / " + total;
+  $("#overallTxt").textContent = "正确 " + right + " · 已做 " + done + " / " + total;
+  $("#overallBar").style.width = total ? (right / total * 100) + "%" : "0%";
+  return {done, total, right};
+}
+
+function renderMods(){
+  const box = $("#mods");
+  box.innerHTML = "";
+  MODULES.forEach((m, i) => {
+    const b = document.createElement("button");
+    b.className = "mod-chip" + (i === cur ? " active" : "");
+    const done = prog[i].filter(p => p.checked).length;
+    b.innerHTML = esc(m.name) + " <b>" + done + "/" + m.items.length + "</b>";
+    b.onclick = () => { cur = i; renderMods(); renderMod(); };
+    box.appendChild(b);
+  });
+}
+
+function blanksHtml(text, idx, hints){
+  const parts = String(text).split(/_{3,}/);
+  let out = "";
+  let bi = 0;
+  parts.forEach((p, i) => {
+    out += esc(p);
+    if (i < parts.length - 1){
+      out += '<input class="inline" data-i="' + idx + '" data-b="' + bi + '" autocomplete="off" spellcheck="false">';
+      if (hints && hints[bi]) out += '<span class="hint">（' + esc(hints[bi]) + '）</span>';
+      bi++;
+    }
+  });
+  return out;
+}
+
+function renderMod(){
+  const m = MODULES[cur];
+  const view = $("#modView");
+  view.innerHTML = "";
+  const head = document.createElement("div");
+  head.className = "mod-head";
+  head.innerHTML = "<h2>" + esc(m.name) + "</h2><p>" + esc(m.tip || "") + "</p>";
+  view.appendChild(head);
+
+  if (m.bank && m.bank.length){
+    const bank = document.createElement("div");
+    bank.className = "bank";
+    bank.innerHTML = m.bank.map(w => "<span>" + esc(w) + "</span>").join("");
+    view.appendChild(bank);
+  }
+
+  const ops = document.createElement("div");
+  ops.className = "mod-ops";
+  ops.innerHTML = '<button class="btn primary mini" id="checkAll">批改本板块</button>' +
+    '<button class="btn ghost mini" id="showAll">显示全部答案</button>' +
+    '<button class="btn ghost mini" id="resetMod">重置本板块</button>';
+  view.appendChild(ops);
+
+  const list = document.createElement("div");
+  m.items.forEach((it, idx) => {
+    const card = document.createElement("div");
+    card.className = "item";
+    card.dataset.i = idx;
+
+    let body = "";
+    if (m.type === "blank"){
+      body = '<div class="qhead"><span class="n">' + esc(it.n) + '</span><div>' +
+        blanksHtml(it.text, idx, it.hints) + '</div></div>' +
+        '<div class="ops"><button class="btn ghost mini" data-act="check" data-i="' + idx + '">检查</button>' +
+        '<button class="btn ghost mini" data-act="answer" data-i="' + idx + '">答案</button>' +
+        '<button class="btn ghost mini" data-act="reset" data-i="' + idx + '">重做</button></div>' +
+        '<div class="fb"></div>';
+    } else {
+      body = '<div class="qhead"><span class="n">' + esc(it.n) + '</span><div>' +
+        esc(it.prompt).replace(/_{3,}/g, '<span class="blank">______</span>') + '</div></div>' +
+        (it.cn ? '<div class="cn">' + esc(it.cn) + '</div>' : '') +
+        (it.sub ? '<div class="cn">' + esc(it.sub) + '</div>' : '') +
+        '<div class="blankline"><input class="p-in" data-i="' + idx + '" placeholder="填入答案…" autocomplete="off" spellcheck="false"></div>' +
+        '<div class="ops"><button class="btn ghost mini" data-act="check" data-i="' + idx + '">检查</button>' +
+        '<button class="btn ghost mini" data-act="answer" data-i="' + idx + '">答案</button>' +
+        '<button class="btn ghost mini" data-act="reset" data-i="' + idx + '">重做</button></div>' +
+        '<div class="fb"></div>';
+    }
+    card.innerHTML = body;
+    const saved = prog[cur][idx];
+    if (saved.vals && saved.vals.length){
+      card.querySelectorAll("input").forEach((inp, k) => { inp.value = saved.vals[k] || ""; });
+    }
+    list.appendChild(card);
+  });
+  view.appendChild(list);
+
+  if (cur === MODULES.length - 1 && DATA.formsTable){
+    const wrap = document.createElement("div");
+    wrap.innerHTML = '<div class="table-toggle"><button class="btn ghost mini" id="tblBtn">词形变化总表（20 组）</button></div>' +
+      '<div class="tbl-wrap" id="tblWrap" style="display:none"><table class="kx">' +
+      DATA.formsTable.map((r, ri) => "<tr>" + r.map(c => (ri === 0 ? "<th>" : "<td>") + esc(c) + (ri === 0 ? "</th>" : "</td>")).join("") + "</tr>").join("") +
+      "</table></div>";
+    view.appendChild(wrap);
+    $("#tblBtn").onclick = () => {
+      const w = $("#tblWrap");
+      w.style.display = w.style.display === "none" ? "block" : "none";
+    };
+  }
+
+  $("#checkAll").onclick = () => {
+    m.items.forEach((it, idx) => checkItem(idx, true));
+    stats(); renderMods();
+  };
+  $("#showAll").onclick = () => {
+    m.items.forEach((it, idx) => showAnswer(idx));
+    renderMods();
+  };
+  $("#resetMod").onclick = () => {
+    prog[cur] = m.items.map(() => ({checked: false, ok: false}));
+    renderMod(); renderMods(); stats();
+  };
+
+  view.querySelectorAll('[data-act="check"]').forEach(b => b.onclick = () => {
+    checkItem(Number(b.dataset.i), false); stats(); renderMods();
+  });
+  view.querySelectorAll('[data-act="answer"]').forEach(b => b.onclick = () => {
+    showAnswer(Number(b.dataset.i));
+  });
+  view.querySelectorAll('[data-act="reset"]').forEach(b => b.onclick = () => {
+    const i = Number(b.dataset.i);
+    prog[cur][i] = {checked: false, ok: false, vals: []};
+    const card = document.querySelector('.item[data-i="' + i + '"]');
+    card.classList.remove("ok", "bad");
+    card.querySelectorAll("input").forEach(inp => { inp.value = ""; inp.classList.remove("ok", "bad"); });
+    card.querySelector(".fb").className = "fb";
+    card.querySelector(".fb").textContent = "";
+    stats(); renderMods();
+  });
+}
+
+function collect(idx, m){
+  const card = document.querySelector('.item[data-i="' + idx + '"]');
+  return [...card.querySelectorAll("input")];
+}
+function showAnswer(idx){
+  const m = MODULES[cur];
+  const it = m.items[idx];
+  if (!it) return;
+  const card = document.querySelector('.item[data-i="' + idx + '"]');
+  const inputs = m.type === "blank" ? [...card.querySelectorAll("input.inline")] : [card.querySelector("input.p-in")];
+  if (m.type === "blank"){
+    const parts = String(it.answer || "").replace(/\s*\/\s*/g, " ").split(" ").filter(Boolean);
+    inputs.forEach((inp, i) => { inp.value = parts[i] || ""; inp.classList.remove("ok", "bad"); });
+  } else {
+    inputs[0].value = it.answer || "";
+    inputs[0].classList.remove("ok", "bad");
+  }
+  prog[cur][idx].vals = inputs.map(i => i.value);
+  const fb = card.querySelector(".fb");
+  fb.className = "fb on";
+  fb.innerHTML = '<span class="ref">参考答案：' + esc(it.answer || "—") + "</span>";
+}
+
+function checkItem(idx, silent){
+  const m = MODULES[cur];
+  const it = m.items[idx];
+  const card = document.querySelector('.item[data-i="' + idx + '"]');
+  const inputs = m.type === "blank" ? [...card.querySelectorAll("input.inline")] : [card.querySelector("input.p-in")];
+  const fb = card.querySelector(".fb");
+  const vals = inputs.map(i => i.value.trim());
+  if (vals.every(v => !v)) { if (!silent) inputs[0].focus(); return; }
+
+  let ok = false;
+  if (m.type === "blank"){
+    ok = isRight(vals.join(" "), it.answer);
+  } else {
+    ok = isRight(vals[0], it.answer);
+  }
+  inputs.forEach(inp => {
+    inp.classList.remove("ok", "bad");
+    inp.classList.add(ok ? "ok" : "bad");
+  });
+  card.classList.remove("ok", "bad");
+  card.classList.add(ok ? "ok" : "bad");
+  fb.className = "fb on " + (ok ? "ok" : "bad");
+  fb.innerHTML = ok
+    ? "✓ 正确"
+    : "✗ 再想想　<span class='ref'>参考答案：" + esc(it.answer || "—") + "</span>";
+  prog[cur][idx] = {checked: true, ok, vals};
+}
+
+renderMods();
+renderMod();
+stats();
+
+/* 调试入口：控制台输入 __PRAC 查看题库数据 */
+window.__PRAC = DATA;
+</script>
 <script>
 try {
   if (location.search.indexOf("embed") >= 0) document.documentElement.classList.add("embed");
