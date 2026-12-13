@@ -355,6 +355,14 @@ main{position:relative;z-index:10;max-width:1180px;margin:0 auto;padding:12px cl
   .btn.primary:hover,.option:hover:not(:disabled),.card:hover .face,.icon-btn:hover{transform:none}
 }
 #headerHearts{display:none}
+
+.set-panel{position:absolute;right:14px;top:calc(100% - 4px);z-index:60;display:none;min-width:230px;padding:12px 14px;background:var(--panel);border:2px solid var(--line);border-radius:10px;box-shadow:var(--sh)}
+.set-panel.on{display:block}
+.set-panel .row{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.set-panel .row b{color:var(--ink);font-size:12.5px;margin-right:4px}
+.set-panel .chip{padding:5px 10px;font-size:12px}
+.set-panel .chip.active{color:#08111f;background:var(--cyan);border-color:var(--cyan)}
+.set-panel .note{margin-top:8px;font-size:11px;color:var(--muted);line-height:1.6}
 </style>
 </head>
 <body>
@@ -381,8 +389,13 @@ main{position:relative;z-index:10;max-width:1180px;margin:0 auto;padding:12px cl
       <div class="bar prog"><i id="masteryFill"></i></div>
     </div>
     <div class="hearts" id="headerHearts" title="战斗生命值"><span>❤</span><span>❤</span><span>❤</span></div>
+    <button class="icon-btn" id="setBtn" title="设置" aria-label="设置">⚙</button>
     <button class="icon-btn" id="soundBtn" title="音效开关" aria-label="音效开关">🔊</button>
   </div>
+    <div class="set-panel" id="setPanel">
+      <div class="row"><b>发音口音</b><button class="chip active" data-accent="uk">英音</button><button class="chip" data-accent="us">美音</button></div>
+      <div class="note">朗读为有道词典真人音频，可随时切换英音 / 美音</div>
+    </div>
 </header>
 
 <!-- ================= 导航 ================= -->
@@ -662,28 +675,40 @@ const sound = (() => {
   };
 })();
 
-/* 4.2 朗读：调用浏览器自带的 SpeechSynthesis */
-let voices = [];
-function loadVoices() {
-  if (!('speechSynthesis' in window)) return;
-  voices = window.speechSynthesis.getVoices();
-}
-if ('speechSynthesis' in window) {
-  loadVoices();
-  window.speechSynthesis.onvoiceschanged = loadVoices;
-}
-function speak(text) {
-  if (!state.sound || !('speechSynthesis' in window)) return;
-  const clean = String(text).replace(/\.\.\./g, ' ').replace(/[（(].*?[）)]/g, ' ').trim();
+
+/* ---------- 有道真人发音（英音 / 美音可切换） ---------- */
+const ACCENT_KEY = "zyds.v2.accent";
+function getAccent(){ try { return localStorage.getItem(ACCENT_KEY) || "us"; } catch (e) { return "us"; } }
+function setAccent(a){ try { localStorage.setItem(ACCENT_KEY, a); } catch (e) {} }
+let _yAudio = null;
+function youdaoSpeak(text){
+  const clean = String(text).replace(/\.\.\./g, " ").replace(/[（(].*?[）)]/g, " ").replace(/-/g, " ").trim();
   if (!clean) return;
+  const type = getAccent() === "uk" ? 1 : 2;
+  const url = "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(clean) + "&type=" + type;
+  try {
+    if (!_yAudio) _yAudio = new Audio();
+    _yAudio.pause();
+    _yAudio.src = url;
+    const p = _yAudio.play();
+    if (p && p.catch) p.catch(() => ttsFallback(clean));
+  } catch (e) { ttsFallback(clean); }
+}
+function ttsFallback(clean){
+  if (!("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(clean);
-  u.lang = 'en-US';
-  u.rate = 0.85;
-  u.pitch = 1;
-  const en = voices.find(v => /en[-_]US/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
+  u.lang = getAccent() === "uk" ? "en-GB" : "en-US";
+  u.rate = .85;
+  const vs = window.speechSynthesis.getVoices();
+  const en = getAccent() === "uk" ? vs.find(v => /en[-_]GB/i.test(v.lang)) : vs.find(v => /en[-_]US/i.test(v.lang));
   if (en) u.voice = en;
   window.speechSynthesis.speak(u);
+}
+
+function speak(text){
+  if (!state.sound) return;
+  youdaoSpeak(text);
 }
 
 /* 4.3 提示条 */
@@ -820,8 +845,8 @@ function switchTab(name) {
   if (name === 'spell' && (!state.spell.current || state.spell.answered)) { nextSpell(); }
   if (name === 'wrong') { renderWrong(); }
   if (name === 'study') { renderStudy(); }
-  if (name === 'translation') { loadFrame('frameTranslation', 'translation.html?v=6&embed=1'); }
-  if (name === 'practice') { loadFrame('framePractice', 'practice.html?v=6&embed=1'); }
+  if (name === 'translation') { loadFrame('frameTranslation', 'translation.html?v=7&embed=1'); }
+  if (name === 'practice') { loadFrame('framePractice', 'practice.html?v=7&embed=1'); }
 }
 
 /* 内嵌页面首次打开时才加载，避免拖慢首页 */
@@ -836,6 +861,31 @@ document.getElementById('soundBtn').addEventListener('click', () => {
   document.getElementById('soundBtn').textContent = state.sound ? '🔊' : '🔇';
   if (state.sound) sound.click();
 });
+
+/* 设置：英音 / 美音切换 */
+document.getElementById('setBtn').addEventListener('click', e => {
+  e.stopPropagation();
+  document.getElementById('setPanel').classList.toggle('on');
+});
+document.querySelectorAll('[data-accent]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    setAccent(btn.dataset.accent);
+    syncAccent();
+    toast(btn.dataset.accent === 'uk' ? '已切换为英音' : '已切换为美音');
+    speak('hello');
+  });
+});
+function syncAccent(){
+  const a = getAccent();
+  document.querySelectorAll('[data-accent]').forEach(b => b.classList.toggle('active', b.dataset.accent === a));
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('#setPanel') && !e.target.closest('#setBtn')) {
+    const p = document.getElementById('setPanel');
+    if (p) p.classList.remove('on');
+  }
+});
+syncAccent();
 
 /* ---------- 6. 学习模式 ---------- */
 const cardGrid = document.getElementById('cardGrid');
