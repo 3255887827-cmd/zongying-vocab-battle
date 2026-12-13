@@ -187,6 +187,24 @@ input.fill.bad{border-color:var(--red);color:#fecdd3;background:rgba(251,113,133
 .exp .tip{color:var(--muted);display:block;margin-top:3px}
 .exp .line{display:block;color:#cfd8f5;margin-top:3px;font-style:italic}
 
+/* ---------- 试卷错题本 ---------- */
+.wrong-panel{
+  display:none;margin-bottom:16px;padding:16px;border-radius:16px;
+  border:1px solid rgba(251,113,133,.35);background:rgba(251,113,133,.06);
+}
+.wrong-panel.on{display:block}
+.wrong-panel .wp-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.wrong-panel .wp-head h3{margin:0;font-size:15px;color:var(--red)}
+.wrong-panel .wp-head .btn{margin-left:auto}
+.wp-item{border-top:1px dashed var(--line);padding:10px 0;font-size:13px;line-height:1.8}
+.wp-item:first-of-type{border-top:0}
+.wp-item b{color:var(--ink)}
+.wp-item .yp{color:var(--red)}
+.wp-item .ap{color:var(--green)}
+.wp-item .nt{color:var(--muted);display:block;margin-top:2px}
+.wp-item .rm{float:right;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:2px 9px;font-size:11px;cursor:pointer}
+.wp-item .rm:hover{color:var(--red);border-color:var(--red)}
+
 /* ---------- 双击查词 ---------- */
 .wd{border-radius:3px;cursor:pointer;transition:background .15s;touch-action:manipulation}
 .wd:hover{background:rgba(34,211,238,.16)}
@@ -215,6 +233,7 @@ input.fill.bad{border-color:var(--red);color:#fecdd3;background:rgba(251,113,133
 .btn.primary{background:linear-gradient(120deg,var(--cyan),var(--violet));color:#fff}
 .btn.ghost{background:rgba(255,255,255,.07);color:var(--ink);border:1px solid var(--line)}
 .btn.ghost:hover{background:rgba(255,255,255,.14)}
+.btn.mini{padding:6px 12px;font-size:12px;border-radius:9px}
 .paper-ops{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 
 /* 诗词页 */
@@ -265,7 +284,7 @@ input.fill.bad{border-color:var(--red);color:#fecdd3;background:rgba(251,113,133
 <header class="page-head">
   <a class="back" href="index.html">← 返回战斗</a>
   <div><h1>资料库</h1></div>
-  <nav class="head-nav"><a href="library.html" class="on">资料库</a><a href="vocab.html" class="">168 词汇</a><a href="papers.html" class="">试卷库</a><a href="poems.html" class="">古诗词</a></nav>
+  <nav class="head-nav"><a href="library.html" class="on">资料库</a><a href="vocab.html" class="">168 词汇</a><a href="papers.html" class="">试卷库</a><a href="poems.html" class="">古诗词</a><a href="translation.html" class="">翻译速刷</a></nav>
 </header>
 
 <main class="wrap">
@@ -277,13 +296,18 @@ input.fill.bad{border-color:var(--red);color:#fecdd3;background:rgba(251,113,133
     </a>
     <a class="hub-card" href="papers.html">
       <span class="em">📝</span><b>试卷库 · 自动改卷</b>
-      <i>7 套试卷可在线作答，选择题与填空自动判分，答错给出逐题解析；双击任意单词可听发音、看释义。</i>
+      <i>7 套试卷在线作答，选择/完形/阅读自动判分；填空题给出「具体句子位置 + 语法点」解析，错题自动收入试卷错题本。</i>
       <span class="go">去做卷子 →</span>
     </a>
     <a class="hub-card" href="poems.html">
-      <span class="em">🏮</span><b>古诗词名句</b>
-      <i>6 组名句的原文、英译、句意与重点表达，适合背诵和写作素材积累。</i>
+      <span class="em">🏮</span><b>古诗词 43 组</b>
+      <i>43 组名句的原文、英译、句意与重点表达；游戏里的「古诗词拼写」也来自这里。</i>
       <span class="go">进入古诗词 →</span>
+    </a>
+    <a class="hub-card" href="translation.html">
+      <span class="em">⏱️</span><b>翻译速刷</b>
+      <i>80 道翻译题，每题限时 5 分钟；逐词标出漏译/错译，给出参考译文与更高级替换词，错题自动收录。</i>
+      <span class="go">开始速刷 →</span>
     </a>
   </div>
   <div class="tip">
