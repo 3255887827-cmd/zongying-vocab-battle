@@ -311,53 +311,76 @@ html.embed .wrap{padding-top:10px}
 }
 </style>
 <style>
-.prac-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-.prac-progress{flex:1;min-width:180px}
-.prac-progress .bar-line{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px}
-.prac-progress .bar{height:7px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
-.prac-progress .bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .3s}
-.mods{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none}
-.mods::-webkit-scrollbar{display:none}
-.mod-chip{flex:0 0 auto;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);border-radius:999px;padding:8px 14px;font-size:12.5px;font-family:inherit;cursor:pointer;transition:.2s;white-space:nowrap}
-.mod-chip b{color:var(--ink);font-weight:600}
-.mod-chip.active{color:#fff;background:linear-gradient(120deg,rgba(34,211,238,.85),rgba(139,92,246,.85));border-color:transparent}
-.mod-head{margin-bottom:10px}
-.mod-head h2{margin:0 0 4px;font-size:18px}
-.mod-head p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.7}
-.mod-ops{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
+.prac{max-width:720px;margin:0 auto}
+.prac-tip{font-size:12.5px;color:var(--muted);line-height:1.8;margin:0 0 14px}
+
+/* 板块选择：两列卡片，不是滑动条 */
+.mod-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mod-card{
+  position:relative;text-align:left;border:1px solid var(--line);border-radius:18px;
+  padding:18px 16px;background:linear-gradient(155deg,rgba(255,255,255,.08),rgba(255,255,255,.03));
+  cursor:pointer;font-family:inherit;color:var(--ink);transition:.2s;
+}
+.mod-card:hover{border-color:rgba(139,92,246,.55);transform:translateY(-2px)}
+.mod-card .mi{font-size:22px}
+.mod-card b{display:block;font-size:15px;margin:8px 0 4px}
+.mod-card i{font-style:normal;font-size:11.5px;color:var(--muted)}
+.mod-card .done{
+  position:absolute;top:14px;right:14px;font-size:10.5px;color:var(--green);
+  border:1px solid rgba(52,211,153,.4);border-radius:999px;padding:2px 8px;
+}
+.mod-card .bar{height:5px;border-radius:999px;background:rgba(255,255,255,.1);margin-top:10px;overflow:hidden}
+.mod-card .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet))}
+
+/* 一题一屏 */
+.session{display:none}
+.session.on{display:block;animation:rise .3s ease}
+.s-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.s-head .back{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:7px 13px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.s-head .back:hover{color:var(--ink)}
+.s-head h2{margin:0;font-size:16px}
+.s-head .cnt{margin-left:auto;font-size:12px;color:var(--muted)}
+.s-bar{height:6px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:16px}
+.s-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .3s}
+
+.q-card{border:1px solid var(--line);border-radius:20px;padding:22px 18px;background:rgba(255,255,255,.045)}
+.q-meta{font-size:11.5px;color:var(--muted);letter-spacing:.5px;margin-bottom:10px}
+.q-text{font-size:17px;line-height:2;color:#eef2ff}
+.q-text .blank{color:var(--amber);letter-spacing:1px}
+.q-cn{font-size:12.5px;color:var(--muted);line-height:1.8;margin-top:6px}
+.q-input{
+  width:100%;margin-top:14px;border-radius:14px;border:1px solid var(--line);
+  background:rgba(255,255,255,.07);color:var(--ink);font-size:18px;padding:14px 16px;
+  font-family:inherit;outline:none;text-align:center;transition:.2s;
+}
+.q-input:focus{border-color:var(--violet);box-shadow:0 0 0 4px rgba(139,92,246,.16)}
+.q-input.ok{border-color:var(--green);background:rgba(52,211,153,.1)}
+.q-input.bad{border-color:var(--red);background:rgba(251,113,133,.1)}
+.q-card input.inline{
+  width:120px;height:34px;display:inline-block;margin:0 4px;text-align:center;vertical-align:middle;
+  border:0;border-bottom:2px solid var(--violet);border-radius:6px 6px 0 0;
+  background:rgba(255,255,255,.08);color:#fff;font-size:16px;padding:2px 6px;font-family:inherit;outline:none;
+}
+.q-card input.inline:focus{border-color:var(--cyan)}
+.q-card input.inline.ok{border-color:var(--green);color:#a7f3d0}
+.q-card input.inline.bad{border-color:var(--red);color:#fecdd3}
+.hint{color:var(--amber);font-size:12.5px;white-space:nowrap;margin:0 2px}
+.q-fb{font-size:13.5px;line-height:1.8;margin-top:12px;min-height:22px}
+.q-fb.ok{color:var(--green)}
+.q-fb.bad{color:var(--red)}
+.q-fb .ref{color:#a7f3d0}
+.q-ops{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.s-foot{display:flex;gap:10px;justify-content:space-between;margin-top:16px}
+.s-foot .btn{min-width:110px}
 .bank{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:12px 14px;border-radius:12px;border:1px dashed rgba(251,191,36,.45);background:rgba(251,191,36,.07)}
 .bank span{font-size:12px;border-radius:999px;padding:3px 10px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
-.item{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.04);margin-bottom:10px;transition:.2s}
-.item.ok{border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.07)}
-.item.bad{border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.06)}
-.item .qhead{display:flex;gap:10px;font-size:14px;line-height:1.85;color:#e6ecff}
-.item .n{flex:0 0 26px;height:24px;border-radius:8px;background:rgba(139,92,246,.22);display:grid;place-items:center;font-size:11px;margin-top:3px}
-.item .cn{color:var(--muted);font-size:12.5px;line-height:1.7;margin:2px 0 4px}
-.item .blankline{margin:8px 0 2px}
-.item input.p-in{
-  width:100%;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);
-  color:var(--ink);font-size:14px;padding:9px 12px;font-family:inherit;outline:none;
+@media (max-width:520px){
+  .mod-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .mod-card{padding:14px 12px}
+  .mod-card b{font-size:13.5px}
+  .q-text{font-size:15.5px}
+  .q-card input.inline{width:96px}
 }
-.item input.p-in:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(139,92,246,.15)}
-.item input.p-in.ok{border-color:var(--green);background:rgba(52,211,153,.1)}
-.item input.p-in.bad{border-color:var(--red);background:rgba(251,113,133,.1)}
-.item input.inline{
-  width:108px;height:30px;display:inline-block;margin:0 3px;text-align:center;vertical-align:middle;
-  border:0;border-bottom:2px solid var(--violet);border-radius:4px 4px 0 0;
-  background:rgba(255,255,255,.07);color:#fff;font-size:14px;padding:2px 6px;font-family:inherit;outline:none;
-}
-.item input.inline:focus{border-color:var(--cyan)}
-.item input.inline.ok{border-color:var(--green);color:#a7f3d0}
-.item input.inline.bad{border-color:var(--red);color:#fecdd3}
-.item .blank{color:var(--amber);letter-spacing:1px}
-.hint{color:var(--amber);font-size:12px;margin:0 2px;white-space:nowrap}
-.item .ops{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
-.item .fb{font-size:12.5px;line-height:1.7;margin-top:8px;display:none}
-.item .fb.on{display:block}
-.item .fb.ok{color:var(--green)}
-.item .fb.bad{color:var(--red)}
-.item .fb .ref{color:#a7f3d0}
-.table-toggle{margin-top:14px}
 </style>
 </head>
 <body>
@@ -368,15 +391,36 @@ html.embed .wrap{padding-top:10px}
 </header>
 
 <main class="wrap">
-  <div class="prac-top">
-    <div class="prac-progress">
-      <div class="bar-line"><span>总进度</span><span id="overallTxt">0 / 0</span></div>
-      <div class="bar"><i id="overallBar"></i></div>
+  <div class="prac">
+    <p class="prac-tip">选一个板块开始专项练习：一题一屏，输入后点「检查」立即判分，答错可看答案再重做。</p>
+    <div class="mod-grid" id="modGrid"></div>
+
+    <div class="session" id="session">
+      <div class="s-head">
+        <button class="back" id="backBtn">← 板块</button>
+        <h2 id="sTitle"></h2>
+        <span class="cnt" id="sCount"></span>
+      </div>
+      <div class="s-bar"><i id="sBar"></i></div>
+      <div id="bankBox"></div>
+      <div class="q-card">
+        <div class="q-meta" id="qMeta"></div>
+        <div class="q-text" id="qText"></div>
+        <div class="q-cn" id="qCn"></div>
+        <div id="qInputBox"></div>
+        <div class="q-fb" id="qFb"></div>
+        <div class="q-ops">
+          <button class="btn primary" id="checkBtn">检查</button>
+          <button class="btn ghost" id="ansBtn">看答案</button>
+        </div>
+      </div>
+      <div class="s-foot">
+        <button class="btn ghost" id="prevBtn">← 上一题</button>
+        <button class="btn primary" id="nextBtn">下一题 →</button>
+      </div>
+      <div class="bank" id="bankList" style="margin-top:18px;display:none"></div>
     </div>
-    <span style="font-size:12px;color:var(--muted)">先做后对答案，错题当场重写一遍</span>
   </div>
-  <div class="mods" id="mods"></div>
-  <div id="modView"></div>
 </main>
 <script>
 
@@ -384,9 +428,10 @@ const DATA = {"modules":[{"id":"phrases","name":"固定搭配默写","tip":"看�
 const MODULES = DATA.modules;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ICONS = ["🔤","📚","🧩","✍️","🧠","🔄","🌏","🧬"];
 
-let cur = 0;
-const prog = MODULES.map(m => m.items.map(() => ({checked: false, ok: false, vals: []})));
+const state = MODULES.map(m => m.items.map(() => ({checked: false, ok: false, vals: []})));
+let mi = -1, qi = 0;
 
 function norm(s){
   return String(s || "").toLowerCase().replace(/[’]/g, "'")
@@ -417,45 +462,52 @@ function isRight(user, ans){
   if (u === a) return true;
   if (wildMatch(u, ans)) return true;
   const ta = a.split(" ").filter(Boolean), tb = u.split(" ").filter(Boolean);
-  if (ta.length >= 5){
-    return lcs(ta, tb) / ta.length >= 0.85;
-  }
+  if (ta.length >= 5) return lcs(ta, tb) / ta.length >= 0.85;
   return false;
 }
 
-function stats(){
-  let done = 0, total = 0, right = 0;
-  prog.forEach((arr, mi) => arr.forEach((p, ii) => {
-    total++;
-    if (p.checked){ done++; if (p.ok) right++; }
-  }));
-  const txt = right + " / " + total;
-  $("#overallTxt").textContent = "正确 " + right + " · 已做 " + done + " / " + total;
-  $("#overallBar").style.width = total ? (right / total * 100) + "%" : "0%";
-  return {done, total, right};
-}
-
-function renderMods(){
-  const box = $("#mods");
+/* ---------- 板块选择 ---------- */
+function renderGrid(){
+  const box = $("#modGrid");
   box.innerHTML = "";
   MODULES.forEach((m, i) => {
-    const b = document.createElement("button");
-    b.className = "mod-chip" + (i === cur ? " active" : "");
-    const done = prog[i].filter(p => p.checked).length;
-    b.innerHTML = esc(m.name) + " <b>" + done + "/" + m.items.length + "</b>";
-    b.onclick = () => { cur = i; renderMods(); renderMod(); };
-    box.appendChild(b);
+    const checked = state[i].filter(s => s.checked).length;
+    const right = state[i].filter(s => s.ok).length;
+    const card = document.createElement("button");
+    card.className = "mod-card";
+    card.innerHTML = '<span class="mi">' + ICONS[i % ICONS.length] + "</span>" +
+      '<span class="done">' + right + "/" + m.items.length + "</span>" +
+      "<b>" + esc(m.name) + "</b><i>" + checked + " 题已做 · 共 " + m.items.length + " 题</i>" +
+      '<div class="bar"><i style="width:' + (m.items.length ? right / m.items.length * 100 : 0) + '%"></i></div>';
+    card.onclick = () => openMod(i);
+    box.appendChild(card);
   });
 }
 
-function blanksHtml(text, idx, hints){
+/* ---------- 开题 ---------- */
+function openMod(i){
+  mi = i;
+  const first = state[i].findIndex(s => !s.checked);
+  qi = first < 0 ? 0 : first;
+  $("#modGrid").style.display = "none";
+  $(".prac-tip").style.display = "none";
+  $("#session").classList.add("on");
+  renderQ();
+}
+function backToGrid(){
+  $("#session").classList.remove("on");
+  $("#modGrid").style.display = "";
+  $(".prac-tip").style.display = "";
+  renderGrid();
+}
+
+function blanksHtml(text, hints){
   const parts = String(text).split(/_{3,}/);
-  let out = "";
-  let bi = 0;
+  let out = "", bi = 0;
   parts.forEach((p, i) => {
     out += esc(p);
     if (i < parts.length - 1){
-      out += '<input class="inline" data-i="' + idx + '" data-b="' + bi + '" autocomplete="off" spellcheck="false">';
+      out += '<input class="inline" data-b="' + bi + '" autocomplete="off" spellcheck="false">';
       if (hints && hints[bi]) out += '<span class="hint">（' + esc(hints[bi]) + '）</span>';
       bi++;
     }
@@ -463,164 +515,117 @@ function blanksHtml(text, idx, hints){
   return out;
 }
 
-function renderMod(){
-  const m = MODULES[cur];
-  const view = $("#modView");
-  view.innerHTML = "";
-  const head = document.createElement("div");
-  head.className = "mod-head";
-  head.innerHTML = "<h2>" + esc(m.name) + "</h2><p>" + esc(m.tip || "") + "</p>";
-  view.appendChild(head);
+function renderQ(){
+  const m = MODULES[mi];
+  const it = m.items[qi];
+  const st = state[mi][qi];
+  $("#sTitle").textContent = m.name;
+  $("#sCount").textContent = "第 " + (qi + 1) + " / " + m.items.length + " 题";
+  $("#sBar").style.width = ((qi + 1) / m.items.length * 100) + "%";
+  $("#qMeta").textContent = "第 " + it.n + " 题" + (m.type === "blank" ? " · 每空填一个词或短语" : "");
+  $("#qFb").className = "q-fb";
+  $("#qFb").textContent = "";
+  $("#bankList").style.display = "none";
 
   if (m.bank && m.bank.length){
-    const bank = document.createElement("div");
-    bank.className = "bank";
-    bank.innerHTML = m.bank.map(w => "<span>" + esc(w) + "</span>").join("");
-    view.appendChild(bank);
+    $("#bankBox").innerHTML = '<div class="bank">' + m.bank.map(w => "<span>" + esc(w) + "</span>").join("") + "</div>";
+  } else {
+    $("#bankBox").innerHTML = "";
   }
 
-  const ops = document.createElement("div");
-  ops.className = "mod-ops";
-  ops.innerHTML = '<button class="btn primary mini" id="checkAll">批改本板块</button>' +
-    '<button class="btn ghost mini" id="showAll">显示全部答案</button>' +
-    '<button class="btn ghost mini" id="resetMod">重置本板块</button>';
-  view.appendChild(ops);
-
-  const list = document.createElement("div");
-  m.items.forEach((it, idx) => {
-    const card = document.createElement("div");
-    card.className = "item";
-    card.dataset.i = idx;
-
-    let body = "";
-    if (m.type === "blank"){
-      body = '<div class="qhead"><span class="n">' + esc(it.n) + '</span><div>' +
-        blanksHtml(it.text, idx, it.hints) + '</div></div>' +
-        '<div class="ops"><button class="btn ghost mini" data-act="check" data-i="' + idx + '">检查</button>' +
-        '<button class="btn ghost mini" data-act="answer" data-i="' + idx + '">答案</button>' +
-        '<button class="btn ghost mini" data-act="reset" data-i="' + idx + '">重做</button></div>' +
-        '<div class="fb"></div>';
-    } else {
-      body = '<div class="qhead"><span class="n">' + esc(it.n) + '</span><div>' +
-        esc(it.prompt).replace(/_{3,}/g, '<span class="blank">______</span>') + '</div></div>' +
-        (it.cn ? '<div class="cn">' + esc(it.cn) + '</div>' : '') +
-        (it.sub ? '<div class="cn">' + esc(it.sub) + '</div>' : '') +
-        '<div class="blankline"><input class="p-in" data-i="' + idx + '" placeholder="填入答案…" autocomplete="off" spellcheck="false"></div>' +
-        '<div class="ops"><button class="btn ghost mini" data-act="check" data-i="' + idx + '">检查</button>' +
-        '<button class="btn ghost mini" data-act="answer" data-i="' + idx + '">答案</button>' +
-        '<button class="btn ghost mini" data-act="reset" data-i="' + idx + '">重做</button></div>' +
-        '<div class="fb"></div>';
-    }
-    card.innerHTML = body;
-    const saved = prog[cur][idx];
-    if (saved.vals && saved.vals.length){
-      card.querySelectorAll("input").forEach((inp, k) => { inp.value = saved.vals[k] || ""; });
-    }
-    list.appendChild(card);
-  });
-  view.appendChild(list);
-
-  if (cur === MODULES.length - 1 && DATA.formsTable){
-    const wrap = document.createElement("div");
-    wrap.innerHTML = '<div class="table-toggle"><button class="btn ghost mini" id="tblBtn">词形变化总表（20 组）</button></div>' +
-      '<div class="tbl-wrap" id="tblWrap" style="display:none"><table class="kx">' +
-      DATA.formsTable.map((r, ri) => "<tr>" + r.map(c => (ri === 0 ? "<th>" : "<td>") + esc(c) + (ri === 0 ? "</th>" : "</td>")).join("") + "</tr>").join("") +
-      "</table></div>";
-    view.appendChild(wrap);
-    $("#tblBtn").onclick = () => {
-      const w = $("#tblWrap");
-      w.style.display = w.style.display === "none" ? "block" : "none";
-    };
+  if (m.type === "blank"){
+    $("#qText").innerHTML = blanksHtml(it.text, it.hints);
+    $("#qCn").textContent = it.hint ? "提示：" + it.hint : "";
+    $("#qInputBox").innerHTML = "";
+  } else {
+    $("#qText").innerHTML = esc(it.prompt).replace(/_{3,}/g, '<span class="blank">______</span>');
+    $("#qCn").textContent = [it.cn, it.sub].filter(Boolean).join(" · ");
+    $("#qInputBox").innerHTML = '<input class="q-input" id="qInput" placeholder="在这里输入答案…" autocomplete="off" spellcheck="false">';
   }
 
-  $("#checkAll").onclick = () => {
-    m.items.forEach((it, idx) => checkItem(idx, true));
-    stats(); renderMods();
-  };
-  $("#showAll").onclick = () => {
-    m.items.forEach((it, idx) => showAnswer(idx));
-    renderMods();
-  };
-  $("#resetMod").onclick = () => {
-    prog[cur] = m.items.map(() => ({checked: false, ok: false}));
-    renderMod(); renderMods(); stats();
-  };
-
-  view.querySelectorAll('[data-act="check"]').forEach(b => b.onclick = () => {
-    checkItem(Number(b.dataset.i), false); stats(); renderMods();
-  });
-  view.querySelectorAll('[data-act="answer"]').forEach(b => b.onclick = () => {
-    showAnswer(Number(b.dataset.i));
-  });
-  view.querySelectorAll('[data-act="reset"]').forEach(b => b.onclick = () => {
-    const i = Number(b.dataset.i);
-    prog[cur][i] = {checked: false, ok: false, vals: []};
-    const card = document.querySelector('.item[data-i="' + i + '"]');
-    card.classList.remove("ok", "bad");
-    card.querySelectorAll("input").forEach(inp => { inp.value = ""; inp.classList.remove("ok", "bad"); });
-    card.querySelector(".fb").className = "fb";
-    card.querySelector(".fb").textContent = "";
-    stats(); renderMods();
-  });
+  const inputs = sessionInputs();
+  if (st.vals && st.vals.length) inputs.forEach((inp, k) => { inp.value = st.vals[k] || ""; });
+  if (st.checked){
+    inputs.forEach(inp => inp.classList.add(st.ok ? "ok" : "bad"));
+    $("#qFb").className = "q-fb " + (st.ok ? "ok" : "bad");
+    $("#qFb").innerHTML = st.ok ? "✓ 这题你答对了" : "✗ 参考答案：<span class='ref'>" + esc(it.answer) + "</span>";
+  } else {
+    inputs.forEach(inp => inp.classList.remove("ok", "bad"));
+  }
+  $("#prevBtn").disabled = qi === 0;
+  $("#nextBtn").textContent = qi === m.items.length - 1 ? "完成本板块" : "下一题 →";
+  setTimeout(() => { const f = sessionInputs()[0]; if (f && !st.checked) f.focus(); }, 30);
 }
 
-function collect(idx, m){
-  const card = document.querySelector('.item[data-i="' + idx + '"]');
-  return [...card.querySelectorAll("input")];
+function sessionInputs(){
+  return [...document.querySelectorAll("#qText input.inline, #qInputBox input.q-input")];
 }
-function showAnswer(idx){
-  const m = MODULES[cur];
-  const it = m.items[idx];
-  if (!it) return;
-  const card = document.querySelector('.item[data-i="' + idx + '"]');
-  const inputs = m.type === "blank" ? [...card.querySelectorAll("input.inline")] : [card.querySelector("input.p-in")];
+
+/* ---------- 判分 ---------- */
+function check(){
+  const m = MODULES[mi];
+  const it = m.items[qi];
+  const inputs = sessionInputs();
+  const vals = inputs.map(i => i.value.trim());
+  if (vals.every(v => !v)){ inputs[0].focus(); return; }
+
+  const ok = m.type === "blank" ? isRight(vals.join(" "), it.answer) : isRight(vals[0], it.answer);
+  state[mi][qi] = {checked: true, ok, vals};
+  inputs.forEach(inp => { inp.classList.remove("ok", "bad"); inp.classList.add(ok ? "ok" : "bad"); });
+  $("#qFb").className = "q-fb " + (ok ? "ok" : "bad");
+  $("#qFb").innerHTML = ok
+    ? "✓ 正确"
+    : "✗ 再想想　参考答案：<span class='ref'>" + esc(it.answer) + "</span>";
+  if (!ok) setTimeout(() => { const f = inputs[0]; if (f) f.focus(); }, 20);
+}
+
+function showAnswer(){
+  const m = MODULES[mi];
+  const it = m.items[qi];
+  const inputs = sessionInputs();
   if (m.type === "blank"){
     const parts = String(it.answer || "").replace(/\s*\/\s*/g, " ").split(" ").filter(Boolean);
-    inputs.forEach((inp, i) => { inp.value = parts[i] || ""; inp.classList.remove("ok", "bad"); });
+    inputs.forEach((inp, i) => { inp.value = parts[i] || ""; });
   } else {
     inputs[0].value = it.answer || "";
-    inputs[0].classList.remove("ok", "bad");
   }
-  prog[cur][idx].vals = inputs.map(i => i.value);
-  const fb = card.querySelector(".fb");
-  fb.className = "fb on";
-  fb.innerHTML = '<span class="ref">参考答案：' + esc(it.answer || "—") + "</span>";
+  state[mi][qi].vals = inputs.map(i => i.value);
+  $("#qFb").className = "q-fb";
+  $("#qFb").innerHTML = "<span class='ref'>参考答案：" + esc(it.answer || "—") + "</span>";
 }
 
-function checkItem(idx, silent){
-  const m = MODULES[cur];
-  const it = m.items[idx];
-  const card = document.querySelector('.item[data-i="' + idx + '"]');
-  const inputs = m.type === "blank" ? [...card.querySelectorAll("input.inline")] : [card.querySelector("input.p-in")];
-  const fb = card.querySelector(".fb");
-  const vals = inputs.map(i => i.value.trim());
-  if (vals.every(v => !v)) { if (!silent) inputs[0].focus(); return; }
-
-  let ok = false;
-  if (m.type === "blank"){
-    ok = isRight(vals.join(" "), it.answer);
-  } else {
-    ok = isRight(vals[0], it.answer);
+function go(step){
+  const m = MODULES[mi];
+  const next = qi + step;
+  if (next < 0) return;
+  if (next >= m.items.length){
+    const right = state[mi].filter(s => s.ok).length;
+    $("#qFb").className = "q-fb ok";
+    $("#qFb").innerHTML = "本板块完成：" + right + " / " + m.items.length + " 正确。点「板块」换一个继续。";
+    return;
   }
-  inputs.forEach(inp => {
-    inp.classList.remove("ok", "bad");
-    inp.classList.add(ok ? "ok" : "bad");
-  });
-  card.classList.remove("ok", "bad");
-  card.classList.add(ok ? "ok" : "bad");
-  fb.className = "fb on " + (ok ? "ok" : "bad");
-  fb.innerHTML = ok
-    ? "✓ 正确"
-    : "✗ 再想想　<span class='ref'>参考答案：" + esc(it.answer || "—") + "</span>";
-  prog[cur][idx] = {checked: true, ok, vals};
+  qi = next;
+  renderQ();
 }
 
-renderMods();
-renderMod();
-stats();
+document.getElementById("backBtn").onclick = backToGrid;
+document.getElementById("checkBtn").onclick = check;
+document.getElementById("ansBtn").onclick = showAnswer;
+document.getElementById("prevBtn").onclick = () => go(-1);
+document.getElementById("nextBtn").onclick = () => {
+  const st = state[mi][qi];
+  if (!st.checked){ check(); }
+  if (st.checked || state[mi][qi].checked) go(1);
+};
+$("#qText").addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.tagName === "INPUT"){ e.preventDefault(); check(); }
+});
+$("#qInputBox").addEventListener("keydown", e => {
+  if (e.key === "Enter"){ e.preventDefault(); check(); }
+});
 
-/* 调试入口：控制台输入 __PRAC 查看题库数据 */
-window.__PRAC = DATA;
+renderGrid();
+window.__PRAC = { DATA, state, openMod };
 </script>
 <script>
 try {
