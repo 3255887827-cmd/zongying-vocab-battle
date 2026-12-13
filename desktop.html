@@ -353,7 +353,7 @@ main{position:relative;z-index:10;max-width:1180px;margin:0 auto;padding:14px cl
 
 /* 内嵌资料页 */
 .embed-wrap{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:rgba(255,255,255,.02)}
-.embed-frame{display:block;width:100%;height:calc(100vh - 235px);min-height:460px;border:0;background:transparent}
+.embed-frame{display:block;width:100%;height:calc(100vh - 200px);height:calc(100dvh - 200px);min-height:420px;border:0;background:transparent}
 #headerHearts{display:none}
 
 /* =========================================================
@@ -382,7 +382,7 @@ main{position:relative;z-index:10;max-width:1180px;margin:0 auto;padding:14px cl
   .face .example{font-size:10.5px}
   .wrong-item{flex-wrap:wrap}
   .wrong-item .w{min-width:100%}
-  .embed-frame{height:calc(100vh - 300px);min-height:420px}
+  .embed-frame{height:calc(100vh - 215px);height:calc(100dvh - 215px);min-height:380px}
 }
 
 /* 触屏设备：去掉悬停位移，避免“粘住”的 hover 效果 */
@@ -916,8 +916,8 @@ function switchTab(name) {
   if (name === 'spell' && (!state.spell.current || state.spell.answered)) { nextSpell(); }
   if (name === 'wrong') { renderWrong(); }
   if (name === 'study') { renderStudy(); }
-  if (name === 'translation') { loadFrame('frameTranslation', 'translation.html?embed=1'); }
-  if (name === 'practice') { loadFrame('framePractice', 'practice.html?embed=1'); }
+  if (name === 'translation') { loadFrame('frameTranslation', 'translation.html?v=4&embed=1'); }
+  if (name === 'practice') { loadFrame('framePractice', 'practice.html?v=4&embed=1'); }
 }
 
 /* 内嵌页面首次打开时才加载，避免拖慢首页 */
