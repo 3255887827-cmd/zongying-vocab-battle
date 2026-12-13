@@ -465,14 +465,39 @@ function lookup(w){
   return "";
 }
 
-function speak(w){
+
+/* ---------- 有道真人发音（英音 / 美音可切换） ---------- */
+const ACCENT_KEY = "zyds.v2.accent";
+function getAccent(){ try { return localStorage.getItem(ACCENT_KEY) || "us"; } catch (e) { return "us"; } }
+function setAccent(a){ try { localStorage.setItem(ACCENT_KEY, a); } catch (e) {} }
+let _yAudio = null;
+function youdaoSpeak(text){
+  const clean = String(text).replace(/\.\.\./g, " ").replace(/[（(].*?[）)]/g, " ").replace(/-/g, " ").trim();
+  if (!clean) return;
+  const type = getAccent() === "uk" ? 1 : 2;
+  const url = "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(clean) + "&type=" + type;
+  try {
+    if (!_yAudio) _yAudio = new Audio();
+    _yAudio.pause();
+    _yAudio.src = url;
+    const p = _yAudio.play();
+    if (p && p.catch) p.catch(() => ttsFallback(clean));
+  } catch (e) { ttsFallback(clean); }
+}
+function ttsFallback(clean){
   if (!("speechSynthesis" in window)) return;
-  const clean = w.replace(/[-']/g, " ");
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(clean);
-  u.lang = "en-US"; u.rate = 0.85;
+  u.lang = getAccent() === "uk" ? "en-GB" : "en-US";
+  u.rate = .85;
+  const vs = window.speechSynthesis.getVoices();
+  const en = getAccent() === "uk" ? vs.find(v => /en[-_]GB/i.test(v.lang)) : vs.find(v => /en[-_]US/i.test(v.lang));
+  if (en) u.voice = en;
   window.speechSynthesis.speak(u);
 }
+
+function speak(text){ youdaoSpeak(text); }
+
 
 const apiCache = {};
 async function apiLookup(w){
