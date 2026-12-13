@@ -187,6 +187,24 @@ input.fill.bad{border-color:var(--red);color:#fecdd3;background:rgba(251,113,133
 .exp .tip{color:var(--muted);display:block;margin-top:3px}
 .exp .line{display:block;color:#cfd8f5;margin-top:3px;font-style:italic}
 
+/* ---------- 试卷错题本 ---------- */
+.wrong-panel{
+  display:none;margin-bottom:16px;padding:16px;border-radius:16px;
+  border:1px solid rgba(251,113,133,.35);background:rgba(251,113,133,.06);
+}
+.wrong-panel.on{display:block}
+.wrong-panel .wp-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.wrong-panel .wp-head h3{margin:0;font-size:15px;color:var(--red)}
+.wrong-panel .wp-head .btn{margin-left:auto}
+.wp-item{border-top:1px dashed var(--line);padding:10px 0;font-size:13px;line-height:1.8}
+.wp-item:first-of-type{border-top:0}
+.wp-item b{color:var(--ink)}
+.wp-item .yp{color:var(--red)}
+.wp-item .ap{color:var(--green)}
+.wp-item .nt{color:var(--muted);display:block;margin-top:2px}
+.wp-item .rm{float:right;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:2px 9px;font-size:11px;cursor:pointer}
+.wp-item .rm:hover{color:var(--red);border-color:var(--red)}
+
 /* ---------- 双击查词 ---------- */
 .wd{border-radius:3px;cursor:pointer;transition:background .15s;touch-action:manipulation}
 .wd:hover{background:rgba(34,211,238,.16)}
@@ -215,6 +233,7 @@ input.fill.bad{border-color:var(--red);color:#fecdd3;background:rgba(251,113,133
 .btn.primary{background:linear-gradient(120deg,var(--cyan),var(--violet));color:#fff}
 .btn.ghost{background:rgba(255,255,255,.07);color:var(--ink);border:1px solid var(--line)}
 .btn.ghost:hover{background:rgba(255,255,255,.14)}
+.btn.mini{padding:6px 12px;font-size:12px;border-radius:9px}
 .paper-ops{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 
 /* 诗词页 */
@@ -265,62 +284,377 @@ input.fill.bad{border-color:var(--red);color:#fecdd3;background:rgba(251,113,133
 <header class="page-head">
   <a class="back" href="index.html">← 返回战斗</a>
   <div><h1>古诗词名句</h1></div>
-  <nav class="head-nav"><a href="library.html" class="">资料库</a><a href="vocab.html" class="">168 词汇</a><a href="papers.html" class="">试卷库</a><a href="poems.html" class="on">古诗词</a></nav>
+  <nav class="head-nav"><a href="library.html" class="">资料库</a><a href="vocab.html" class="">168 词汇</a><a href="papers.html" class="">试卷库</a><a href="poems.html" class="on">古诗词</a><a href="translation.html" class="">翻译速刷</a></nav>
 </header>
 
 <main class="wrap">
-  <div class="tip" style="margin:0 0 18px">共 6 组名句，译文以《古诗词句英译复习手册》为准；考试翻译题仍以课本阅读课文句子为准，此处用于背诵与写作积累。</div>
-  <div class="poems">
-    <article class="poem">
-      <div class="line">一、路漫漫其修远兮，吾将上下而求索。</div>
-      <div class="src">战国 · 屈原</div>
-      <div class="orig"><div>路漫漫其修远兮，</div><div>吾将上下而求索。</div></div>
-      <div class="en">I would go high and go low in this search that I made.</div>
-      <div class="mean"><span class="lbl">句意</span>追求理想的道路漫长而遥远，我仍会不遗余力地上下探寻。</div>
-      <div class="keys"><span class="lbl">重点</span>long road 漫漫长路 ｜ seek / search 求索 ｜ go high and go low 上下求索</div>
+  <div class="tools">
+    <label class="searchbox">🔍<input id="pq" type="search" placeholder="搜索名句 / 句意 / 关键词…" autocomplete="off"></label>
+    <span class="count" id="pcount" style="margin:0 0 0 12px">共 43 组</span>
+  </div>
+  <div class="tip" style="margin:0 0 18px">译文以老师提供的《古诗词句英译复习手册》及补充材料为准；考试翻译题仍以课本阅读课文句子为准。</div>
+  <div class="poems" id="poems">
+    <article class="poem" data-s="不鸣则已，一鸣惊人。 平时默默无闻，一旦行动就震惊世人。 never...but... 不……则已，一……就；pour 倾盆而下">
+      <div class="line">一、不鸣则已，一鸣惊人。</div>
+      <div class="src">《史记·滑稽列传》</div>
+      <div class="orig"><div>不鸣则已，一鸣惊人。</div></div>
+      <div class="en">It never rains but it pours.</div>
+      <div class="mean"><span class="lbl">句意</span>平时默默无闻，一旦行动就震惊世人。</div>
+      <div class="keys"><span class="lbl">重点</span>never...but... 不……则已，一……就；pour 倾盆而下</div>
     </article>
-    <article class="poem">
-      <div class="line">二、欲穷千里目，更上一层楼。</div>
-      <div class="src">唐 · 王之涣</div>
-      <div class="orig"><div>白日依山尽，黄河入海流。</div><div>欲穷千里目，更上一层楼。</div></div>
-      <div class="en">You will enjoy a grander sight, if you climb to a greater height.</div>
-      <div class="mean"><span class="lbl">句意</span>想要看得更远，就要站得更高；鼓励人不断进取、登高望远。</div>
-      <div class="keys"><span class="lbl">重点</span>grander sight 更壮阔的景象 ｜ greater height 更高的层次 ｜ climb 攀登</div>
+    <article class="poem" data-s="士别三日，当刮目相看。 分别几天后，就要用新的眼光看待对方。 in a new light 用新眼光；absence 缺席">
+      <div class="line">二、士别三日，当刮目相看。</div>
+      <div class="src">《三国志·吕蒙传》</div>
+      <div class="orig"><div>士别三日，当刮目相看。</div></div>
+      <div class="en">A scholar should be judged in a new light when he reappears after an absence.</div>
+      <div class="mean"><span class="lbl">句意</span>分别几天后，就要用新的眼光看待对方。</div>
+      <div class="keys"><span class="lbl">重点</span>in a new light 用新眼光；absence 缺席</div>
     </article>
-    <article class="poem">
-      <div class="line">三、红军不怕远征难，万水千山只等闲。</div>
-      <div class="src">1935 年 · 毛泽东</div>
-      <div class="orig"><div>红军不怕远征难，万水千山只等闲。</div><div>五岭逶迤腾细浪，乌蒙磅礴走泥丸。</div><div>金沙水拍云崖暖，大渡桥横铁索寒。</div><div>更喜岷山千里雪，三军过后尽开颜。</div></div>
-      <div class="en">The Red Army fears not the trials of the Long March; thousands of rivers and mountains are barriers slight.</div>
-      <div class="mean"><span class="lbl">句意</span>红军不惧怕长征路上的艰难险阻，把千山万水都看作平平常常的小事。</div>
-      <div class="keys"><span class="lbl">重点</span>trials 艰难考验 ｜ Long March 长征 ｜ barriers slight 微不足道的阻碍（倒装）</div>
+    <article class="poem" data-s="年年岁岁花相似，岁岁年年人不同。 花年年相似，人却年年不同，感叹时光流逝。 as time flies 时光飞逝；the same as 与……一样">
+      <div class="line">三、年年岁岁花相似，岁岁年年人不同。</div>
+      <div class="src">刘希夷《代悲白头翁》</div>
+      <div class="orig"><div>年年岁岁花相似，岁岁年年人不同。</div></div>
+      <div class="en">Every year flowers look the same as time flies, but it&#x27;s not true that people do.</div>
+      <div class="mean"><span class="lbl">句意</span>花年年相似，人却年年不同，感叹时光流逝。</div>
+      <div class="keys"><span class="lbl">重点</span>as time flies 时光飞逝；the same as 与……一样</div>
     </article>
-    <article class="poem">
-      <div class="line">四、独在异乡为异客，每逢佳节倍思亲。</div>
-      <div class="src">唐 · 王维</div>
-      <div class="orig"><div>独在异乡为异客，每逢佳节倍思亲。</div><div>遥知兄弟登高处，遍插茱萸少一人。</div></div>
-      <div class="en">Alone, a lonely stranger in a foreign land, I doubly pine for my kinsfolk on holiday.</div>
-      <div class="mean"><span class="lbl">句意</span>独自一人在他乡做客，每到佳节就格外思念亲人。</div>
-      <div class="keys"><span class="lbl">重点</span>pine for 思念 ｜ kinsfolk 亲人 ｜ doubly 格外、加倍 ｜ foreign land 异乡</div>
+    <article class="poem" data-s="天高任鸟飞，海阔凭鱼跃。 天地广阔，任人施展才华。 at liberty 自由地；immense/vast 广阔的">
+      <div class="line">四、天高任鸟飞，海阔凭鱼跃。</div>
+      <div class="src">古诗文名句</div>
+      <div class="orig"><div>天高任鸟飞，海阔凭鱼跃。</div></div>
+      <div class="en">The immense sea allows fish to leap at liberty, and the vast sky lets birds fly freely.</div>
+      <div class="mean"><span class="lbl">句意</span>天地广阔，任人施展才华。</div>
+      <div class="keys"><span class="lbl">重点</span>at liberty 自由地；immense/vast 广阔的</div>
     </article>
-    <article class="poem">
-      <div class="line">五、海内存知己，天涯若比邻。</div>
-      <div class="src">唐 · 王勃</div>
-      <div class="orig"><div>城阙辅三秦，风烟望五津。</div><div>与君离别意，同是宦游人。</div><div>海内存知己，天涯若比邻。</div><div>无为在歧路，儿女共沾巾。</div></div>
-      <div class="en">If you have friends who know your heart, distance cannot keep you apart.</div>
-      <div class="mean"><span class="lbl">句意</span>只要世上有知心朋友，即使远在天边，也像近邻一样亲近。</div>
-      <div class="keys"><span class="lbl">重点</span>know your heart 知心 ｜ apart 相隔、疏远 ｜ distance 距离</div>
+    <article class="poem" data-s="莫等闲，白了少年头，空悲切！ 不要虚度年华，等到年老白头再空自悲伤。 in vain 徒然；for aye 永远">
+      <div class="line">五、莫等闲，白了少年头，空悲切！</div>
+      <div class="src">岳飞《满江红》</div>
+      <div class="orig"><div>莫等闲，白了少年头，空悲切！</div></div>
+      <div class="en">Should youthful heads in vain turn gray, We would regret for aye.</div>
+      <div class="mean"><span class="lbl">句意</span>不要虚度年华，等到年老白头再空自悲伤。</div>
+      <div class="keys"><span class="lbl">重点</span>in vain 徒然；for aye 永远</div>
     </article>
-    <article class="poem">
-      <div class="line">六、君子之交淡如水，小人之交甘若醴。</div>
-      <div class="src">战国 · 庄周</div>
+    <article class="poem" data-s="慈母手中线，游子身上衣。 母亲手中的针线，缝成远行孩子的衣裳。 fond-hearted 慈爱的；wayward 远行的">
+      <div class="line">六、慈母手中线，游子身上衣。</div>
+      <div class="src">孟郊《游子吟》</div>
+      <div class="orig"><div>慈母手中线，游子身上衣。</div></div>
+      <div class="en">The thread in the hands of a fond-hearted mother Makes clothes for the body of her wayward boy.</div>
+      <div class="mean"><span class="lbl">句意</span>母亲手中的针线，缝成远行孩子的衣裳。</div>
+      <div class="keys"><span class="lbl">重点</span>fond-hearted 慈爱的；wayward 远行的</div>
+    </article>
+    <article class="poem" data-s="青青子衿，悠悠我心。 思念心上人，情思绵绵不断。 blue collar 青色衣领；prolonged 绵长的">
+      <div class="line">七、青青子衿，悠悠我心。</div>
+      <div class="src">《诗经·郑风·子衿》</div>
+      <div class="orig"><div>青青子衿，悠悠我心。</div></div>
+      <div class="en">O you, with the blue collar; Prolonged is the anxiety of my heart.</div>
+      <div class="mean"><span class="lbl">句意</span>思念心上人，情思绵绵不断。</div>
+      <div class="keys"><span class="lbl">重点</span>blue collar 青色衣领；prolonged 绵长的</div>
+    </article>
+    <article class="poem" data-s="莫愁前路无知己，天下谁人不识君。 不要担心前路没有知己，天下人都赏识你。 admirer 仰慕者；connoisseur 鉴赏家">
+      <div class="line">八、莫愁前路无知己，天下谁人不识君。</div>
+      <div class="src">高适《别董大》</div>
+      <div class="orig"><div>莫愁前路无知己，天下谁人不识君。</div></div>
+      <div class="en">Fear not you&#x27;ve no admirers as you go along! There is no connoisseur on earth but loves your song.</div>
+      <div class="mean"><span class="lbl">句意</span>不要担心前路没有知己，天下人都赏识你。</div>
+      <div class="keys"><span class="lbl">重点</span>admirer 仰慕者；connoisseur 鉴赏家</div>
+    </article>
+    <article class="poem" data-s="君子之交淡如水，小人之交甘若醴。 君子之交清淡而长久，小人之交甜腻而易断。 men of virtue 有德之人；petty men 小人">
+      <div class="line">九、君子之交淡如水，小人之交甘若醴。</div>
+      <div class="src">《庄子·山木》</div>
       <div class="orig"><div>且君子之交淡若水，</div><div>小人之交甘若醴；</div><div>君子淡以亲，小人甘以绝。</div></div>
       <div class="en">The relations between men of virtue are plain like water, while those between petty men are delicious like sweet wine.</div>
-      <div class="mean"><span class="lbl">句意</span>君子之间的交情清淡如水却长久可靠；小人之间的交情甜腻如酒却容易断绝。</div>
-      <div class="keys"><span class="lbl">重点</span>men of virtue 有德之人 ｜ petty men 小人 ｜ sweet wine 甜酒（醴） ｜ plain 清淡的</div>
+      <div class="mean"><span class="lbl">句意</span>君子之交清淡而长久，小人之交甜腻而易断。</div>
+      <div class="keys"><span class="lbl">重点</span>men of virtue 有德之人；petty men 小人</div>
+    </article>
+    <article class="poem" data-s="君子敬而无失，与人恭而有礼，四海之内皆兄弟也。 君子做事认真、待人恭敬有礼，天下人都可成为兄弟。 conscientiously 认真地；respectfully 恭敬地">
+      <div class="line">十、君子敬而无失，与人恭而有礼，四海之内皆兄弟也。</div>
+      <div class="src">《论语·颜渊》</div>
+      <div class="orig"><div>君子敬而无失，与人恭而有礼，四海之内皆兄弟也。</div></div>
+      <div class="en">A man of virtue always does things conscientiously without making any mistakes and treats people respectfully and appropriately. Then all within the Four Seas will be his brothers.</div>
+      <div class="mean"><span class="lbl">句意</span>君子做事认真、待人恭敬有礼，天下人都可成为兄弟。</div>
+      <div class="keys"><span class="lbl">重点</span>conscientiously 认真地；respectfully 恭敬地</div>
+    </article>
+    <article class="poem" data-s="千磨万击还坚劲，任尔东西南北风。 经历无数磨难依然坚韧，任凭风吹雨打。 deal a blow 打击；remain strong 保持坚强">
+      <div class="line">11、千磨万击还坚劲，任尔东西南北风。</div>
+      <div class="src">郑燮《竹石》</div>
+      <div class="orig"><div>千磨万击还坚劲，任尔东西南北风。</div></div>
+      <div class="en">From whichever direction the winds leap, I remain strong, though dealt many a blow.</div>
+      <div class="mean"><span class="lbl">句意</span>经历无数磨难依然坚韧，任凭风吹雨打。</div>
+      <div class="keys"><span class="lbl">重点</span>deal a blow 打击；remain strong 保持坚强</div>
+    </article>
+    <article class="poem" data-s="大鹏一日同风起，扶摇直上九万里。 志向远大者一旦得势，便能一飞冲天。 roc 大鹏；rise 腾起">
+      <div class="line">12、大鹏一日同风起，扶摇直上九万里。</div>
+      <div class="src">李白《上李邕》</div>
+      <div class="orig"><div>大鹏一日同风起，扶摇直上九万里。</div></div>
+      <div class="en">If once together with the wind the roc could rise, He would fly ninety thousand miles up to the skies.</div>
+      <div class="mean"><span class="lbl">句意</span>志向远大者一旦得势，便能一飞冲天。</div>
+      <div class="keys"><span class="lbl">重点</span>roc 大鹏；rise 腾起</div>
+    </article>
+    <article class="poem" data-s="非淡泊无以明志，非宁静无以致远。 不淡泊名利就无法明确志向，不宁静专一就无法实现远大目标。 indifferent to 对……淡泊；aspiration 志向">
+      <div class="line">13、非淡泊无以明志，非宁静无以致远。</div>
+      <div class="src">诸葛亮《诫子书》</div>
+      <div class="orig"><div>非淡泊无以明志，非宁静无以致远。</div></div>
+      <div class="en">Unless he is indifferent to fame and fortune, he cannot have aspirations; unless he stays calm and quiet, he cannot reach afar.</div>
+      <div class="mean"><span class="lbl">句意</span>不淡泊名利就无法明确志向，不宁静专一就无法实现远大目标。</div>
+      <div class="keys"><span class="lbl">重点</span>indifferent to 对……淡泊；aspiration 志向</div>
+    </article>
+    <article class="poem" data-s="雄关漫道真如铁，而今迈步从头越。 雄关如铁，如今我们迈开大步从头跨越。 idle boast 徒然夸口；stride 大步">
+      <div class="line">14、雄关漫道真如铁，而今迈步从头越。</div>
+      <div class="src">毛泽东《忆秦娥·娄山关》</div>
+      <div class="orig"><div>雄关漫道真如铁，而今迈步从头越。</div></div>
+      <div class="en">Idle boast the strong pass is a wall of iron, With firm strides we are crossing its summit.</div>
+      <div class="mean"><span class="lbl">句意</span>雄关如铁，如今我们迈开大步从头跨越。</div>
+      <div class="keys"><span class="lbl">重点</span>idle boast 徒然夸口；stride 大步</div>
+    </article>
+    <article class="poem" data-s="仰天大笑出门去，我辈岂是蓬蒿人。 仰天大笑出门，我岂是久居草野的平庸之人。 laugh aloud 大笑；bramble 荆棘">
+      <div class="line">15、仰天大笑出门去，我辈岂是蓬蒿人。</div>
+      <div class="src">李白《南陵别儿童入京》</div>
+      <div class="orig"><div>仰天大笑出门去，我辈岂是蓬蒿人。</div></div>
+      <div class="en">Looking up at the sky, I laugh aloud and go. Am I a man to crawl amid the brambles low?</div>
+      <div class="mean"><span class="lbl">句意</span>仰天大笑出门，我岂是久居草野的平庸之人。</div>
+      <div class="keys"><span class="lbl">重点</span>laugh aloud 大笑；bramble 荆棘</div>
+    </article>
+    <article class="poem" data-s="玉不琢，不成器。 玉不雕琢不能成器，人不学习不能成才。 carve 雕琢；turn into 变成">
+      <div class="line">16、玉不琢，不成器。</div>
+      <div class="src">《礼记·学记》</div>
+      <div class="orig"><div>玉不琢，不成器。</div></div>
+      <div class="en">Without carving, jade cannot be turned into a useful object.</div>
+      <div class="mean"><span class="lbl">句意</span>玉不雕琢不能成器，人不学习不能成才。</div>
+      <div class="keys"><span class="lbl">重点</span>carve 雕琢；turn into 变成</div>
+    </article>
+    <article class="poem" data-s="墙角数枝梅，凌寒独自开。 墙角几枝梅花，冒着严寒独自开放。 blossom 开花；defy 不畏">
+      <div class="line">17、墙角数枝梅，凌寒独自开。</div>
+      <div class="src">王安石《梅花》</div>
+      <div class="orig"><div>墙角数枝梅，凌寒独自开。</div></div>
+      <div class="en">A few plum twigs at the corner of the wall, Blossoming all alone, defying the cold!</div>
+      <div class="mean"><span class="lbl">句意</span>墙角几枝梅花，冒着严寒独自开放。</div>
+      <div class="keys"><span class="lbl">重点</span>blossom 开花；defy 不畏</div>
+    </article>
+    <article class="poem" data-s="不畏浮云遮望眼，自缘身在最高层。 不怕浮云遮住视线，只因为站在最高层。 blur 使模糊；topmost 最高的">
+      <div class="line">18、不畏浮云遮望眼，自缘身在最高层。</div>
+      <div class="src">王安石《登飞来峰》</div>
+      <div class="orig"><div>不畏浮云遮望眼，自缘身在最高层。</div></div>
+      <div class="en">I have no fear that floating clouds may blur my eyes, For on the topmost storey of the building am I.</div>
+      <div class="mean"><span class="lbl">句意</span>不怕浮云遮住视线，只因为站在最高层。</div>
+      <div class="keys"><span class="lbl">重点</span>blur 使模糊；topmost 最高的</div>
+    </article>
+    <article class="poem" data-s="黄鹤之飞尚不得过，猿猱欲度愁攀援。 蜀道高险，黄鹤难越，猿猴也发愁。 at a loss 不知所措；gibbon 长臂猿">
+      <div class="line">19、黄鹤之飞尚不得过，猿猱欲度愁攀援。</div>
+      <div class="src">李白《蜀道难》</div>
+      <div class="orig"><div>黄鹤之飞尚不得过，猿猱欲度愁攀援。</div></div>
+      <div class="en">Even the Golden Crane can&#x27;t fly across; How to climb over, gibbons are at a loss.</div>
+      <div class="mean"><span class="lbl">句意</span>蜀道高险，黄鹤难越，猿猴也发愁。</div>
+      <div class="keys"><span class="lbl">重点</span>at a loss 不知所措；gibbon 长臂猿</div>
+    </article>
+    <article class="poem" data-s="海内存知己，天涯若比邻。 只要世上有知心朋友，远在天边也如近邻。 know your heart 知心；apart 相隔">
+      <div class="line">20、海内存知己，天涯若比邻。</div>
+      <div class="src">王勃《送杜少府之任蜀州》</div>
+      <div class="orig"><div>城阙辅三秦，风烟望五津。</div><div>与君离别意，同是宦游人。</div><div>海内存知己，天涯若比邻。</div><div>无为在歧路，儿女共沾巾。</div></div>
+      <div class="en">If you have friends who know your heart, Distance cannot keep you apart.</div>
+      <div class="mean"><span class="lbl">句意</span>只要世上有知心朋友，远在天边也如近邻。</div>
+      <div class="keys"><span class="lbl">重点</span>know your heart 知心；apart 相隔</div>
+    </article>
+    <article class="poem" data-s="桃花潭水深千尺，不及汪伦送我情。 桃花潭水再深，也比不上汪伦送别的情谊。 however deep 无论多深；not so...as 不如">
+      <div class="line">21、桃花潭水深千尺，不及汪伦送我情。</div>
+      <div class="src">李白《赠汪伦》</div>
+      <div class="orig"><div>桃花潭水深千尺，不及汪伦送我情。</div></div>
+      <div class="en">However deep the Lake of Peach Blossoms may be, It&#x27;s not so deep, O Wang Lun, as your love for me.</div>
+      <div class="mean"><span class="lbl">句意</span>桃花潭水再深，也比不上汪伦送别的情谊。</div>
+      <div class="keys"><span class="lbl">重点</span>however deep 无论多深；not so...as 不如</div>
+    </article>
+    <article class="poem" data-s="两情若是久长时，又岂在朝朝暮暮？ 只要两情长久，又何必天天相守。 for aye 永远；night and day 日日夜夜">
+      <div class="line">22、两情若是久长时，又岂在朝朝暮暮？</div>
+      <div class="src">秦观《鹊桥仙》</div>
+      <div class="orig"><div>两情若是久长时，又岂在朝朝暮暮？</div></div>
+      <div class="en">If love between both sides can last for aye, Why need they stay together night and day?</div>
+      <div class="mean"><span class="lbl">句意</span>只要两情长久，又何必天天相守。</div>
+      <div class="keys"><span class="lbl">重点</span>for aye 永远；night and day 日日夜夜</div>
+    </article>
+    <article class="poem" data-s="独在异乡为异客，每逢佳节倍思亲。 独自在他乡做客，每逢节日格外思念亲人。 pine for 思念；kinsfolk 亲人">
+      <div class="line">23、独在异乡为异客，每逢佳节倍思亲。</div>
+      <div class="src">王维《九月九日忆山东兄弟》</div>
+      <div class="orig"><div>独在异乡为异客，每逢佳节倍思亲。</div><div>遥知兄弟登高处，遍插茱萸少一人。</div></div>
+      <div class="en">Alone, a lonely stranger in a foreign land, I doubly pine for my kinsfolk on holiday.</div>
+      <div class="mean"><span class="lbl">句意</span>独自在他乡做客，每逢节日格外思念亲人。</div>
+      <div class="keys"><span class="lbl">重点</span>pine for 思念；kinsfolk 亲人</div>
+    </article>
+    <article class="poem" data-s="谁言寸草心，报得三春晖。 儿女微薄的心意，怎能报答母亲深厚的恩情。 kindness 恩情；repay 报答">
+      <div class="line">24、谁言寸草心，报得三春晖。</div>
+      <div class="src">孟郊《游子吟》</div>
+      <div class="orig"><div>谁言寸草心，报得三春晖。</div></div>
+      <div class="en">Such kindness as young grass receives, From the warm sun can be repaid?</div>
+      <div class="mean"><span class="lbl">句意</span>儿女微薄的心意，怎能报答母亲深厚的恩情。</div>
+      <div class="keys"><span class="lbl">重点</span>kindness 恩情；repay 报答</div>
+    </article>
+    <article class="poem" data-s="儿童相见不相识，笑问客从何处来。 久别回乡，孩子们不认识我，笑着问客人从哪里来。 beaming 喜气洋洋的；stranger 陌生人">
+      <div class="line">25、儿童相见不相识，笑问客从何处来。</div>
+      <div class="src">贺知章《回乡偶书》</div>
+      <div class="orig"><div>儿童相见不相识，笑问客从何处来。</div></div>
+      <div class="en">My children whom I meet do not know who am I, &quot;Where do you come from, sir?&quot; they ask with beaming eye.</div>
+      <div class="mean"><span class="lbl">句意</span>久别回乡，孩子们不认识我，笑着问客人从哪里来。</div>
+      <div class="keys"><span class="lbl">重点</span>beaming 喜气洋洋的；stranger 陌生人</div>
+    </article>
+    <article class="poem" data-s="三思而后行。 做事之前反复考虑。 thrice 三次；act 行动">
+      <div class="line">26、三思而后行。</div>
+      <div class="src">《论语·公冶长》</div>
+      <div class="orig"><div>三思而后行。</div></div>
+      <div class="en">Think thrice before acting.</div>
+      <div class="mean"><span class="lbl">句意</span>做事之前反复考虑。</div>
+      <div class="keys"><span class="lbl">重点</span>thrice 三次；act 行动</div>
+    </article>
+    <article class="poem" data-s="天行健，君子以自强不息。 天道运行刚健不息，君子应不断奋发图强。 vigor 活力；strive for 努力追求">
+      <div class="line">27、天行健，君子以自强不息。</div>
+      <div class="src">《周易·乾卦》</div>
+      <div class="orig"><div>天行健，君子以自强不息。</div></div>
+      <div class="en">Heaven maintains vigor through movement, a gentleman should constantly strive for self-perfection.</div>
+      <div class="mean"><span class="lbl">句意</span>天道运行刚健不息，君子应不断奋发图强。</div>
+      <div class="keys"><span class="lbl">重点</span>vigor 活力；strive for 努力追求</div>
+    </article>
+    <article class="poem" data-s="夫仁者，己欲立而立人，己欲达而达人。 仁者自己想立足，也让别人立足；自己想通达，也让别人通达。 establish 立足；enhance 提升">
+      <div class="line">28、夫仁者，己欲立而立人，己欲达而达人。</div>
+      <div class="src">《论语·雍也》</div>
+      <div class="orig"><div>夫仁者，己欲立而立人，己欲达而达人。</div></div>
+      <div class="en">When the man of perfect virtue seeks to establish himself, he seeks also to establish others; when he seeks to enhance himself, he strives also to enhance others.</div>
+      <div class="mean"><span class="lbl">句意</span>仁者自己想立足，也让别人立足；自己想通达，也让别人通达。</div>
+      <div class="keys"><span class="lbl">重点</span>establish 立足；enhance 提升</div>
+    </article>
+    <article class="poem" data-s="知者不惑，仁者不忧，勇者不惧。 智慧的人不迷惑，仁德的人不忧愁，勇敢的人不畏惧。 perplexity 困惑；virtuous 有德行的">
+      <div class="line">29、知者不惑，仁者不忧，勇者不惧。</div>
+      <div class="src">《论语·子罕》</div>
+      <div class="orig"><div>知者不惑，仁者不忧，勇者不惧。</div></div>
+      <div class="en">The wise are free from perplexity, the virtuous from anxiety, and the brave from fear.</div>
+      <div class="mean"><span class="lbl">句意</span>智慧的人不迷惑，仁德的人不忧愁，勇敢的人不畏惧。</div>
+      <div class="keys"><span class="lbl">重点</span>perplexity 困惑；virtuous 有德行的</div>
+    </article>
+    <article class="poem" data-s="三十而立，四十而不惑。 三十岁能自立，四十岁不再迷惑。 plant one&#x27;s feet 立足；perplexity 困惑">
+      <div class="line">30、三十而立，四十而不惑。</div>
+      <div class="src">《论语·为政》</div>
+      <div class="orig"><div>三十而立，四十而不惑。</div></div>
+      <div class="en">At thirty, I had planted my feet firm upon the ground. At forty, I no longer suffered from perplexities.</div>
+      <div class="mean"><span class="lbl">句意</span>三十岁能自立，四十岁不再迷惑。</div>
+      <div class="keys"><span class="lbl">重点</span>plant one&#x27;s feet 立足；perplexity 困惑</div>
+    </article>
+    <article class="poem" data-s="君子欲讷于言而敏于行。 君子说话谨慎，行动敏捷。 covet 希求；prompt 敏捷的">
+      <div class="line">31、君子欲讷于言而敏于行。</div>
+      <div class="src">《论语·里仁》</div>
+      <div class="orig"><div>君子欲讷于言而敏于行。</div></div>
+      <div class="en">A gentleman covets the reputation of being slow in word but prompt in deed.</div>
+      <div class="mean"><span class="lbl">句意</span>君子说话谨慎，行动敏捷。</div>
+      <div class="keys"><span class="lbl">重点</span>covet 希求；prompt 敏捷的</div>
+    </article>
+    <article class="poem" data-s="男儿何不带吴钩，收取关山五十州。 好男儿为何不持武器从军，收复失地。 sword in hand 手持武器；occupy 占领">
+      <div class="line">32、男儿何不带吴钩，收取关山五十州。</div>
+      <div class="src">李贺《南园十三首·其五》</div>
+      <div class="orig"><div>男儿何不带吴钩，收取关山五十州。</div></div>
+      <div class="en">Why does a man not join the army, sword in hand, And pass mountains and streams to occupy the land?</div>
+      <div class="mean"><span class="lbl">句意</span>好男儿为何不持武器从军，收复失地。</div>
+      <div class="keys"><span class="lbl">重点</span>sword in hand 手持武器；occupy 占领</div>
+    </article>
+    <article class="poem" data-s="老骥伏枥，志在千里。 年老仍有千里之志。 steed 骏马；stabled 关在马厩里的">
+      <div class="line">33、老骥伏枥，志在千里。</div>
+      <div class="src">曹操《龟虽寿》</div>
+      <div class="orig"><div>老骥伏枥，志在千里。</div></div>
+      <div class="en">Although the stabled steed is old, He dreams to run for mile and mile.</div>
+      <div class="mean"><span class="lbl">句意</span>年老仍有千里之志。</div>
+      <div class="keys"><span class="lbl">重点</span>steed 骏马；stabled 关在马厩里的</div>
+    </article>
+    <article class="poem" data-s="俱怀逸兴壮思飞，欲上青天览明月。 都怀豪情逸兴，想飞上青天揽取明月。 exalted 意气高昂的；aspire to 向往">
+      <div class="line">34、俱怀逸兴壮思飞，欲上青天览明月。</div>
+      <div class="src">李白《宣州谢朓楼饯别校书叔云》</div>
+      <div class="orig"><div>俱怀逸兴壮思飞，欲上青天览明月。</div></div>
+      <div class="en">We both are exalted to distant thought, Aspiring to the sky and the bright moon.</div>
+      <div class="mean"><span class="lbl">句意</span>都怀豪情逸兴，想飞上青天揽取明月。</div>
+      <div class="keys"><span class="lbl">重点</span>exalted 意气高昂的；aspire to 向往</div>
+    </article>
+    <article class="poem" data-s="长风破浪会有时，直挂云帆济沧海。 总有一天能乘风破浪，扬帆远航。 cleave 劈开；rave 咆哮">
+      <div class="line">35、长风破浪会有时，直挂云帆济沧海。</div>
+      <div class="src">李白《行路难》</div>
+      <div class="orig"><div>长风破浪会有时，直挂云帆济沧海。</div></div>
+      <div class="en">A time will come to ride the wind and cleave the waves, I&#x27;ll set my cloudlike sail to cross the sea which raves.</div>
+      <div class="mean"><span class="lbl">句意</span>总有一天能乘风破浪，扬帆远航。</div>
+      <div class="keys"><span class="lbl">重点</span>cleave 劈开；rave 咆哮</div>
+    </article>
+    <article class="poem" data-s="人生宇宙间，志愿当何如？不行万里路，即读万卷书。 人生在世应有志向：要么行万里路，要么读万卷书。 aspiration 志向；ten thousand li 万里">
+      <div class="line">36、人生宇宙间，志愿当何如？不行万里路，即读万卷书。</div>
+      <div class="src">古诗文名句</div>
+      <div class="orig"><div>人生宇宙间，志愿当何如。</div><div>不行万里路，即读万卷书。</div></div>
+      <div class="en">What aspiration should one have? Travel ten thousand li to see the world, and read ten thousand books.</div>
+      <div class="mean"><span class="lbl">句意</span>人生在世应有志向：要么行万里路，要么读万卷书。</div>
+      <div class="keys"><span class="lbl">重点</span>aspiration 志向；ten thousand li 万里</div>
+    </article>
+    <article class="poem" data-s="会当凌绝顶，一览众山小。 一定要登上顶峰，俯瞰群山都显得渺小。 ascend 攀登；dwarf 使显得渺小">
+      <div class="line">37、会当凌绝顶，一览众山小。</div>
+      <div class="src">杜甫《望岳》</div>
+      <div class="orig"><div>会当凌绝顶，一览众山小。</div></div>
+      <div class="en">Try to ascend the mountain&#x27;s crest, It dwarfs all peaks under our feet.</div>
+      <div class="mean"><span class="lbl">句意</span>一定要登上顶峰，俯瞰群山都显得渺小。</div>
+      <div class="keys"><span class="lbl">重点</span>ascend 攀登；dwarf 使显得渺小</div>
+    </article>
+    <article class="poem" data-s="路漫漫其修远兮，吾将上下而求索。 前路漫长，我仍将上下探寻。 stretch 延伸；search 求索">
+      <div class="line">38、路漫漫其修远兮，吾将上下而求索。</div>
+      <div class="src">屈原《离骚》</div>
+      <div class="orig"><div>路漫漫其修远兮，</div><div>吾将上下而求索。</div></div>
+      <div class="en">On and on stretched my road, long it was and far, I would go high and go low in this search that I made.</div>
+      <div class="mean"><span class="lbl">句意</span>前路漫长，我仍将上下探寻。</div>
+      <div class="keys"><span class="lbl">重点</span>stretch 延伸；search 求索</div>
+    </article>
+    <article class="poem" data-s="欲渡黄河冰塞川，将登太行雪满山。 想渡黄河却被冰阻塞，想登太行却大雪封山。 ice-bound 冰封的；snow-covered 被雪覆盖的">
+      <div class="line">39、欲渡黄河冰塞川，将登太行雪满山。</div>
+      <div class="src">李白《行路难》</div>
+      <div class="orig"><div>欲渡黄河冰塞川，将登太行雪满山。</div></div>
+      <div class="en">I want to cross the Yellow River, but it&#x27;s ice-bound, I want to climb the Taihang Mountains, but they&#x27;re snow-covered.</div>
+      <div class="mean"><span class="lbl">句意</span>想渡黄河却被冰阻塞，想登太行却大雪封山。</div>
+      <div class="keys"><span class="lbl">重点</span>ice-bound 冰封的；snow-covered 被雪覆盖的</div>
+    </article>
+    <article class="poem" data-s="欲穷千里目，更上一层楼。 想看得更远，就要站得更高。 grander 更壮阔的；height 高度">
+      <div class="line">40、欲穷千里目，更上一层楼。</div>
+      <div class="src">王之涣《登鹳雀楼》</div>
+      <div class="orig"><div>白日依山尽，黄河入海流。</div><div>欲穷千里目，更上一层楼。</div></div>
+      <div class="en">You will enjoy a grander sight, If you climb to a greater height.</div>
+      <div class="mean"><span class="lbl">句意</span>想看得更远，就要站得更高。</div>
+      <div class="keys"><span class="lbl">重点</span>grander 更壮阔的；height 高度</div>
+    </article>
+    <article class="poem" data-s="红军不怕远征难，万水千山只等闲。 红军不怕长征艰难，把千山万水看作平常。 make light of 轻视；barrier slight 微不足道的阻碍">
+      <div class="line">41、红军不怕远征难，万水千山只等闲。</div>
+      <div class="src">毛泽东《七律·长征》</div>
+      <div class="orig"><div>红军不怕远征难，万水千山只等闲。</div><div>五岭逶迤腾细浪，乌蒙磅礴走泥丸。</div><div>金沙水拍云崖暖，大渡桥横铁索寒。</div><div>更喜岷山千里雪，三军过后尽开颜。</div></div>
+      <div class="en">Of the trying long march the Red Army makes light, Thousands of rivers and mountains are barriers slight.</div>
+      <div class="mean"><span class="lbl">句意</span>红军不怕长征艰难，把千山万水看作平常。</div>
+      <div class="keys"><span class="lbl">重点</span>make light of 轻视；barrier slight 微不足道的阻碍</div>
+    </article>
+    <article class="poem" data-s="黄沙百战穿金甲，不破楼兰终不还。 身经百战铠甲磨穿，不破敌国誓不归还。 pierce 刺穿；smash 击破">
+      <div class="line">42、黄沙百战穿金甲，不破楼兰终不还。</div>
+      <div class="src">王昌龄《从军行七首·其四》</div>
+      <div class="orig"><div>黄沙百战穿金甲，不破楼兰终不还。</div></div>
+      <div class="en">Yellow sands, a hundred battles have pierced our coats of mail, If we do not smash Koraina we never shall go home.</div>
+      <div class="mean"><span class="lbl">句意</span>身经百战铠甲磨穿，不破敌国誓不归还。</div>
+      <div class="keys"><span class="lbl">重点</span>pierce 刺穿；smash 击破</div>
+    </article>
+    <article class="poem" data-s="山河破碎风飘絮，身世浮沉雨打萍。 山河破碎如风中柳絮，身世飘零如雨中浮萍。 catkin 柳絮；duckweed 浮萍">
+      <div class="line">43、山河破碎风飘絮，身世浮沉雨打萍。</div>
+      <div class="src">文天祥《过零丁洋》</div>
+      <div class="orig"><div>山河破碎风飘絮，身世浮沉雨打萍。</div></div>
+      <div class="en">Our land is broken like catkins drifting in the wind, I roam here and there as duckweed buffeted by the rain.</div>
+      <div class="mean"><span class="lbl">句意</span>山河破碎如风中柳絮，身世飘零如雨中浮萍。</div>
+      <div class="keys"><span class="lbl">重点</span>catkin 柳絮；duckweed 浮萍</div>
     </article>
   </div>
+  <div class="empty" id="pempty" style="display:none">没有匹配的名句。</div>
 </main>
+<script>
+const q = document.getElementById("pq");
+q.addEventListener("input", () => {
+  const kw = q.value.trim().toLowerCase();
+  let n = 0;
+  document.querySelectorAll("#poems .poem").forEach(c => {
+    const hit = !kw || c.dataset.s.includes(kw);
+    c.style.display = hit ? "" : "none";
+    if (hit) n++;
+  });
+  document.getElementById("pcount").textContent = "共 " + n + " 组";
+  document.getElementById("pempty").style.display = n ? "none" : "block";
+});
+</script>
 
 </body>
 </html>
