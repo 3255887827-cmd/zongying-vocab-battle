@@ -281,6 +281,12 @@ main{position:relative;z-index:10;max-width:1180px;margin:0 auto;padding:14px cl
    6. 拼写挑战
    ========================================================= */
 .spell-box{padding:28px;max-width:640px;margin:0 auto}
+.spell-box .seg{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.spell-poem{
+  text-align:center;font-size:15px;line-height:1.9;color:#cfd8f5;font-style:italic;
+  margin:4px 0 12px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.05);
+}
+.spell-poem b{color:var(--cyan);font-style:normal;letter-spacing:2px}
 .spell-box .word-mean{font-size:26px;font-weight:800;line-height:1.4;text-align:center;margin:8px 0 6px}
 .spell-box .hintline{text-align:center;color:var(--muted);font-size:12.5px;letter-spacing:1px;margin-bottom:20px}
 .spell-input{
@@ -550,8 +556,13 @@ html[data-mode="mobile"] .toast.show{transform:translate(-50%,0)}
   <!-- ================= 拼写挑战 ================= -->
   <section class="panel" id="panel-spell">
     <div class="glass spell-box">
-      <div style="text-align:center;font-size:12px;color:var(--muted);letter-spacing:1px">拼写大挑战 · 看中文，写出英文</div>
+      <div class="seg" id="spellMode">
+        <button class="chip active" data-sm="word">单词拼写</button>
+        <button class="chip" data-sm="poem">古诗词拼写</button>
+      </div>
+      <div style="text-align:center;font-size:12px;color:var(--muted);letter-spacing:1px" id="spellTip">看中文，写出英文</div>
       <div class="word-mean" id="spellMean">—</div>
+      <div class="spell-poem" id="spellPoem" style="display:none"></div>
       <div class="hintline" id="spellHint">首字母 · 字母数</div>
       <input class="spell-input" id="spellInput" placeholder="在这里输入英文…" autocomplete="off" spellcheck="false" autocapitalize="off">
       <div class="spell-ops">
@@ -614,6 +625,7 @@ html[data-mode="mobile"] .toast.show{transform:translate(-50%,0)}
 /* ---------- 1. 数据：单词 / 释义 / 单元 / 例句 ---------- */
 /* 想增删单词，直接改这个数组即可；u 取 U1~U4 */
 const WORDS = [{"w":"physical","m":"身体的；物理的","u":"U1","e":"physical and mental health 身心健康"},{"w":"emotional","m":"情感的；情绪化的","u":"U1","e":"emotional support 情感支持"},{"w":"anniversary","m":"周年纪念（日）","u":"U1","e":"their wedding anniversary 他们的结婚纪念日"},{"w":"display","m":"展示；陈列","u":"U1","e":"on display 在展出"},{"w":"awkward","m":"尴尬的；笨拙的","u":"U1","e":"an awkward silence 尴尬的沉默"},{"w":"time-worn","m":"陈旧的；用旧的","u":"U1","e":"a time-worn photo 一张泛黄的老照片"},{"w":"relative","m":"亲戚；亲属","u":"U1","e":"a close relative 一位近亲"},{"w":"subject","m":"主题；话题；科目","u":"U1","e":"change the subject 换个话题"},{"w":"light up","m":"点亮；照亮；（脸）放光","u":"U1","e":"Her smile lit up the room. 她的笑容照亮了整个房间。"},{"w":"animated","m":"生机勃勃的；活跃的","u":"U1","e":"an animated discussion 热烈的讨论"},{"w":"recall","m":"回忆；回想起","u":"U1","e":"recall the days spent with family 回忆起与家人共度的日子"},{"w":"pour","m":"倾倒；倒；倾泻","u":"U1","e":"pour water into the glass 往杯里倒水"},{"w":"lane","m":"小路；车道","u":"U1","e":"a quiet country lane 一条安静的乡间小路"},{"w":"peck","m":"轻啄；匆匆一吻","u":"U1","e":"a peck on the forehead 额头上的轻轻一吻"},{"w":"forehead","m":"前额；额头","u":"U1","e":"kiss the child on the forehead 亲吻孩子的额头"},{"w":"content","m":"满足的；内容","u":"U1","e":"be content with 对……感到满足"},{"w":"accomplish","m":"完成；实现","u":"U1","e":"accomplish a dream 实现梦想"},{"w":"aspiration","m":"渴望；抱负","u":"U1","e":"a strong aspiration to run her own shop 开一家自己店铺的强烈愿望"},{"w":"come up with","m":"想出；提出","u":"U1","e":"come up with a new idea 想出一个新主意"},{"w":"concrete","m":"具体的；混凝土","u":"U1","e":"a concrete plan 具体的计划"},{"w":"move... forward","m":"推进；推动……前进","u":"U1","e":"move the plan forward 推进计划"},{"w":"make... a reality","m":"使……成为现实","u":"U1","e":"make his dream a reality 让他的梦想成真"},{"w":"get off the ground","m":"开始；起步；顺利启动","u":"U1","e":"The project never got off the ground. 这个项目始终没能启动。"},{"w":"eventually","m":"最终；终于","u":"U1","e":"Eventually, we turn effort into progress. 最终我们把努力化为进步。"},{"w":"get around to doing","m":"抽出时间做；终于去做","u":"U1","e":"get around to reading that book 抽空读那本书"},{"w":"analysis","m":"分析；分析报告","u":"U1","e":"a careful analysis of the data 对数据的仔细分析"},{"w":"process","m":"过程；处理；加工","u":"U1","e":"in the process of 在……的过程中"},{"w":"figure out","m":"弄清楚；算出；想出","u":"U1","e":"figure out a way to solve the problem 想出解决问题的办法"},{"w":"adjust","m":"调整；适应","u":"U1","e":"adjust our steps 调整我们的步伐"},{"w":"attempt","m":"尝试；试图","u":"U1","e":"each failed attempt 每一次失败的尝试"},{"w":"scan","m":"扫描；浏览；细看","u":"U1","e":"scan the passage for key words 扫读文章找关键词"},{"w":"fertile","m":"肥沃的；（想象力）丰富的","u":"U1","e":"a fertile imagination 丰富的想象力"},{"w":"ultimate","m":"最终的；根本的","u":"U1","e":"our ultimate goal 我们的最终目标"},{"w":"hence","m":"因此；由此","u":"U1","e":"Hence, we should take action. 因此，我们应当采取行动。"},{"w":"in a vacuum","m":"在真空中；与世隔绝地","u":"U1","e":"Einstein didn't work in a vacuum. 爱因斯坦并非在与世隔绝的环境中做研究。"},{"w":"indulge","m":"放纵；沉迷；纵容","u":"U1","e":"indulge in daydreams 沉迷于白日梦"},{"w":"daydreamer","m":"白日梦者；空想家","u":"U1","e":"He was a habitual daydreamer."},{"w":"destined","m":"命中注定的；注定要……的","u":"U1","e":"be destined to become a writer 注定成为作家"},{"w":"amazing","m":"惊人的；惊奇的","u":"U1","e":"Her story was quite amazing."},{"w":"be meant to do","m":"应该做某事","u":"U1","e":"We were meant to keep the children out of trouble."},{"w":"heartthrob","m":"（女性影迷、歌迷等的）偶像","u":"U1","e":"Jay Chou is a heartthrob for many young girls."},{"w":"adventure","m":"奇遇；冒险","u":"U1","e":"She had some exciting adventures in Egypt."},{"w":"crave","m":"渴望；渴求","u":"U1","e":"They are craving for some fresh air."},{"w":"take... for granted","m":"认为……是理所当然","u":"U1","e":"We shouldn't take our parents' love for granted."},{"w":"count down","m":"倒计时","u":"U1","e":"You can count down the days to freedom."},{"w":"literally","m":"真实地；确切地","u":"U1","e":"Now there are literally thousands of companies using our software."},{"w":"end up","m":"最终处于；结果是；告终","u":"U1","e":"Every time they went dancing, they ended up in a bad mood."},{"w":"binge-watch","m":"刷剧；疯狂地看剧","u":"U1","e":"We binge-watched two seasons of the show in two days."},{"w":"take advantage of","m":"利用","u":"U1","e":"Some salesmen like to take advantage of elderly customers."},{"w":"head","m":"朝某方向行进","u":"U1","e":"She put on her coat and headed for the door."},{"w":"surprised","m":"吃惊的；惊讶的","u":"U1","e":"We were greatly surprised by the news."},{"w":"foundation","m":"基础；地基；基金会","u":"U1","e":"lay the foundation for others 为后人打下基础"},{"w":"difference","m":"差异；不同；作用","u":"U1","e":"make a real difference to our goals 对我们的目标产生真正的影响"},{"w":"bridge","m":"桥梁；纽带","u":"U1","e":"Action is the bridge linking dreams and reality. 行动是连接梦想与现实的桥梁。"},{"w":"in pursuit of","m":"追求……","u":"U2","e":"We work hard in pursuit of a happy life."},{"w":"funeral","m":"葬礼","u":"U2","e":"attend a funeral 参加葬礼"},{"w":"flash","m":"闪现；突然想起","u":"U2","e":"An interesting thought flashed through my mind."},{"w":"newsreel","m":"新闻短片","u":"U2","e":"The newsreel had almost finished when I went to the cinema."},{"w":"carpentry","m":"木工业；木工活","u":"U2","e":"I don't think he's really learning carpentry."},{"w":"uneventful","m":"平淡无奇的；缺乏刺激的","u":"U2","e":"I've had a pretty uneventful year."},{"w":"pass away","m":"去世（委婉说法）","u":"U2","e":"His mother passed away last year."},{"w":"stop by","m":"顺便拜访","u":"U2","e":"Could you stop by the store on the way home for some bread?"},{"w":"doorway","m":"门口","u":"U2","e":"I turned round and saw him standing in the doorway."},{"w":"pause","m":"暂停；停顿","u":"U2","e":"He paused for a sip of water before continuing his speech."},{"w":"for a moment","m":"片刻；刹那之间","u":"U2","e":"It was quiet for a moment, and then Rae spoke."},{"w":"dimension","m":"（空间的）维度；（形势或品质的）方面","u":"U2","e":"We measured the dimensions of the kitchen."},{"w":"furniture","m":"家具","u":"U2","e":"Each piece of furniture in her home suited the style of the house."},{"w":"package","m":"包裹","u":"U2","e":"He tore open the package."},{"w":"tape","m":"胶带；用（胶带）粘贴","u":"U2","e":"He taped the feather onto the wall."},{"w":"race","m":"比赛；种族；快速移动","u":"U2","e":"The days seemed to race past."},{"w":"casing","m":"箱；盒；套；罩","u":"U2","e":"The bottle has a strong casing, which won't crack or chip."},{"w":"engrave","m":"在……上雕刻（字或图案）","u":"U2","e":"His name was engraved on the silver cup."},{"w":"deal","m":"协议；交易","u":"U2","e":"The company made a new 10-million-dollar deal with the government."},{"w":"decade","m":"十年","u":"U2","e":"over the past decade 在过去的十年里"},{"w":"install","m":"安装；安置","u":"U2","e":"install a new app 安装一个新应用"},{"w":"freezer","m":"冰柜；冷冻室","u":"U2","e":"put the fish in the freezer 把鱼放进冰柜"},{"w":"stuff","m":"填满；塞满；东西","u":"U2","e":"stuff the bag with clothes 往包里塞衣服"},{"w":"thrash","m":"剧烈扭动；翻腾；痛打","u":"U2","e":"The fish thrashed in the tank. 鱼在水箱里剧烈翻腾。"},{"w":"dull","m":"迟钝的；乏味的；暗淡的","u":"U2","e":"become dull and sluggish 变得迟钝而懒散"},{"w":"alive","m":"活着的；有活力的","u":"U2","e":"stay alive 活下来；保持活力"},{"w":"sluggish","m":"行动迟缓的；懒散的","u":"U2","e":"feel sluggish after a long day 忙碌一天后觉得浑身懒散"},{"w":"manage to do","m":"设法做成；成功做到","u":"U2","e":"manage to finish the task 设法完成任务"},{"w":"shark","m":"鲨鱼","u":"U2","e":"a small shark in the tank 水箱里的一条小鲨鱼"},{"w":"intelligent","m":"聪明的；有智慧的","u":"U2","e":"an intelligent student 一个聪明的学生"},{"w":"persistent","m":"坚持不懈的；持续的","u":"U2","e":"a persistent person 一个坚持不懈的人"},{"w":"competent","m":"有能力的；能胜任的","u":"U2","e":"grow more competent 变得更有能力"},{"w":"conquer","m":"征服；克服","u":"U2","e":"conquer the barriers 克服障碍"},{"w":"energize","m":"使充满活力；激励","u":"U2","e":"energize the people around us 激励我们身边的人"},{"w":"solution","m":"解决办法；溶液","u":"U2","e":"find a solution to the problem 找到问题的解决办法"},{"w":"leap","m":"跳跃；剧增","u":"U2","e":"leap over the stream 跃过小溪"},{"w":"obstacle","m":"阻碍；障碍物","u":"U2","e":"To leap to success, you must learn to overcome obstacles."},{"w":"dodge","m":"闪开；躲避","u":"U2","e":"We dodged behind a pillar out of sight of the tourists."},{"w":"hindrance","m":"障碍物；阻碍者","u":"U2","e":"To be honest, he was more of a hindrance than of a help."},{"w":"tackle","m":"处理；对付","u":"U2","e":"It is necessary that we tackle these problems."},{"w":"battle","m":"与……斗争","u":"U2","e":"He has battled cancer for four years."},{"w":"boulder","m":"巨石","u":"U2","e":"We worked together to remove the boulder."},{"w":"finish","m":"终点；结尾；最后部分","u":"U2","e":"I was watching the race but I didn't get to see the finish."},{"w":"specific","m":"具体的；特定的","u":"U2","e":"I asked him to be more specific."},{"w":"location","m":"位置；地点","u":"U2","e":"The location has been changed at the last minute."},{"w":"ravine","m":"沟壑；深谷","u":"U2","e":"The bus is said to have overturned and fallen into a ravine."},{"w":"shrug","m":"耸肩（表示不感兴趣、不知道或不在乎）","u":"U2","e":"Jane shrugged and walked away."},{"w":"adequately","m":"充分地","u":"U2","e":"I speak English adequately."},{"w":"measure","m":"量；测量","u":"U2","e":"Take a little time to measure your chances before deciding."},{"w":"run-up","m":"助跑距离","u":"U2","e":"He measured his run-up before jumping over the pole."},{"w":"sprint","m":"（短距离）快速奔跑；冲刺","u":"U2","e":"He sprinted for the line."},{"w":"launch oneself up","m":"向上跃起","u":"U2","e":"He measured the distance and launched himself up."},{"w":"messiness","m":"杂乱；混乱","u":"U2","e":"He just thought that his life was full of pain and messiness."},{"w":"discipline","m":"自制力；纪律","u":"U2","e":"Working from home requires a good deal of discipline."},{"w":"pray","m":"祈愿；渴望","u":"U2","e":"We're praying for good weather tomorrow."},{"w":"blessing","m":"幸事；福气；祝福","u":"U2","e":"difficulties can become blessings 困难也能变成福气"},{"w":"overcome","m":"克服；战胜","u":"U2","e":"overcome difficulties 克服困难"},{"w":"mature","m":"成熟的；使成熟","u":"U2","e":"become more mature 变得更成熟"},{"w":"opportunity","m":"机会；时机","u":"U2","e":"treat challenges as opportunities 把挑战视为机会"},{"w":"threat","m":"威胁；危险","u":"U2","e":"rather than threats 而不是威胁"},{"w":"pressure","m":"压力；压强","u":"U2","e":"handle pressure well 很好地应对压力"},{"w":"precisely","m":"确切地；精确地","u":"U3","e":"precisely at eight o'clock 正好八点"},{"w":"tuition","m":"学费；讲授","u":"U3","e":"pay the tuition 交学费"},{"w":"be aware of","m":"意识到；知道","u":"U3","e":"be aware of the danger 意识到危险"},{"w":"anticipate","m":"预期；预料；期盼","u":"U3","e":"anticipate the problems 预见问题"},{"w":"bathtub","m":"浴缸","u":"U3","e":"fill the bathtub 给浴缸放水"},{"w":"stock","m":"储备；股票；囤积","u":"U3","e":"stock up on food 囤积食物"},{"w":"miniature","m":"微型的；缩微模型","u":"U3","e":"a miniature camera 微型相机"},{"w":"thermometer","m":"温度计；体温计","u":"U3","e":"read the thermometer 读温度计"},{"w":"and so forth","m":"等等；诸如此类","u":"U3","e":"books, pens, and so forth 书、笔等等"},{"w":"prioritize","m":"优先考虑；按优先级处理","u":"U3","e":"prioritize your time and money 合理安排时间和金钱"},{"w":"frequently","m":"频繁地；经常","u":"U3","e":"frequently asked questions 常见问题"},{"w":"spontaneously","m":"自发地；不由自主地","u":"U3","e":"laugh spontaneously 不由自主地笑"},{"w":"when it comes to","m":"当涉及……时；谈到……","u":"U3","e":"When it comes to money, plan ahead. 谈到钱，要提前规划。"},{"w":"budget","m":"预算；做预算","u":"U3","e":"a realistic budget 切合实际的预算"},{"w":"come up","m":"出现；被提出；走近","u":"U3","e":"Problems come up. 问题出现了。"},{"w":"exhausted","m":"筋疲力尽的；耗尽的","u":"U3","e":"feel exhausted after work 下班后感到筋疲力尽"},{"w":"turn to","m":"求助于；转向","u":"U3","e":"turn to friends for help 向朋友求助"},{"w":"loan","m":"贷款；借出","u":"U3","e":"a student loan 学生贷款"},{"w":"desperate","m":"绝望的；极想要的","u":"U3","e":"be desperate for help 急切地需要帮助"},{"w":"diminish","m":"减少；削弱","u":"U3","e":"diminish our confidence 削弱我们的信心"},{"w":"responsibility","m":"责任；职责","u":"U3","e":"take responsibility for our actions 为我们的行为负责"},{"w":"judgment","m":"判断；判断力","u":"U3","e":"rely on our own judgment 依靠自己的判断"},{"w":"self-reliant","m":"自立的；依靠自己的","u":"U3","e":"become more self-reliant 变得更加自立"},{"w":"schedule","m":"日程安排；时间表","u":"U3","e":"plan our own schedule 安排自己的日程"},{"w":"realistic","m":"现实的；切实可行的","u":"U3","e":"a realistic budget 切合实际的预算"},{"w":"priority","m":"优先事项；优先权","u":"U3","e":"set priorities 分清主次"},{"w":"handle","m":"处理；应对；把手","u":"U3","e":"handle it alone 独自处理"},{"w":"rely on","m":"依靠；依赖","u":"U3","e":"rely on ourselves 依靠我们自己"},{"w":"fall back on","m":"（转而）依靠；求助于","u":"U4","e":"I have a little money in the bank to fall back on."},{"w":"empowering","m":"使强大的；增强掌控力的","u":"U4","e":"Setting realistic goals that you can accomplish can be empowering."},{"w":"for the long run","m":"长期；从长远来看","u":"U4","e":"This measure means higher taxes for the long run."},{"w":"motivated","m":"积极的；主动的","u":"U4","e":"I am working with mostly highly motivated people."},{"w":"driven","m":"奋发努力的；发愤图强的","u":"U4","e":"They are driven, successful people."},{"w":"individual","m":"个人；个体","u":"U4","e":"Treatment depends on the individual involved."},{"w":"along the way","m":"在过程中；一路上","u":"U4","e":"You may have to learn a few new skills along the way."},{"w":"take chances","m":"冒险；碰运气","u":"U4","e":"Dennis was not a man to take chances."},{"w":"appropriate","m":"合适的；恰当的","u":"U4","e":"Jeans are not appropriate for a formal party."},{"w":"disturbing","m":"令人不安的","u":"U4","e":"There was something about him she found disturbing."},{"w":"on top of the world","m":"无比幸福的；非常兴奋的","u":"U4","e":"Everything was fine and I felt on top of the world."},{"w":"supervision","m":"监督；监管","u":"U4","e":"First-time license holders have to work under supervision."},{"w":"approval","m":"赞同；认可","u":"U4","e":"The president has already given his approval to the plan."},{"w":"test the waters","m":"试探；摸底","u":"U4","e":"I wanted to test the waters in a few different companies before deciding."},{"w":"routine","m":"常规；惯例","u":"U4","e":"Make exercise a part of your daily routine."},{"w":"respect","m":"尊重；敬意","u":"U4","e":"show respect for others 尊重他人"},{"w":"qualities","m":"品质；素质（quality 的复数）","u":"U4","e":"admiration for others' ability and qualities 对他人能力与品质的欣赏"},{"w":"reliability","m":"可靠性；可信赖","u":"U4","e":"believe in someone's reliability 相信某人可靠"},{"w":"trust","m":"信任；信赖","u":"U4","e":"Trust means we believe in someone's reliability. 信任意味着我们相信某人可靠。"},{"w":"communication","m":"沟通；交流","u":"U4","e":"Good communication lets people share feelings. 良好的沟通让人们分享感受。"},{"w":"common goals","m":"共同目标","u":"U4","e":"communication, common goals, respect and trust 沟通、共同目标、尊重与信任"},{"w":"pillar","m":"支柱；柱子","u":"U4","e":"Four pillars support a good relationship. 四大支柱支撑一段良好的关系。"},{"w":"expectation","m":"期望；预期","u":"U4","e":"share feelings and expectations 分享感受与期望"},{"w":"admiration","m":"钦佩；赞赏","u":"U4","e":"Respect shows our admiration for others' ability. 尊重体现我们对他人能力的钦佩。"},{"w":"mutual","m":"相互的；共同的","u":"U4","e":"mutual respect 相互尊重"}];
+const POEMS = [{"line":"不鸣则已，一鸣惊人。","en":"It never rains but it pours."},{"line":"士别三日，当刮目相看。","en":"A scholar should be judged in a new light when he reappears after an absence."},{"line":"年年岁岁花相似，岁岁年年人不同。","en":"Every year flowers look the same as time flies, but it's not true that people do."},{"line":"天高任鸟飞，海阔凭鱼跃。","en":"The immense sea allows fish to leap at liberty, and the vast sky lets birds fly freely."},{"line":"莫等闲，白了少年头，空悲切！","en":"Should youthful heads in vain turn gray, We would regret for aye."},{"line":"慈母手中线，游子身上衣。","en":"The thread in the hands of a fond-hearted mother Makes clothes for the body of her wayward boy."},{"line":"青青子衿，悠悠我心。","en":"O you, with the blue collar; Prolonged is the anxiety of my heart."},{"line":"莫愁前路无知己，天下谁人不识君。","en":"Fear not you've no admirers as you go along! There is no connoisseur on earth but loves your song."},{"line":"君子之交淡如水，小人之交甘若醴。","en":"The relations between men of virtue are plain like water, while those between petty men are delicious like sweet wine."},{"line":"君子敬而无失，与人恭而有礼，四海之内皆兄弟也。","en":"A man of virtue always does things conscientiously without making any mistakes and treats people respectfully and appropriately. Then all within the Four Seas will be his brothers."},{"line":"千磨万击还坚劲，任尔东西南北风。","en":"From whichever direction the winds leap, I remain strong, though dealt many a blow."},{"line":"大鹏一日同风起，扶摇直上九万里。","en":"If once together with the wind the roc could rise, He would fly ninety thousand miles up to the skies."},{"line":"非淡泊无以明志，非宁静无以致远。","en":"Unless he is indifferent to fame and fortune, he cannot have aspirations; unless he stays calm and quiet, he cannot reach afar."},{"line":"雄关漫道真如铁，而今迈步从头越。","en":"Idle boast the strong pass is a wall of iron, With firm strides we are crossing its summit."},{"line":"仰天大笑出门去，我辈岂是蓬蒿人。","en":"Looking up at the sky, I laugh aloud and go. Am I a man to crawl amid the brambles low?"},{"line":"玉不琢，不成器。","en":"Without carving, jade cannot be turned into a useful object."},{"line":"墙角数枝梅，凌寒独自开。","en":"A few plum twigs at the corner of the wall, Blossoming all alone, defying the cold!"},{"line":"不畏浮云遮望眼，自缘身在最高层。","en":"I have no fear that floating clouds may blur my eyes, For on the topmost storey of the building am I."},{"line":"黄鹤之飞尚不得过，猿猱欲度愁攀援。","en":"Even the Golden Crane can't fly across; How to climb over, gibbons are at a loss."},{"line":"海内存知己，天涯若比邻。","en":"If you have friends who know your heart, Distance cannot keep you apart."},{"line":"桃花潭水深千尺，不及汪伦送我情。","en":"However deep the Lake of Peach Blossoms may be, It's not so deep, O Wang Lun, as your love for me."},{"line":"两情若是久长时，又岂在朝朝暮暮？","en":"If love between both sides can last for aye, Why need they stay together night and day?"},{"line":"独在异乡为异客，每逢佳节倍思亲。","en":"Alone, a lonely stranger in a foreign land, I doubly pine for my kinsfolk on holiday."},{"line":"谁言寸草心，报得三春晖。","en":"Such kindness as young grass receives, From the warm sun can be repaid?"},{"line":"儿童相见不相识，笑问客从何处来。","en":"My children whom I meet do not know who am I, \"Where do you come from, sir?\" they ask with beaming eye."},{"line":"三思而后行。","en":"Think thrice before acting."},{"line":"天行健，君子以自强不息。","en":"Heaven maintains vigor through movement, a gentleman should constantly strive for self-perfection."},{"line":"夫仁者，己欲立而立人，己欲达而达人。","en":"When the man of perfect virtue seeks to establish himself, he seeks also to establish others; when he seeks to enhance himself, he strives also to enhance others."},{"line":"知者不惑，仁者不忧，勇者不惧。","en":"The wise are free from perplexity, the virtuous from anxiety, and the brave from fear."},{"line":"三十而立，四十而不惑。","en":"At thirty, I had planted my feet firm upon the ground. At forty, I no longer suffered from perplexities."},{"line":"君子欲讷于言而敏于行。","en":"A gentleman covets the reputation of being slow in word but prompt in deed."},{"line":"男儿何不带吴钩，收取关山五十州。","en":"Why does a man not join the army, sword in hand, And pass mountains and streams to occupy the land?"},{"line":"老骥伏枥，志在千里。","en":"Although the stabled steed is old, He dreams to run for mile and mile."},{"line":"俱怀逸兴壮思飞，欲上青天览明月。","en":"We both are exalted to distant thought, Aspiring to the sky and the bright moon."},{"line":"长风破浪会有时，直挂云帆济沧海。","en":"A time will come to ride the wind and cleave the waves, I'll set my cloudlike sail to cross the sea which raves."},{"line":"人生宇宙间，志愿当何如？不行万里路，即读万卷书。","en":"What aspiration should one have? Travel ten thousand li to see the world, and read ten thousand books."},{"line":"会当凌绝顶，一览众山小。","en":"Try to ascend the mountain's crest, It dwarfs all peaks under our feet."},{"line":"路漫漫其修远兮，吾将上下而求索。","en":"On and on stretched my road, long it was and far, I would go high and go low in this search that I made."},{"line":"欲渡黄河冰塞川，将登太行雪满山。","en":"I want to cross the Yellow River, but it's ice-bound, I want to climb the Taihang Mountains, but they're snow-covered."},{"line":"欲穷千里目，更上一层楼。","en":"You will enjoy a grander sight, If you climb to a greater height."},{"line":"红军不怕远征难，万水千山只等闲。","en":"Of the trying long march the Red Army makes light, Thousands of rivers and mountains are barriers slight."},{"line":"黄沙百战穿金甲，不破楼兰终不还。","en":"Yellow sands, a hundred battles have pierced our coats of mail, If we do not smash Koraina we never shall go home."},{"line":"山河破碎风飘絮，身世浮沉雨打萍。","en":"Our land is broken like catkins drifting in the wind, I roam here and there as duckweed buffeted by the rain."}];
 
 const UNITS = {
   U1: { name: 'Unit 1 梦想', color: '#22d3ee' },
@@ -1223,7 +1235,51 @@ function endBattle(win) {
 }
 
 /* ---------- 8. 拼写挑战 ---------- */
+let spellMode = 'word';   // word | poem
+
+/* 从英文译句中挑一个适合挖空的实词 */
+function makePoemBlank(en) {
+  const toks = en.match(/[A-Za-z][A-Za-z'\-]*/g) || [];
+  const stop = /^(the|and|that|with|this|from|have|your|their|which|they|them|then|than|into|over|upon|when|what|were|will|would|could|should|about|after|before|there|where|while|whose|these|those|been|being|are|was|not|but|for|you|his|her|its|our|all|any|can|may|one|out|off|own|too|very|sir|who|why|how)$/i;
+  const cand = toks.filter(t => t.length >= 4 && !stop.test(t));
+  if (!cand.length) return null;
+  const w = cand[Math.floor(Math.random() * cand.length)];
+  const i = en.indexOf(w);
+  if (i < 0) return null;
+  return { w, i, blanked: escapeHtml(en.slice(0, i)) + '<b>' + '_'.repeat(w.length) + '</b>' + escapeHtml(en.slice(i + w.length)) };
+}
+
 function nextSpell() {
+  const mean = document.getElementById('spellMean');
+  const poemBox = document.getElementById('spellPoem');
+  const input = document.getElementById('spellInput');
+
+  if (spellMode === 'poem') {
+    poemBox.style.display = 'block';
+    const pool = POEMS.filter(p => p.en && makePoemBlank(p.en));
+    if (!pool.length) { toast('诗词数据缺失'); return; }
+    const p = pool[Math.floor(Math.random() * pool.length)];
+    const blank = makePoemBlank(p.en);
+    state.spell.current = { w: blank.w, poem: p };
+    state.spell.locked = false;
+    state.spell.answered = false;
+
+    mean.textContent = p.line;
+    mean.style.fontSize = '22px';
+    poemBox.innerHTML = blank.blanked;
+    document.getElementById('spellHint').textContent =
+      `首字母 ${blank.w[0].toUpperCase()} · 共 ${blank.w.length} 个字母`;
+    input.value = '';
+    input.disabled = false;
+    input.focus();
+    document.getElementById('spellResult').textContent = '';
+    document.getElementById('spellResult').className = 'spell-result';
+    document.getElementById('spellCheck').textContent = '确认答案';
+    return;
+  }
+
+  poemBox.style.display = 'none';
+  mean.style.fontSize = '';
   const pool = WORDS.filter(w => spellable(w.w));
   if (!pool.length) return;
   const unmastered = pool.filter(w => !state.mastered.has(w.w));
@@ -1234,10 +1290,9 @@ function nextSpell() {
   state.spell.locked = false;
   state.spell.answered = false;
 
-  document.getElementById('spellMean').textContent = pick.m;
+  mean.textContent = pick.m;
   document.getElementById('spellHint').textContent =
     `首字母 ${pick.w[0].toUpperCase()} · 共 ${pick.w.length} 个字母` + (pick.w.length > 8 ? ' · 注意中间拼写' : '');
-  const input = document.getElementById('spellInput');
   input.value = '';
   input.disabled = false;
   input.focus();
@@ -1262,7 +1317,8 @@ function checkSpell() {
   state.spell.locked = true;
   state.spell.answered = true;
   state.spell.done++;
-  const right = val.toLowerCase() === state.spell.current.w.toLowerCase();
+  const target = state.spell.current.w;
+  const right = val.toLowerCase() === target.toLowerCase();
   const result = document.getElementById('spellResult');
 
   if (right) {
@@ -1271,18 +1327,27 @@ function checkSpell() {
     result.className = 'spell-result ok';
     addXp(15);
     sound.ok();
-    speak(state.spell.current.w);
+    speak(target);
   } else {
-    state.wrong.add(state.spell.current.w);
-    save();
-    result.textContent = `✗ 正确拼写是：${state.spell.current.w}`;
+    result.textContent = `✗ 正确拼写是：${target}`;
     result.className = 'spell-result bad';
     sound.bad();
-    addWrong(state.spell.current);
+    if (spellMode === 'word') { addWrong(state.spell.current); }
   }
   spellStats();
   document.getElementById('spellCheck').textContent = '下一题 →';
 }
+
+/* 单词 / 古诗词两种模式切换 */
+document.querySelectorAll('[data-sm]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    spellMode = btn.dataset.sm;
+    document.querySelectorAll('[data-sm]').forEach(x => x.classList.toggle('active', x === btn));
+    document.getElementById('spellTip').textContent = spellMode === 'poem'
+      ? '看中文名句，补全英文译句中的单词' : '看中文，写出英文';
+    nextSpell();
+  });
+});
 
 document.getElementById('spellCheck').addEventListener('click', () => {
   if (state.spell.answered) { nextSpell(); return; }
