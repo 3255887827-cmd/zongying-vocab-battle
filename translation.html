@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b1030">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>翻译速刷 · 综英期末大作战</title>
+<style>
+:root{
+  --bg-0:#05071a;--bg-1:#0b1030;--bg-2:#171048;
+  --ink:#eef2ff;--muted:#9aa6c9;--line:rgba(255,255,255,.12);
+  --card:rgba(255,255,255,.055);--cyan:#22d3ee;--violet:#8b5cf6;--pink:#f472b6;
+  --green:#34d399;--red:#fb7185;--amber:#fbbf24;--radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Segoe UI",system-ui,sans-serif;
+  background:
+    radial-gradient(1100px 650px at 10% -8%,rgba(139,92,246,.32),transparent 60%),
+    radial-gradient(900px 600px at 95% 4%,rgba(34,211,238,.18),transparent 60%),
+    radial-gradient(800px 600px at 50% 110%,rgba(244,114,182,.14),transparent 60%),
+    linear-gradient(160deg,var(--bg-0),var(--bg-1) 45%,var(--bg-2));
+  background-attachment:fixed;
+}
+a{color:inherit;text-decoration:none}
+.page-head{
+  position:sticky;top:0;z-index:30;
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:14px clamp(14px,4vw,40px);
+  background:rgba(8,11,32,.78);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.back{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--line);background:var(--card);
+  padding:8px 14px;border-radius:999px;font-size:13px;color:var(--muted);transition:.2s;
+}
+.back:hover{color:var(--ink);background:rgba(255,255,255,.12)}
+.page-head h1{margin:0;font-size:18px;letter-spacing:.5px}
+.page-head .sub{color:var(--muted);font-size:12px}
+.head-nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.head-nav a{
+  font-size:12.5px;padding:7px 13px;border-radius:999px;
+  border:1px solid var(--line);color:var(--muted);transition:.2s;
+}
+.head-nav a:hover{color:var(--ink)}
+.head-nav a.on{color:#fff;background:linear-gradient(120deg,var(--cyan),var(--violet));border-color:transparent}
+.wrap{max-width:1080px;margin:0 auto;padding:22px clamp(14px,4vw,40px) 70px}
+
+.hub{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.hub-card{
+  position:relative;overflow:hidden;border-radius:20px;padding:24px;
+  border:1px solid var(--line);
+  background:linear-gradient(155deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+  transition:.25s;display:block;
+}
+.hub-card:hover{transform:translateY(-3px);border-color:rgba(139,92,246,.6);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.hub-card .em{font-size:30px}
+.hub-card b{display:block;font-size:18px;margin:10px 0 4px}
+.hub-card i{font-style:normal;color:var(--muted);font-size:12.5px;line-height:1.6}
+.hub-card .go{
+  display:inline-block;margin-top:16px;font-size:12.5px;color:var(--cyan);
+}
+.tip{
+  margin-top:26px;padding:14px 18px;border-radius:14px;font-size:12.5px;color:var(--muted);
+  background:rgba(255,255,255,.04);border:1px solid var(--line);line-height:1.8;
+}
+
+/* 词汇页 */
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.chip{
+  border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);
+  padding:8px 14px;border-radius:999px;font-size:13px;cursor:pointer;font-family:inherit;transition:.2s;
+}
+.chip.active{color:#fff;background:linear-gradient(120deg,rgba(34,211,238,.85),rgba(139,92,246,.85));border-color:transparent}
+.searchbox{
+  margin-left:auto;display:flex;align-items:center;gap:8px;
+  border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:999px;padding:8px 14px;
+}
+.searchbox input{
+  border:0;background:transparent;color:var(--ink);outline:none;font-size:13px;width:190px;font-family:inherit;
+}
+.count{font-size:12px;color:var(--muted);margin-bottom:12px}
+.vlist{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(430px,1fr))}
+.vrow{
+  border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+  background:rgba(255,255,255,.045);display:flex;gap:14px;align-items:flex-start;
+}
+.vrow .w{font-weight:700;font-size:16px;min-width:150px;line-height:1.4}
+.vrow .unit{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 7px;white-space:nowrap}
+.vrow .m{font-size:13.5px;line-height:1.6}
+.vrow .e{font-size:11.5px;color:var(--muted);font-style:italic;line-height:1.55;margin-top:3px}
+.empty{padding:50px 10px;text-align:center;color:var(--muted)}
+
+/* 试卷页 */
+.paper-layout{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:start}
+.paper-nav{position:sticky;top:78px;display:flex;flex-direction:column;gap:6px}
+.paper-nav button{
+  text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.04);
+  color:var(--muted);border-radius:12px;padding:10px 12px;font-size:12.5px;cursor:pointer;
+  font-family:inherit;line-height:1.5;transition:.2s;
+}
+.paper-nav button:hover{color:var(--ink)}
+.paper-nav button.on{color:#fff;background:linear-gradient(120deg,rgba(34,211,238,.8),rgba(139,92,246,.8));border-color:transparent}
+.paper-main{border:1px solid var(--line);border-radius:18px;padding:24px;background:rgba(255,255,255,.035)}
+.paper-main h2{margin:0 0 6px;font-size:21px}
+.paper-main .exam{color:var(--muted);font-size:12px;margin-bottom:18px}
+.sec{margin-top:22px}
+.sec h3{
+  margin:0 0 10px;font-size:14.5px;color:var(--cyan);letter-spacing:.3px;
+  border-left:3px solid var(--violet);padding-left:10px;
+}
+.q{margin:11px 0 6px;font-size:14px;line-height:1.7}
+.q .n{
+  flex:0 0 24px;height:24px;border-radius:8px;background:rgba(139,92,246,.2);
+  color:var(--ink);font-size:11px;display:grid;place-items:center;margin-top:2px;
+}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;margin:0 0 8px 34px}
+.opts span{font-size:13.5px;color:#cfd8f5;line-height:1.7}
+.bank{
+  margin:6px 0 14px;padding:12px 14px;border-radius:12px;
+  border:1px dashed rgba(251,191,36,.45);background:rgba(251,191,36,.07);
+  display:flex;flex-wrap:wrap;gap:8px;
+}
+.bank b{font-size:12px;color:var(--amber);margin-right:4px}
+.bank span{
+  font-size:12px;border-radius:999px;padding:3px 10px;
+  background:rgba(255,255,255,.08);border:1px solid var(--line);
+}
+.para{font-size:14px;line-height:1.85;margin:8px 0;color:#dfe6ff}
+.answers{margin-top:20px;border-top:1px dashed var(--line);padding-top:16px;display:none}
+.answers.on{display:block}
+.answers h3{color:var(--green)}
+.answers p,.answers .para{font-size:13.5px;line-height:1.8}
+.answers .h{font-weight:700;margin-top:10px;color:var(--ink)}
+
+/* ---------- 试卷作答 / 自动改卷 ---------- */
+.score-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  margin:14px 0 6px;padding:12px 16px;border-radius:14px;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);
+  font-size:12.5px;color:var(--muted);line-height:1.7;
+}
+.score-bar b{font-size:19px;color:var(--ink)}
+.score-bar .ok{color:var(--green)}
+.score-bar .bad{color:var(--red)}
+.q{margin:12px 0}
+.q-head{display:flex;gap:10px;font-size:14px;line-height:1.7}
+.q .stem{flex:1;min-width:0}
+.q.correct .n{background:rgba(52,211,153,.25);color:var(--green)}
+.q.wrong .n{background:rgba(251,113,133,.25);color:var(--red)}
+.opt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 4px 34px}
+.opt{
+  display:flex;align-items:center;gap:8px;text-align:left;font-family:inherit;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);color:#dfe6ff;
+  border-radius:10px;padding:8px 12px;font-size:13.5px;cursor:pointer;transition:.15s;
+}
+.opt:hover{border-color:rgba(139,92,246,.55);background:rgba(139,92,246,.1)}
+.opt.sel{border-color:var(--violet);background:rgba(139,92,246,.18)}
+.opt.correct{border-color:var(--green);background:rgba(52,211,153,.14)}
+.opt.wrong{border-color:var(--red);background:rgba(251,113,133,.14)}
+.opt .k{font-weight:700;color:var(--muted);min-width:14px}
+.opt.correct .k{color:var(--green)}
+.opt.wrong .k{color:var(--red)}
+input.fill{
+  width:118px;border:0;border-bottom:2px solid var(--violet);border-radius:6px 6px 0 0;
+  background:rgba(255,255,255,.07);color:#fff;font-size:13.5px;padding:2px 8px;
+  font-family:inherit;outline:none;text-align:center;margin:0 3px;
+}
+input.fill:focus{border-color:var(--cyan);background:rgba(34,211,238,.1)}
+input.fill.ok{border-color:var(--green);color:#a7f3d0;background:rgba(52,211,153,.12)}
+input.fill.bad{border-color:var(--red);color:#fecdd3;background:rgba(251,113,133,.12)}
+.fill-key{font-size:12px;color:var(--green);margin-left:4px;white-space:nowrap}
+.explain{
+  margin-top:18px;border:1px solid rgba(251,113,133,.35);
+  background:rgba(251,113,133,.06);border-radius:14px;padding:16px;display:none;
+}
+.explain.on{display:block}
+.explain h3{color:var(--red);margin:0 0 8px;font-size:15px;border:0;padding:0}
+.exp{border-top:1px dashed var(--line);padding:10px 0 2px;font-size:13px;line-height:1.85}
+.exp:first-of-type{border-top:0}
+.exp .ans{color:var(--green);font-weight:600}
+.exp .you{color:var(--red)}
+.exp .tip{color:var(--muted);display:block;margin-top:3px}
+.exp .line{display:block;color:#cfd8f5;margin-top:3px;font-style:italic}
+
+/* ---------- 试卷错题本 ---------- */
+.wrong-panel{
+  display:none;margin-bottom:16px;padding:16px;border-radius:16px;
+  border:1px solid rgba(251,113,133,.35);background:rgba(251,113,133,.06);
+}
+.wrong-panel.on{display:block}
+.wrong-panel .wp-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.wrong-panel .wp-head h3{margin:0;font-size:15px;color:var(--red)}
+.wrong-panel .wp-head .btn{margin-left:auto}
+.wp-item{border-top:1px dashed var(--line);padding:10px 0;font-size:13px;line-height:1.8}
+.wp-item:first-of-type{border-top:0}
+.wp-item b{color:var(--ink)}
+.wp-item .yp{color:var(--red)}
+.wp-item .ap{color:var(--green)}
+.wp-item .nt{color:var(--muted);display:block;margin-top:2px}
+.wp-item .rm{float:right;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:2px 9px;font-size:11px;cursor:pointer}
+.wp-item .rm:hover{color:var(--red);border-color:var(--red)}
+
+/* ---------- 双击查词 ---------- */
+.wd{border-radius:3px;cursor:pointer;transition:background .15s;touch-action:manipulation}
+.wd:hover{background:rgba(34,211,238,.16)}
+.wd.active{background:rgba(34,211,238,.25)}
+#wp{
+  position:fixed;z-index:120;display:none;min-width:180px;max-width:270px;
+  padding:12px 14px;border-radius:14px;background:rgba(15,20,45,.98);
+  border:1px solid rgba(139,92,246,.65);box-shadow:0 18px 44px rgba(0,0,0,.55);
+  font-size:13px;
+}
+#wp.show{display:block}
+#wp .w{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px}
+#wp .w button{
+  width:28px;height:28px;border-radius:9px;border:1px solid var(--line);
+  background:rgba(255,255,255,.08);color:var(--ink);cursor:pointer;font-size:13px;
+}
+#wp .w button:hover{background:var(--violet)}
+#wp .m{margin-top:7px;color:#e7ecff;line-height:1.65}
+#wp .hint{margin-top:7px;color:var(--muted);font-size:10.5px;line-height:1.6}
+#wp .api{margin-top:7px;color:var(--muted);font-size:12px;line-height:1.65}
+#wp .api b{color:#c7d2fe;font-weight:600}
+.btn{
+  border:0;border-radius:12px;padding:10px 18px;font-family:inherit;font-size:13.5px;
+  cursor:pointer;transition:.2s;font-weight:600;
+}
+.btn.primary{background:linear-gradient(120deg,var(--cyan),var(--violet));color:#fff}
+.btn.ghost{background:rgba(255,255,255,.07);color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:rgba(255,255,255,.14)}
+.btn.mini{padding:6px 12px;font-size:12px;border-radius:9px}
+.paper-ops{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+
+/* 诗词页 */
+.poems{display:grid;gap:18px}
+.poem{border:1px solid var(--line);border-radius:18px;padding:22px;background:rgba(255,255,255,.04)}
+.poem .line{font-size:19px;font-weight:700;line-height:1.6;color:#fff}
+.poem .src{font-size:12px;color:var(--muted);margin:6px 0 14px}
+.poem .orig{
+  font-family:"KaiTi","楷体",serif;font-size:16px;line-height:1.9;color:#e8ecff;
+  padding:12px 16px;border-left:3px solid var(--violet);background:rgba(139,92,246,.08);
+  border-radius:0 12px 12px 0;margin-bottom:14px;
+}
+.poem .en{
+  font-style:italic;font-size:13.5px;line-height:1.8;color:#c7d2fe;
+  padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.05);margin-bottom:12px;
+}
+.poem .lbl{font-size:12px;color:var(--cyan);font-weight:700;margin-right:6px}
+.poem .mean{font-size:13.5px;line-height:1.8}
+.poem .keys{font-size:12.5px;color:var(--muted);line-height:1.8;margin-top:6px}
+
+@media (max-width:820px){
+  .page-head{padding:10px 14px;gap:8px 10px}
+  .page-head h1{font-size:17px}
+  .back{padding:7px 12px;font-size:12.5px}
+  .head-nav{width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+  .head-nav a{flex:0 0 auto;font-size:12px;padding:6px 12px}
+  .wrap{padding:16px 14px 60px}
+  .paper-layout{grid-template-columns:1fr}
+  .paper-nav{position:static;flex-direction:row;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .paper-nav::-webkit-scrollbar{display:none}
+  .paper-nav button{white-space:nowrap;flex:0 0 auto}
+  .vlist{grid-template-columns:1fr}
+  .vrow{flex-wrap:wrap;gap:8px}
+  .vrow .w{min-width:100%}
+  .opts{grid-template-columns:repeat(2,minmax(0,1fr));margin-left:0;gap:2px 10px}
+  .opts span{font-size:12.5px}
+  .q{font-size:13.5px}
+  .para{font-size:13.5px}
+  .poem .line{font-size:17px;line-height:1.55}
+  .searchbox{margin-left:0;width:100%}
+  .searchbox input{width:100%}
+  .paper-main{padding:18px 14px}
+}
+</style>
+<style>
+.tr-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.tr-top .chip{flex:0 0 auto}
+.tr-stats{margin-left:auto;display:flex;gap:14px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.tr-stats b{color:var(--ink)}
+.tr-card{border:1px solid var(--line);border-radius:20px;padding:22px;background:rgba(255,255,255,.04)}
+.tr-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.tag{font-size:11px;padding:4px 10px;border-radius:999px;background:linear-gradient(120deg,var(--cyan),var(--green));color:#0b1030;font-weight:700}
+.tr-no{font-size:12px;color:var(--muted)}
+.tr-timer{margin-left:auto;font-size:20px;font-weight:700;letter-spacing:1px;color:var(--amber);font-variant-numeric:tabular-nums}
+.tr-timer.low{color:var(--red);animation:pulse 1s infinite}
+.tr-prompt{font-size:19px;line-height:1.75;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);margin-bottom:14px}
+.tr-prompt .en{font-style:italic}
+textarea#tInput{
+  width:100%;min-height:120px;resize:vertical;border-radius:14px;border:1px solid var(--line);
+  background:rgba(255,255,255,.06);color:var(--ink);font-size:15px;line-height:1.7;
+  padding:14px 16px;font-family:inherit;outline:none;
+}
+textarea#tInput:focus{border-color:var(--violet);box-shadow:0 0 0 4px rgba(139,92,246,.15)}
+.tr-ops{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tr-result{display:none;margin-top:18px;border-top:1px dashed var(--line);padding-top:16px;font-size:14px;line-height:1.85}
+.tr-result.on{display:block}
+.tr-score{font-size:13px;color:var(--muted);margin-bottom:10px}
+.tr-score b{font-size:18px}
+.tr-score .good{color:var(--green)}
+.tr-score .bad{color:var(--red)}
+.tr-block{margin:10px 0}
+.tr-block .lbl{font-size:12px;color:var(--cyan);font-weight:700;margin-right:6px}
+.tr-block .ref{color:#dfe6ff}
+.tr-block .ref mark{background:rgba(251,113,133,.28);color:#fecdd3;border-radius:3px;padding:0 2px}
+.tr-block .mine{color:#cfd8f5}
+.tr-syn{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tr-syn span{font-size:12.5px;border:1px solid rgba(52,211,153,.4);background:rgba(52,211,153,.08);color:#a7f3d0;border-radius:999px;padding:4px 10px}
+.tr-syn span b{color:#fff}
+</style>
+</head>
+<body>
+<header class="page-head">
+  <a class="back" href="index.html">← 返回战斗</a>
+  <div><h1>翻译速刷</h1></div>
+  <nav class="head-nav"><a href="library.html" class="">资料库</a><a href="vocab.html" class="">168 词汇</a><a href="papers.html" class="">试卷库</a><a href="poems.html" class="">古诗词</a><a href="translation.html" class="on">翻译速刷</a></nav>
+</header>
+
+<main class="wrap">
+  <div class="tr-top">
+    <button class="chip active" data-dir="all">混合</button>
+    <button class="chip" data-dir="en2cn">英译汉</button>
+    <button class="chip" data-dir="cn2en">中译英</button>
+    <div class="tr-stats">
+      <span>已完成 <b id="tDone">0</b></span>
+      <span>正确率 <b id="tRate">—</b></span>
+      <span>错题 <b id="tWrongCount">0</b></span>
+    </div>
+    <button class="btn ghost mini" id="tWrongBtn">📕 翻译错题本（0）</button>
+  </div>
+  <div class="wrong-panel" id="tWrongPanel"></div>
+
+  <div class="tr-card">
+    <div class="tr-head">
+      <span class="tag" id="tTag">英译汉</span>
+      <span class="tr-no" id="tNo">第 1 题</span>
+      <span class="tr-timer" id="tTimer">05:00</span>
+    </div>
+    <div class="tr-prompt" id="tPrompt">正在准备题目…</div>
+    <textarea id="tInput" placeholder="在这里输入译文，Ctrl + Enter 快速提交…" spellcheck="false"></textarea>
+    <div class="tr-ops">
+      <button class="btn primary" id="tSubmit">提交</button>
+      <button class="btn ghost" id="tSkip">跳过</button>
+      <button class="btn ghost" id="tNext" style="display:none">下一题 →</button>
+    </div>
+    <div class="tr-result" id="tResult"></div>
+  </div>
+</main>
+<script>
+
+const ITEMS = [{"n":1,"dir":"en2cn","tag":"原文","prompt":"I’ve always had this feeling that I’m destined for something big.","answer":"我一直有一种感觉：我注定要成就一番大事。"},{"n":2,"dir":"en2cn","tag":"原文","prompt":"I don’t want just an ordinary life.","answer":"我不想要平庸普通的生活。"},{"n":3,"dir":"en2cn","tag":"原文","prompt":"Without action, dreams will just remain dreams.","answer":"没有行动，梦想只会停留在空想。"},{"n":4,"dir":"en2cn","tag":"原文","prompt":"We need something a little more concrete to get things done.","answer":"我们需要更具体实在的事物来落实事情。"},{"n":5,"dir":"en2cn","tag":"原文","prompt":"I’ve always considered myself a dreamer.","answer":"我一直把自己看作一个心怀梦想的人。"},{"n":6,"dir":"en2cn","tag":"原文","prompt":"Everything that you have done until now should have prepared you for this moment.","answer":"到此刻为止你所做的一切，都应该为这一刻做好准备。"},{"n":7,"dir":"en2cn","tag":"原文","prompt":"Life is meant to be a series of challenges.","answer":"人生本就是一连串的挑战。"},{"n":8,"dir":"en2cn","tag":"原文","prompt":"You should overcome them, not avoid them.","answer":"你应当战胜挑战，而不是回避它们。"},{"n":9,"dir":"en2cn","tag":"原文","prompt":"Too often we view a challenge as an annoyance.","answer":"我们常常把挑战视作一件烦心事。"},{"n":10,"dir":"en2cn","tag":"原文","prompt":"A challenge may hold a great opportunity for us to learn and grow.","answer":"挑战或许蕴藏着学习和成长的绝佳机会。"},{"n":11,"dir":"en2cn","tag":"原文","prompt":"I have learned throughout high school and my first year in college that we only have ourselves to rely on.","answer":"高中到大一这段经历让我明白，我们只能依靠自己。"},{"n":12,"dir":"en2cn","tag":"原文","prompt":"Being independent means not only living comfortably but also taking the appropriate amount of risks.","answer":"独立不仅意味着舒适生活，也要承担适度的风险。"},{"n":13,"dir":"en2cn","tag":"原文","prompt":"Money is by far the biggest issue I have met living on my own.","answer":"独自生活时，钱是我遇到的最大难题。"},{"n":14,"dir":"en2cn","tag":"原文","prompt":"We will never realize just how much our parents do for us until they don’t do it anymore.","answer":"直到父母不再为我们操劳，我们才懂得他们付出了多少。"},{"n":15,"dir":"en2cn","tag":"原文","prompt":"Both living on your own and living at home have pros and cons.","answer":"独自居住和住在家里各有利弊。"},{"n":16,"dir":"en2cn","tag":"原文","prompt":"Relationships give meaning to life.","answer":"人际关系赋予生命意义。"},{"n":17,"dir":"en2cn","tag":"原文","prompt":"Good relationships are constructed by four basic pillars: communication, commonalities, respect, and trust.","answer":"良好的关系由四大支柱构成：沟通、共同点、尊重与信任。"},{"n":18,"dir":"en2cn","tag":"原文","prompt":"His actions rang louder than any spoken words.","answer":"他的行动胜过任何言语。"},{"n":19,"dir":"en2cn","tag":"原文","prompt":"The second student looked at the teacher and smiled nervously.","answer":"第二个学生看着老师，紧张地笑了笑。"},{"n":20,"dir":"en2cn","tag":"原文","prompt":"If you want to make the leap to greatness too, you must first understand that life is meant to be a series of challenges.","answer":"如果你也想迈向卓越，首先要明白人生注定充满挑战。"},{"n":21,"dir":"en2cn","tag":"原文","prompt":"The Japanese have always loved fresh fish.","answer":"日本人一直很爱吃新鲜的鱼。"},{"n":22,"dir":"en2cn","tag":"原文","prompt":"As a result, Japanese fishing companies installed fish tanks.","answer":"于是，日本渔业公司装上了鱼缸。"},{"n":23,"dir":"en2cn","tag":"原文","prompt":"What can I learn from this?","answer":"我能从中收获什么？"},{"n":24,"dir":"en2cn","tag":"原文","prompt":"How can I use this to my advantage?","answer":"我该如何利用这件事为自己赋能？"},{"n":25,"dir":"en2cn","tag":"原文","prompt":"How can I use this to help others?","answer":"我该如何用这件事去帮助他人？"},{"n":26,"dir":"en2cn","tag":"原文","prompt":"What would make this a worthwhile experience?","answer":"什么会让这次经历变得值得？"},{"n":27,"dir":"en2cn","tag":"原文","prompt":"It’s easy to let your dreams be dreams.","answer":"人们很容易任由梦想仅仅只是梦想。"},{"n":28,"dir":"en2cn","tag":"原文","prompt":"Dreams are far from enough, and making a dream into reality is our ultimate goal.","answer":"仅有梦想远远不够，把梦想变成现实才是我们最终目标。"},{"n":29,"dir":"en2cn","tag":"原文","prompt":"There will be days when you feel on top of the world.","answer":"总会有一些日子，你觉得自己站在世界之巅。"},{"n":30,"dir":"en2cn","tag":"原文","prompt":"With great power comes great responsibility.","answer":"能力越大，责任越大。"},{"n":31,"dir":"en2cn","tag":"改写","prompt":"Many of us keep dreaming all the time yet fail to take practical action.","answer":"我们很多人一直心怀梦想，却没有采取实际行动。"},{"n":32,"dir":"en2cn","tag":"改写","prompt":"It is our duty to face difficulties bravely instead of running away from them.","answer":"我们应该勇敢面对困难，而不是逃避它们。"},{"n":33,"dir":"en2cn","tag":"改写","prompt":"We can gain strength and valuable experience from every challenge we meet.","answer":"我们能从每一次挑战中获得力量和宝贵经验。"},{"n":34,"dir":"en2cn","tag":"改写","prompt":"Independence requires us to make our own choices and accept the results.","answer":"独立要求我们自己做决定，并接受结果。"},{"n":35,"dir":"en2cn","tag":"改写","prompt":"It is hard for young people to balance freedom and financial pressure.","answer":"年轻人很难平衡自由和经济压力。"},{"n":36,"dir":"en2cn","tag":"改写","prompt":"True connection between people is built on honest communication and mutual respect.","answer":"人与人之间真诚的关系建立在坦诚沟通和相互尊重之上。"},{"n":37,"dir":"en2cn","tag":"改写","prompt":"We often ignore how much our family members support us in daily life.","answer":"我们常常忽略家人在日常里给予我们的支持。"},{"n":38,"dir":"en2cn","tag":"改写","prompt":"A dream cannot come true if we only keep it in our minds.","answer":"如果只放在脑子里，梦想永远无法实现。"},{"n":39,"dir":"en2cn","tag":"改写","prompt":"Every hard experience can become a chance for us to improve ourselves.","answer":"每一段艰难的经历都可以成为自我提升的机会。"},{"n":40,"dir":"en2cn","tag":"改写","prompt":"Our actions speak much louder than the words we say.","answer":"行动比我们所说的话更有分量。"},{"n":41,"dir":"cn2en","tag":"原文","prompt":"我一直有一种感觉：我注定要成就一番大事。","answer":"I’ve always had this feeling that I’m destined for something big."},{"n":42,"dir":"cn2en","tag":"原文","prompt":"我不想要平庸普通的生活。","answer":"I don’t want just an ordinary life."},{"n":43,"dir":"cn2en","tag":"原文","prompt":"没有行动，梦想只会停留在空想。","answer":"Without action, dreams will just remain dreams."},{"n":44,"dir":"cn2en","tag":"原文","prompt":"我们需要更具体实在的事物来落实事情。","answer":"We need something a little more concrete to get things done."},{"n":45,"dir":"cn2en","tag":"原文","prompt":"我一直把自己看作一个心怀梦想的人。","answer":"I’ve always considered myself a dreamer."},{"n":46,"dir":"cn2en","tag":"原文","prompt":"到此刻为止你所做的一切，都应该为这一刻做好准备。","answer":"Everything that you have done until now should have prepared you for this moment."},{"n":47,"dir":"cn2en","tag":"原文","prompt":"人生本就是一连串的挑战。","answer":"Life is meant to be a series of challenges."},{"n":48,"dir":"cn2en","tag":"原文","prompt":"你应当战胜挑战，而不是回避它们。","answer":"You should overcome them, not avoid them."},{"n":49,"dir":"cn2en","tag":"原文","prompt":"我们常常把挑战视作一件烦心事。","answer":"Too often we view a challenge as an annoyance."},{"n":50,"dir":"cn2en","tag":"原文","prompt":"挑战或许蕴藏着学习和成长的绝佳机会。","answer":"A challenge may hold a great opportunity for us to learn and grow."},{"n":51,"dir":"cn2en","tag":"原文","prompt":"高中到大一这段经历让我明白，我们只能依靠自己。","answer":"I have learned throughout high school and my first year in college that we only have ourselves to rely on."},{"n":52,"dir":"cn2en","tag":"原文","prompt":"独立不仅意味着舒适生活，也要承担适度的风险。","answer":"Being independent means not only living comfortably but also taking the appropriate amount of risks."},{"n":53,"dir":"cn2en","tag":"原文","prompt":"独自生活时，钱是我遇到的最大难题。","answer":"Money is by far the biggest issue I have met living on my own."},{"n":54,"dir":"cn2en","tag":"原文","prompt":"直到父母不再为我们操劳，我们才懂得他们付出了多少。","answer":"We will never realize just how much our parents do for us until they don’t do it anymore."},{"n":55,"dir":"cn2en","tag":"原文","prompt":"独自居住和住在家里各有利弊。","answer":"Both living on your own and living at home have pros and cons."},{"n":56,"dir":"cn2en","tag":"原文","prompt":"人际关系赋予生命意义。","answer":"Relationships give meaning to life."},{"n":57,"dir":"cn2en","tag":"原文","prompt":"良好的关系由四大支柱构成：沟通、共同点、尊重与信任。","answer":"Good relationships are constructed by four basic pillars: communication, commonalities, respect, and trust."},{"n":58,"dir":"cn2en","tag":"原文","prompt":"他的行动胜过任何言语。","answer":"His actions rang louder than any spoken words."},{"n":59,"dir":"cn2en","tag":"原文","prompt":"第二个学生看着老师，紧张地笑了笑。","answer":"The second student looked at the teacher and smiled nervously."},{"n":60,"dir":"cn2en","tag":"原文","prompt":"如果你也想迈向卓越，首先要明白人生注定充满挑战。","answer":"If you want to make the leap to greatness too, you must first understand that life is meant to be a series of challenges."},{"n":61,"dir":"cn2en","tag":"原文","prompt":"日本人一直很爱吃新鲜的鱼。","answer":"The Japanese have always loved fresh fish."},{"n":62,"dir":"cn2en","tag":"原文","prompt":"于是，日本渔业公司装上了鱼缸。","answer":"As a result, Japanese fishing companies installed fish tanks."},{"n":63,"dir":"cn2en","tag":"原文","prompt":"我能从中收获什么？","answer":"What can I learn from this?"},{"n":64,"dir":"cn2en","tag":"原文","prompt":"我该如何利用这件事为自己赋能？","answer":"How can I use this to my advantage?"},{"n":65,"dir":"cn2en","tag":"原文","prompt":"我该如何用这件事去帮助他人？","answer":"How can I use this to help others?"},{"n":66,"dir":"cn2en","tag":"原文","prompt":"什么会让这次经历变得值得？","answer":"What would make this a worthwhile experience?"},{"n":67,"dir":"cn2en","tag":"原文","prompt":"人们很容易任由梦想仅仅只是梦想。","answer":"It’s easy to let your dreams be dreams."},{"n":68,"dir":"cn2en","tag":"原文","prompt":"仅有梦想远远不够，把梦想变成现实才是我们最终目标。","answer":"Dreams are far from enough, and making a dream into reality is our ultimate goal."},{"n":69,"dir":"cn2en","tag":"原文","prompt":"总会有一些日子，你觉得自己站在世界之巅。","answer":"There will be days when you feel on top of the world."},{"n":70,"dir":"cn2en","tag":"原文","prompt":"能力越大，责任越大。","answer":"With great power comes great responsibility."},{"n":71,"dir":"cn2en","tag":"改写","prompt":"我们很多人一直怀揣梦想，却迟迟不肯付诸实际行动。","answer":"Many of us keep dreaming all the time yet fail to take practical action."},{"n":72,"dir":"cn2en","tag":"改写","prompt":"我们应当勇敢直面困难，而不是选择逃避。","answer":"It is our duty to face difficulties bravely instead of running away from them."},{"n":73,"dir":"cn2en","tag":"改写","prompt":"我们可以从遇到的每一次挑战中收获力量与宝贵经验。","answer":"We can gain strength and valuable experience from every challenge we meet."},{"n":74,"dir":"cn2en","tag":"改写","prompt":"独立意味着自己做选择，并承担相应的结果。","answer":"Independence requires us to make our own choices and accept the results."},{"n":75,"dir":"cn2en","tag":"改写","prompt":"年轻人很难平衡自由和经济压力。","answer":"It is hard for young people to balance freedom and financial pressure."},{"n":76,"dir":"cn2en","tag":"改写","prompt":"人与人之间真挚的联结建立在坦诚沟通与互相尊重之上。","answer":"True connection between people is built on honest communication and mutual respect."},{"n":77,"dir":"cn2en","tag":"改写","prompt":"我们常常忽略家人在日常生活中给予我们的支持。","answer":"We often ignore how much our family members support us in daily life."},{"n":78,"dir":"cn2en","tag":"改写","prompt":"如果只停留在想象，梦想永远无法成真。","answer":"A dream cannot come true if we only keep it in our minds."},{"n":79,"dir":"cn2en","tag":"改写","prompt":"每一段艰难的经历，都可以成为自我提升的契机。","answer":"Every hard experience can become a chance for us to improve ourselves."},{"n":80,"dir":"cn2en","tag":"改写","prompt":"行动远比语言更有说服力。","answer":"Our actions speak much louder than the words we say."}];
+const SYN = {"important":"crucial / vital（至关重要的）","big":"significant / enormous（重大的）","hard":"demanding / tough（艰难的）","show":"demonstrate / reveal（展示、表明）","help":"assist / facilitate（帮助、促进）","use":"utilize / employ（利用）","get":"obtain / acquire（获得）","make":"create / produce（创造）","need":"require / demand（需要）","want":"desire / long for（渴望）","start":"commence / initiate（开始）","end":"conclude / terminate（结束）","change":"transform / alter（改变）","think":"believe / hold（认为）","say":"state / remark（说）","tell":"inform / notify（告知）","good":"excellent / beneficial（好的）","bad":"detrimental / adverse（有害的）","many":"numerous / a multitude of（许多）","very":"extremely / highly（非常）","always":"invariably / consistently（总是）","often":"frequently / repeatedly（经常）","never":"at no time（从不）","because":"owing to / due to（因为）","but":"however / nevertheless（但是）","so":"therefore / consequently（因此）","if":"provided that / on condition that（如果）","people":"individuals / the public（人们）","life":"existence / livelihood（生活）","problem":"challenge / obstacle（问题）","difficult":"challenging / formidable（困难的）","easy":"effortless / straightforward（容易的）","strong":"robust / powerful（强大的）","brave":"courageous / fearless（勇敢的）","goal":"objective / target（目标）","dream":"aspiration / vision（梦想）","action":"initiative / measures（行动）","relationship":"bond / connection（关系）","respect":"esteem / regard（尊重）","trust":"confidence / reliance（信任）","communication":"dialogue / interaction（沟通）","independent":"self-reliant / autonomous（独立的）","responsibility":"obligation / duty（责任）","challenge":"adversity / hurdle（挑战）","opportunity":"prospect / opening（机会）","experience":"encounter / exposure（经历）","learn":"acquire / master（学习）","grow":"develop / mature（成长）","improve":"enhance / refine（提升）","achieve":"attain / accomplish（实现）","overcome":"surmount / conquer（克服）","avoid":"evade / sidestep（避免）","face":"confront / tackle（面对）","rely":"depend / count on（依靠）","balance":"reconcile / strike a balance（平衡）","ignore":"overlook / neglect（忽视）","support":"sustain / back（支持）","value":"cherish / treasure（重视）","care":"concern / attention（关心）","effort":"endeavor / exertion（努力）","success":"achievement / accomplishment（成功）","failure":"setback / defeat（失败）","money":"finance / funds（金钱）","ordinary":"commonplace / unremarkable（普通的）","concrete":"specific / tangible（具体的）","great":"remarkable / outstanding（伟大的）","true":"genuine / authentic（真正的）","honest":"sincere / candid（诚实的）","mutual":"reciprocal / shared（相互的）","practical":"feasible / pragmatic（实际的）","valuable":"precious / worthwhile（宝贵的）","pressure":"strain / stress（压力）","freedom":"liberty / autonomy（自由）"};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const STOP_EN = new Set(("a an the and or but if is are was were be been being am do does did have has had to of in on at for with by from as that this these those it its he she they we you i not no will would can could may might must should than then when while who whom whose which what how why after before up down out off over under through between about also too only just more most very so such other each every both all some any one two first last next new old good big small his her their our your my me him them us").split(" "));
+const STOP_CN = new Set("的地得了着是在和与也就都而并还很更最被把让使对从向到有无不没这那个们我你他她它一二三等等之其以为于及或但却又再才只已会可能要就".split(""));
+
+let pool = [], idx = 0, cur = null, submitted = false, remain = 300, timer = null, dir = "all";
+let stats = { done: 0, right: 0 };
+
+/* ---------------- 错题本 ---------------- */
+const TW_KEY = "zyds.v1.transWrong";
+function twLoad(){ try { return JSON.parse(localStorage.getItem(TW_KEY) || "[]"); } catch (e) { return []; } }
+function twSave(a){ try { localStorage.setItem(TW_KEY, JSON.stringify(a)); } catch (e) {} }
+function twAdd(item){
+  const arr = twLoad();
+  if (arr.some(x => x.key === item.key)) return;
+  arr.unshift(item);
+  twSave(arr.slice(0, 300));
+  twRender();
+}
+function twRender(){
+  const arr = twLoad();
+  const btn = $("#tWrongBtn");
+  btn.textContent = "📕 翻译错题本（" + arr.length + "）";
+  $("#tWrongCount").textContent = arr.length;
+  const panel = $("#tWrongPanel");
+  if (!arr.length){
+    panel.innerHTML = '<div class="wp-head"><h3>翻译速刷错题本</h3></div><div class="wp-item" style="color:var(--muted)">还没有错题。覆盖度低于 45% 或超时的题会自动收进来。</div>';
+    return;
+  }
+  panel.innerHTML = '<div class="wp-head"><h3>翻译速刷错题本</h3>' +
+    '<span style="font-size:12px;color:var(--muted)">共 ' + arr.length + ' 题</span>' +
+    '<button class="btn ghost mini" id="twClear">清空</button></div>' +
+    arr.map((x, i) => '<div class="wp-item"><button class="rm" data-i="' + i + '">移除</button>' +
+      "<b>" + (x.dir === "en2cn" ? "英译汉" : "中译英") + " · 第 " + x.n + " 题</b>" +
+      '<span class="nt">原题：' + esc(x.prompt) + "</span>" +
+      '<span class="yp">你的译文：' + esc(x.user || "未作答") + "</span>" +
+      '<span class="ap">参考译文：' + esc(x.answer) + "</span>" +
+      '<span class="nt">覆盖度 ' + x.coverage + "%</span></div>").join("");
+  $("#twClear").onclick = () => { if (confirm("清空翻译错题本？")) { twSave([]); twRender(); } };
+  panel.querySelectorAll(".rm").forEach(b => {
+    b.onclick = () => { const a = twLoad(); a.splice(Number(b.dataset.i), 1); twSave(a); twRender(); };
+  });
+}
+
+/* ---------------- 文本比对 ---------------- */
+function tokens(text, lang){
+  if (lang === "en") return (text.toLowerCase().replace(/[’]/g, "'").match(/[a-z][a-z'\-]*/g) || []);
+  return (text.match(/[\u4e00-\u9fa5]/g) || []);
+}
+function content(arr, lang){
+  return arr.filter(t => (lang === "en" ? !STOP_EN.has(t) : !STOP_CN.has(t)));
+}
+function lcsMatch(a, b){
+  const n = a.length, m = b.length;
+  const dp = Array.from({length: n + 1}, () => new Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--)
+    for (let j = m - 1; j >= 0; j--)
+      dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const hit = new Set();
+  let i = 0, j = 0;
+  while (i < n && j < m){
+    if (a[i] === b[j]){ hit.add(i); i++; j++; }
+    else if (dp[i + 1][j] >= dp[i][j + 1]) i++;
+    else j++;
+  }
+  return hit;
+}
+function compare(user, ref, lang){
+  const refT = content(tokens(ref, lang), lang);
+  const usrT = content(tokens(user, lang), lang);
+  const hit = lcsMatch(refT, usrT);
+  const missing = refT.filter((t, i) => !hit.has(i));
+  const coverage = refT.length ? hit.size / refT.length : 0;
+  return { coverage, missing, refT };
+}
+function markRef(ref, missing, lang){
+  const set = new Set(missing);
+  if (lang === "en"){
+    return esc(ref).replace(/[A-Za-z][A-Za-z'\-]*/g, w => set.has(w.toLowerCase()) ? "<mark>" + w + "</mark>" : w);
+  }
+  let out = "";
+  for (const ch of ref){
+    out += /[\u4e00-\u9fa5]/.test(ch) && set.has(ch) ? "<mark>" + esc(ch) + "</mark>" : esc(ch);
+  }
+  return out;
+}
+
+/* ---------------- 出题 / 计时 ---------------- */
+function buildPool(){
+  pool = ITEMS.filter(x => dir === "all" || x.dir === dir).slice();
+  for (let i = pool.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  idx = 0;
+}
+function fmt(s){ const m = Math.floor(s / 60), ss = s % 60; return String(m).padStart(2, "0") + ":" + String(ss).padStart(2, "0"); }
+function startTimer(){
+  clearInterval(timer);
+  remain = 300;
+  $("#tTimer").textContent = fmt(remain);
+  $("#tTimer").classList.remove("low");
+  timer = setInterval(() => {
+    remain--;
+    $("#tTimer").textContent = fmt(Math.max(0, remain));
+    if (remain <= 30) $("#tTimer").classList.add("low");
+    if (remain <= 0){ clearInterval(timer); autoSubmit(); }
+  }, 1000);
+}
+function stopTimer(){ clearInterval(timer); }
+
+function nextQuestion(){
+  if (!pool.length) return;
+  cur = pool[idx % pool.length];
+  idx++;
+  submitted = false;
+  $("#tTag").textContent = cur.dir === "en2cn" ? "英译汉" : "中译英";
+  $("#tNo").textContent = "第 " + cur.n + " 题 · " + (cur.tag || "");
+  $("#tPrompt").innerHTML = cur.dir === "en2cn"
+    ? '<span class="en">' + esc(cur.prompt) + "</span>"
+    : esc(cur.prompt);
+  $("#tInput").value = "";
+  $("#tInput").disabled = false;
+  $("#tResult").className = "tr-result";
+  $("#tResult").innerHTML = "";
+  $("#tSubmit").disabled = false;
+  $("#tSubmit").style.display = "";
+  $("#tSkip").style.display = "";
+  $("#tNext").style.display = "none";
+  startTimer();
+  $("#tInput").focus();
+}
+
+function autoSubmit(){
+  grade(true);
+}
+
+function grade(timeout){
+  if (submitted) return;
+  submitted = true;
+  stopTimer();
+  $("#tInput").disabled = true;
+  $("#tSubmit").disabled = true;
+  $("#tNext").style.display = "";
+  $("#tSkip").style.display = "none";
+
+  const user = $("#tInput").value.trim();
+  const refLang = cur.dir === "en2cn" ? "zh" : "en";
+  const res = compare(user, cur.answer, refLang);
+  const pct = Math.round(res.coverage * 100);
+
+  stats.done++;
+  const pass = res.coverage >= 0.45 && !timeout;
+  if (pass) stats.right++;
+  $("#tDone").textContent = stats.done;
+  $("#tRate").textContent = stats.done ? Math.round(stats.right / stats.done * 100) + "%" : "—";
+
+  if (!pass){
+    twAdd({
+      key: cur.n + "|" + cur.dir,
+      n: cur.n, dir: cur.dir,
+      prompt: cur.prompt, answer: cur.answer,
+      user, coverage: pct
+    });
+  }
+
+  const syn = [];
+  const enText = cur.dir === "en2cn" ? cur.prompt : cur.answer;
+  const seen = new Set();
+  (enText.toLowerCase().match(/[a-z][a-z'\-]*/g) || []).forEach(w => {
+    if (SYN[w] && !seen.has(w)){ seen.add(w); syn.push("<span><b>" + esc(w) + "</b> → " + esc(SYN[w]) + "</span>"); }
+  });
+
+  const missingList = res.missing.filter((v, i, a) => a.indexOf(v) === i).slice(0, 12);
+  let html = '<div class="tr-score">覆盖度 <b class="' + (pass ? "good" : "bad") + '">' + pct + "%</b>　" +
+    (pass ? "基本达意，可以对照参考译文再润色。" : (timeout ? "时间到，已自动提交。" : "与参考译文差距较大，已收入错题本。")) + "</div>";
+
+  html += '<div class="tr-block"><span class="lbl">参考译文</span><span class="ref">' +
+    markRef(cur.answer, res.missing, refLang) + "</span></div>";
+  html += '<div class="tr-block"><span class="lbl">你的译文</span><span class="mine">' +
+    (user ? esc(user) : "（空）") + "</span></div>";
+
+  if (missingList.length){
+    html += '<div class="tr-block"><span class="lbl">没译出/译偏的词</span><span class="ref">' +
+      missingList.map(w => "<mark>" + esc(w) + "</mark>").join(" ") + "</span>" +
+      '<span style="font-size:12px;color:var(--muted)">（对照参考译文看这些词怎么处理）</span></div>';
+  }
+  if (syn.length){
+    html += '<div class="tr-block"><span class="lbl">知识拓展 · 高级替换</span><div class="tr-syn">' +
+      syn.slice(0, 8).join("") + "</div></div>";
+  }
+  $("#tResult").innerHTML = html;
+  $("#tResult").className = "tr-result on";
+}
+
+/* ---------------- 事件 ---------------- */
+document.querySelectorAll("[data-dir]").forEach(b => b.addEventListener("click", () => {
+  dir = b.dataset.dir;
+  document.querySelectorAll("[data-dir]").forEach(x => x.classList.toggle("active", x === b));
+  buildPool();
+  nextQuestion();
+}));
+$("#tSubmit").onclick = () => {
+  if (!$("#tInput").value.trim()){ $("#tInput").focus(); return; }
+  grade(false);
+};
+$("#tSkip").onclick = () => {
+  stopTimer();
+  nextQuestion();
+};
+$("#tNext").onclick = () => nextQuestion();
+$("#tInput").addEventListener("keydown", e => {
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)){ e.preventDefault(); $("#tSubmit").click(); }
+});
+$("#tWrongBtn").onclick = () => $("#tWrongPanel").classList.toggle("on");
+
+buildPool();
+nextQuestion();
+twRender();
+
+/* 调试入口：控制台输入 __ITEMS / __SYN 查看题库与替换词表 */
+window.__ITEMS = ITEMS;
+window.__SYN = SYN;
+</script>
+</body>
+</html>
