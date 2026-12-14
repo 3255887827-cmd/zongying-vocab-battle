@@ -395,6 +395,8 @@ main{position:relative;z-index:10;max-width:1180px;margin:0 auto;padding:12px cl
     <div class="set-panel" id="setPanel">
       <div class="row"><b>发音口音</b><button class="chip active" data-accent="uk">英音</button><button class="chip" data-accent="us">美音</button></div>
       <div class="note">朗读为有道词典真人音频，可随时切换英音 / 美音</div>
+      <div class="row" style="margin-top:10px"><b>存档</b><button class="chip" id="expBtn">导出进度</button><button class="chip" id="impBtn">导入进度</button><input id="impFile" type="file" accept=".json,application/json" style="display:none"></div>
+      <div class="note" id="saveStatus">检查存档中…</div>
     </div>
 </header>
 
@@ -845,8 +847,8 @@ function switchTab(name) {
   if (name === 'spell' && (!state.spell.current || state.spell.answered)) { nextSpell(); }
   if (name === 'wrong') { renderWrong(); }
   if (name === 'study') { renderStudy(); }
-  if (name === 'translation') { loadFrame('frameTranslation', 'translation.html?v=7&embed=1'); }
-  if (name === 'practice') { loadFrame('framePractice', 'practice.html?v=7&embed=1'); }
+  if (name === 'translation') { loadFrame('frameTranslation', 'translation.html?v=8&embed=1'); }
+  if (name === 'practice') { loadFrame('framePractice', 'practice.html?v=8&embed=1'); }
 }
 
 /* 内嵌页面首次打开时才加载，避免拖慢首页 */
@@ -871,6 +873,54 @@ document.querySelectorAll('[data-accent]').forEach(btn => {
   btn.addEventListener('click', () => {
     setAccent(btn.dataset.accent);
     syncAccent();
+
+/* 存档状态 + 导出 / 导入进度（跨设备、跨浏览器） */
+function storageUsable(){
+  try { localStorage.setItem("__zyds_probe", "1"); localStorage.removeItem("__zyds_probe"); return true; } catch (e) { return false; }
+}
+function exportProgress(){
+  const out = {};
+  for (let i = 0; i < localStorage.length; i++){
+    const k = localStorage.key(i);
+    if (k && k.indexOf("zyds.") === 0) out[k] = localStorage.getItem(k);
+  }
+  const blob = new Blob([JSON.stringify(out)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "zongying-progress.json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+  toast("进度已导出为 JSON 文件");
+}
+function importProgress(file){
+  const fr = new FileReader();
+  fr.onload = () => {
+    try {
+      const data = JSON.parse(fr.result);
+      let n = 0;
+      Object.keys(data).forEach(k => {
+        if (k.indexOf("zyds.") === 0){ localStorage.setItem(k, data[k]); n++; }
+      });
+      toast("已导入 " + n + " 项，正在刷新…");
+      setTimeout(() => location.reload(), 700);
+    } catch (e) { toast("导入失败：文件格式不对", "bad"); }
+  };
+  fr.readAsText(file);
+}
+(function initStorageUI(){
+  const el = document.getElementById("saveStatus");
+  const ok = storageUsable();
+  if (el) el.textContent = ok
+    ? "存档：正常（进度保存在本机浏览器）"
+    : "存档：不可用！当前打开方式不支持本地存储，请用系统浏览器打开链接";
+  if (!ok) setTimeout(() => toast("当前环境无法保存进度，请用系统浏览器打开链接", "bad"), 800);
+  const exp = document.getElementById("expBtn");
+  const imp = document.getElementById("impBtn");
+  const file = document.getElementById("impFile");
+  if (exp) exp.onclick = exportProgress;
+  if (imp) imp.onclick = () => file && file.click();
+  if (file) file.onchange = () => { if (file.files && file.files[0]) importProgress(file.files[0]); };
+})();
     toast(btn.dataset.accent === 'uk' ? '已切换为英音' : '已切换为美音');
     speak('hello');
   });
